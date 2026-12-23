@@ -206,13 +206,15 @@ addEventListener('hashchange',view);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&day!==dayNo()){day=dayNo();cur=today();view()}});
 dress();if(!location.hash)history.replaceState(null,'','#today');view();
 if(!window.claude&&'serviceWorker'in navigator&&location.protocol!=='file:'){
- const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.register('sw.js').catch(()=>{});
+ const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{
+  // iPhone 從背景切回 App 時不會重新載入，所以每次回來都主動檢查新版
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)r.update().catch(()=>{})})}).catch(()=>{});
  // 有新版本時，在沒有打擾到人的時候重新載入
  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!timers.length&&!dlg.open&&!give.open)location.reload()});
  navigator.serviceWorker.addEventListener('message',e=>{if(e.data==='today'){dlg.close();give.close();show(today())}});
 
- // 先把接下來一週的畫存好，沒有網路時也看得到
- navigator.serviceWorker.ready.then(()=>setTimeout(()=>{for(let i=0;i<7;i++)fetch(src(PAINTINGS[(dayNo()+i)%PAINTINGS.length])).catch(()=>{})},4e3));
+ // 先把接下來一週的畫和所有縮圖存好，沒有網路時也看得到
+ navigator.serviceWorker.ready.then(()=>setTimeout(()=>{for(let i=0;i<7;i++)fetch(src(PAINTINGS[(dayNo()+i)%PAINTINGS.length])).catch(()=>{});PAINTINGS.forEach(p=>fetch(thumb(p)).catch(()=>{}))},4e3));
  // 換手機時區或系統更新訂閱後，打開 App 就會重新同步
  if(load('push',false)&&pushMode()==='push'&&Notification.permission==='granted')syncPush().catch(()=>{});
 }
