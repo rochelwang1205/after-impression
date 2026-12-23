@@ -1,2 +1,2 @@
-{"name":"after:impression","short_name":"after:impression","description":"每天一幅畫，提醒自己放鬆","lang":"zh-Hant","start_url":"./index.html","scope":"./","display":"standalone","background_color":"#16302b","theme_color":"#16302b",
+{"name":"after:impression","short_name":"after:impression","description":"A painting a day, and a reason to rest","lang":"en","start_url":"./index.html","scope":"./","display":"standalone","background_color":"#16302b","theme_color":"#16302b",
 "icons":[{"src":"icon-180.png","sizes":"180x180","type":"image/png"},{"src":"icon-512.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}]}
