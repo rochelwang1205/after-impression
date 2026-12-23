@@ -2,6 +2,6 @@
   "name": "after-impression-push",
   "private": true,
   "type": "module",
-  "scripts": { "deploy": "wrangler deploy", "dev": "wrangler dev --test-scheduled", "test": "node --test" },
+  "scripts": { "deploy": "wrangler deploy -c ../wrangler.jsonc", "dev": "wrangler dev --test-scheduled -c ../wrangler.jsonc", "test": "node --test" },
   "devDependencies": { "wrangler": "^4.0.0" }
 }

@@ -1,6 +1,6 @@
 {
-  "name": "after-impression-push",
-  "main": "worker.js",
+  "name": "after-impression",
+  "main": "push/worker.js",
   "compatibility_date": "2026-11-01",
   "triggers": { "crons": ["* * * * *"] },
   "vars": { "SITE": "https://rochelwang1205.github.io/after-impression/" },

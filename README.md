@@ -24,7 +24,7 @@
 
 `push/` 是一個 Cloudflare Worker，免費方案就夠用。它只存推播網址與金鑰、提醒時間和時區。
 
-[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/rochelwang1205/after-impression/tree/main/push)
+設定檔是根目錄的 `wrangler.jsonc`。在 Cloudflare 匯入這個儲存庫，之後每次推送到 `main` 都會自動部署。
 
 部署後，把 Worker 的網址填進 `config.js` 的 `PUSH_URL`，再把 `sw.js` 的版本號加一。
 測試：`cd push && npm test`
