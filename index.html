@@ -31,6 +31,8 @@ svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
 .name{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:30px}
 .name h2{font-size:23px;line-height:1.3}.name p{margin:2px 0 0;font-size:15px}
 .like{width:48px;height:48px;flex:none;display:grid;place-items:center;color:var(--pop)}.like[aria-pressed=true] svg{fill:currentColor}
+.acts{display:flex;flex:none}
+.acts .share{color:inherit}
 .rest{background:var(--ink);color:var(--bg);border-radius:24px;padding:20px 22px 22px;margin:26px 0 30px}
 .rest h3{margin:0;font-size:15px}.rest p{margin:4px 0 16px}
 .go{display:block;width:100%;background:var(--bg);color:var(--ink);border-radius:99px;font-weight:700;min-height:50px;text-align:center}
@@ -57,6 +59,12 @@ dialog[open]{display:flex;flex-direction:column}
 .cap{padding:18px 24px calc(20px + var(--bot));width:100%;max-width:560px;margin:auto}
 .cap p{margin:0 0 14px;min-height:3.5em;font-family:"LXGW WenKai TC","Kaiti TC",serif;font-size:20px;line-height:1.65}
 .x{position:absolute;z-index:2;right:16px;top:calc(12px + var(--top));width:48px;height:48px;border-radius:50%;background:var(--bg);display:grid;place-items:center}
+.btn2{display:block;width:100%;text-decoration:underline;text-underline-offset:4px;font-size:15px;margin-top:8px}
+.steps{margin:0 0 22px;padding-left:1.4em}.steps li{margin-bottom:6px}
+#share .in{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;width:100%;max-width:560px;margin:auto;padding:calc(20px + var(--top)) 24px calc(20px + var(--bot))}
+#share .seg{align-self:flex-start;margin-bottom:18px}#share .pic{flex:1;min-height:0;width:100%;display:grid;place-items:center;margin-bottom:18px}
+#share img{max-width:100%;max-height:100%;min-height:0;border-radius:18px;box-shadow:0 10px 36px #0004}#share .note{text-align:center;margin:12px 0 0}
+#share .go:disabled{opacity:.6}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
 <div id="app"><main id="main"></main>
@@ -67,13 +75,12 @@ dialog[open]{display:flex;flex-direction:column}
 <a href="#remind"><svg viewBox="0 0 24 24"><path d="M6 10a6 6 0 0 1 12 0c0 6 2 7 2 7H4s2-1 2-7M10 20a2 2 0 0 0 4 0"/></svg>提醒</a>
 </nav></div>
 <dialog id="look" aria-label="慢慢看這幅畫"><button class="x" id="close" aria-label="關閉"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div id="stage"><img alt=""></div><div class="cap inv"><p aria-live="polite"></p><button class="go" id="next"></button></div></dialog>
-<script src="paintings.js"></script>
+<dialog id="share" aria-label="存到相簿或分享"><button class="x" id="shut" aria-label="關閉"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div class="in inv"><div class="seg" id="shapes"></div><div class="pic"><img alt="" hidden></div><button class="go" id="send">分享或存到相簿</button><p class="note" aria-live="polite"></p></div></dialog>
+<script src="config.js"></script><script src="paintings.js"></script><script src="share.js"></script>
 <script>{
 const $=s=>document.querySelector(s),main=$('#main'),dlg=$('#look');
 const load=(k,d)=>{try{return JSON.parse(localStorage.getItem('ai.'+k))??d}catch{return d}},save=(k,v)=>{try{localStorage.setItem('ai.'+k,JSON.stringify(v))}catch{}};
-// 以使用者當地日期選畫：同一天永遠是同一幅
-const dayNo=()=>{const d=new Date;return Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5)};
-const today=()=>PAINTINGS[dayNo()%PAINTINGS.length];
+const today=()=>paintingOf();
 const MOODS=[['calm','平靜'],['warm','溫暖'],['company','陪伴'],['energy','活力']];
 let day=dayNo(),cur=today(),likes=load('likes',[]),only=false,timers=[];
 const src=p=>`img/${p.id}.jpg`,heart='<svg viewBox="0 0 24 24"><path d="M12 20S4 15 4 9a4.2 4.2 0 0 1 8-2 4.2 4.2 0 0 1 8 2c0 6-8 11-8 11Z"/></svg>';
@@ -85,12 +92,12 @@ today(){
  const same=cur===today(),d=new Intl.DateTimeFormat('zh-TW',{month:'long',day:'numeric',weekday:'long'}).format(new Date);
  main.innerHTML=`<button class="hero" id="open"><img src="${src(cur)}" alt="${cur.a}《${cur.t}》" style="object-position:${cur.pos}"><span>慢慢看這幅畫</span></button>
  <div class="pad"><p class="date">${same?d:'為現在的你選的畫'}</p><h1 class="heal">${cur.heal}</h1>
- <div class="name"><div><h2>《${cur.t}》</h2><p>${cur.a}，${cur.y}</p></div><button class="like" id="like" aria-label="收藏" aria-pressed="${likes.includes(cur.id)}">${heart}</button></div>
+ <div class="name"><div><h2>《${cur.t}》</h2><p>${cur.a}，${cur.y}</p></div><div class="acts"><button class="like share" id="give" aria-label="存到相簿或分享"><svg viewBox="0 0 24 24"><path d="M12 15V3m0 0L8 7m4-4 4 4M6 11H5v10h14V11h-1"/></svg></button><button class="like" id="like" aria-label="收藏" aria-pressed="${likes.includes(cur.id)}">${heart}</button></div></div>
  <p>${cur.intro}</p>
  <section class="rest"><h3>今天的小放鬆</h3><p>${cur.rest}</p><button class="go" id="air">陪我呼吸一分鐘</button></section>
  <p class="q">現在比較需要什麼？</p><div class="moods">${MOODS.map(m=>`<button data-m="${m[0]}">${m[1]}</button>`).join('')}</div>
  ${same?'':'<button class="back" id="back">回到今天的畫</button>'}</div>`;
- $('#open').onclick=openLook;$('#air').onclick=()=>location.hash='breathe';
+ $('#open').onclick=openLook;$('#give').onclick=openShare;$('#air').onclick=()=>location.hash='breathe';
  $('#like').onclick=e=>{likes=likes.includes(cur.id)?likes.filter(i=>i!==cur.id):[...likes,cur.id];save('likes',likes);e.currentTarget.setAttribute('aria-pressed',likes.includes(cur.id))};
  main.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{const o=PAINTINGS.filter(p=>p.mood===b.dataset.m&&p!==cur);show(o[Math.floor(Math.random()*o.length)])});
  if(!same)$('#back').onclick=()=>show(today());
@@ -116,13 +123,39 @@ gallery(){
  main.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>show(PAINTINGS.find(p=>p.id===b.dataset.p)));
 },
 remind(){
+ const t=load('time','21:30'),mode=pushMode();
  main.innerHTML=`<div class="pad page inv"><h1>每天提醒自己放鬆</h1><p>選一個你通常能停下來的時間。</p>
- <label class="time" for="at">提醒時間<input type="time" id="at" value="${load('time','21:30')}"></label>
- <button class="go" id="cal">加入行事曆</button>
- <p class="note" id="msg" aria-live="polite">會建立一個每天重複的行事曆活動，時間到了，手機就會通知你。想取消時，在行事曆刪除這個活動即可。</p></div>`;
- $('#at').onchange=e=>e.target.value&&save('time',e.target.value);
- $('#cal').onclick=addCal;
+ <label class="time" for="at">提醒時間<input type="time" id="at" value="${t}"></label><div id="how"></div>
+ <p class="note" id="msg" aria-live="polite"></p></div>`;
+ const how=$('#how'),cal='<button class="btn2" id="cal">改用 iPhone 行事曆提醒</button>';
+ if(mode==='calendar'){how.innerHTML='<button class="go" id="cal">加入行事曆</button>';tell('會建立一個每天重複的行事曆活動，時間到了，手機就會通知你。想取消時，在行事曆刪除這個活動即可。')}
+ else if(mode==='install'){how.innerHTML=`<p><b>先加到主畫面，才能收到通知</b></p><ol class="steps"><li>在 Safari 按「分享」按鈕</li><li>選「加入主畫面」，再按「加入」</li><li>從主畫面打開 after:impression，回到這一頁</li></ol>${cal}`}
+ else if(mode==='denied'){how.innerHTML=`<p>通知目前是關閉的。請到手機的「設定」，在「通知」裡找到 after:impression，打開「允許通知」。</p>${cal}`}
+ else if(load('push',false)){how.innerHTML='<button class="go" id="try">傳一則通知試試看</button><button class="btn2" id="off">關閉每日提醒</button>';tell(`每天 ${t} 會通知你。`);$('#try').onclick=busy(tryPush);$('#off').onclick=busy(pushOff)}
+ else{how.innerHTML=`<button class="go" id="on">每天提醒我</button>${cal}`;tell('時間到了，會傳來今天那幅畫的一句話。');$('#on').onclick=busy(pushOn)}
+ $('#at').onchange=busy(async e=>{const v=e.target.value;if(!v)return;save('time',v);if(mode==='push'&&load('push',false)){await syncPush();tell(`改好了，每天 ${v} 會通知你。`)}});
+ if($('#cal'))$('#cal').onclick=addCal;
 }};
+
+const tell=t=>{const m=$('#msg');if(m)m.textContent=t};
+// 每日推播。iPhone 要先加到主畫面才支援。
+const pushMode=()=>{
+ if(!PUSH_URL||window.claude)return'calendar';
+ if('PushManager'in window&&'Notification'in window&&'serviceWorker'in navigator)return Notification.permission==='denied'?'denied':'push';
+ return/iPhone|iPad/.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&/Mac/.test(navigator.userAgent))?'install':'calendar'};
+const api=async(method,path,body)=>{const r=await fetch(PUSH_URL+path,{method,body:body&&JSON.stringify(body),signal:AbortSignal.timeout(15e3)}),j=await r.json().catch(()=>({}));if(!r.ok)throw Object.assign(Error(j.error),{status:r.status});return j};
+const busy=f=>async e=>{const b=e.currentTarget;b.disabled=true;try{await f(e)}catch(x){console.error(x);tell(x.message==='denied'?'你還沒有允許通知。想開啟時，再按一次就可以。':'現在連不上提醒服務，請過一會兒再試。')}finally{b.disabled=false}};
+const syncPush=async()=>{
+ const reg=await navigator.serviceWorker.ready,{key}=await api('GET','/key'),raw=Uint8Array.from(atob(key.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
+ let s=await reg.pushManager.getSubscription();
+ const old=s?.options?.applicationServerKey&&new Uint8Array(s.options.applicationServerKey);
+ if(s&&old&&old.join()!==raw.join()){await s.unsubscribe();s=null}
+ s??=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:raw});
+ const j=s.toJSON();await api('PUT','/sub',{endpoint:s.endpoint,p256dh:j.keys.p256dh,auth:j.keys.auth,time:load('time','21:30'),tz:Intl.DateTimeFormat().resolvedOptions().timeZone});return s};
+const again=()=>{if(location.hash==='#remind')view()};
+const pushOn=async()=>{if(await Notification.requestPermission()!=='granted'){if(Notification.permission==='denied')again();throw Error('denied')}await syncPush();save('push',true);again();tell(`設定好了，每天 ${load('time','21:30')} 會通知你。`)};
+const pushOff=async()=>{const s=await(await navigator.serviceWorker.ready).pushManager.getSubscription();if(s){await api('DELETE','/sub',{endpoint:s.endpoint});await s.unsubscribe()}save('push',false);again();tell('已關閉每日提醒。')};
+const tryPush=async()=>{const s=await syncPush();try{await api('POST','/test',{endpoint:s.endpoint});tell('送出了，通知應該很快就到。')}catch(e){if(e.status!==429)throw e;tell('剛剛才送過一則，請等二十秒再試。')}};
 
 // 每天重複的行事曆活動，由手機內建的行事曆負責通知
 const ics=t=>{const p=n=>String(n).padStart(2,'0'),[h,m]=t.split(':').map(Number),d=new Date;d.setHours(h,m,0,0);if(d<new Date)d.setDate(d.getDate()+1);
@@ -135,6 +168,18 @@ const addCal=async()=>{const t=$('#at').value,msg=$('#msg');if(!t){msg.textConte
   else{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'text/calendar'}));a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),6e4)}
   msg.textContent='行事曆檔案準備好了。打開它，再按「加入」就完成了。'
  }catch{msg.textContent='這裡沒辦法存檔案。你可以在 iPhone 的「提醒事項」或「行事曆」裡，自己新增一個每天的提醒。'}};
+
+// 存到相簿或分享：圖片先做好，按下按鈕時才能立刻叫出 iPhone 的分享選單
+const give=$('#share'),pic=$('#share .pic img'),snd=$('#send'),hint=$('#share .note');let shape='card',file=null,turn=0;
+const make=async()=>{const n=++turn;file=null;snd.disabled=true;snd.textContent='正在準備圖片';pic.hidden=true;hint.textContent='';
+ $('#shapes').innerHTML=Object.entries(SHAPES).map(([k,v])=>`<button data-k="${k}" aria-pressed="${k===shape}">${v[0]}</button>`).join('');
+ $('#shapes').querySelectorAll('button').forEach(b=>b.onclick=()=>{shape=b.dataset.k;make()});
+ try{const f=await drawShare(cur,shape);if(n!==turn)return;file=f;if(pic.src)URL.revokeObjectURL(pic.src);pic.src=URL.createObjectURL(f);pic.alt=`${cur.t}的${SHAPES[shape][0]}`;pic.hidden=false;
+  const can=navigator.canShare?.({files:[f]});snd.disabled=false;snd.textContent=can?'分享或存到相簿':'下載圖片';hint.textContent=can?'在選單裡選「儲存影像」，就會存到相簿。':'也可以長按圖片來儲存。'}
+ catch(e){console.error(e);if(n===turn){snd.textContent='圖片沒有準備好';hint.textContent='請關閉後再試一次。'}}};
+const openShare=()=>{give.showModal();make()};
+snd.onclick=async()=>{if(!file)return;if(navigator.canShare?.({files:[file]})){try{await navigator.share({files:[file]})}catch(e){if(e.name!=='AbortError')hint.textContent='分享選單打不開。你可以長按圖片來儲存。'}}else{const a=document.createElement('a');a.href=pic.src;a.download=file.name;a.click()}};
+$('#shut').onclick=()=>give.close();give.onclose=()=>{turn++};
 
 // 慢慢看：先看全圖，再依序移到三個細節
 let step=0;const im=$('#stage img');
@@ -151,5 +196,12 @@ const view=()=>{stop();const v=views[location.hash.slice(1)]?location.hash.slice
 addEventListener('hashchange',view);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&day!==dayNo()){day=dayNo();cur=today();view()}});
 if(!location.hash)history.replaceState(null,'','#today');view();
-if(!window.claude&&'serviceWorker'in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+if(!window.claude&&'serviceWorker'in navigator&&location.protocol!=='file:'){
+ const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.register('sw.js').catch(()=>{});
+ // 有新版本時，在沒有打擾到人的時候重新載入
+ navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!timers.length&&!dlg.open&&!give.open)location.reload()});
+ navigator.serviceWorker.addEventListener('message',e=>{if(e.data==='today'){dlg.close();give.close();show(today())}});
+ // 換手機時區或系統更新訂閱後，打開 App 就會重新同步
+ if(load('push',false)&&pushMode()==='push'&&Notification.permission==='granted')syncPush().catch(()=>{});
+}
 }</script></body></html>

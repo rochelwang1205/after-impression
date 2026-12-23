@@ -5,7 +5,8 @@
 - 今天：依日期選出一幅畫，配上療癒的話、介紹和放鬆小練習
 - 慢慢看：帶你看三個細節
 - 呼吸：一分鐘呼吸練習
-- 提醒：產生每天重複的行事曆活動
+- 分享：做成分享卡片或手機桌布，存到相簿
+- 提醒：每日推播（iPhone 要先加到主畫面），或改用行事曆
 
 ## 在自己的電腦上執行
 
@@ -17,7 +18,16 @@
 
 1. 把圖片放進 `img/`，檔名是 `<id>.jpg`
 2. 在 `paintings.js` 加一筆資料
-3. 在 `sw.js` 的清單加上 `<id>`，並把版本號 `V` 加一
+3. 把 `sw.js` 的版本號 `V` 加一（改動任何檔案都要）
+
+## 每日推播服務
+
+`push/` 是一個 Cloudflare Worker，免費方案就夠用。它只存推播網址與金鑰、提醒時間和時區。
+
+[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/rochelwang1205/after-impression/tree/main/push)
+
+部署後，把 Worker 的網址填進 `config.js` 的 `PUSH_URL`，再把 `sw.js` 的版本號加一。
+測試：`cd push && npm test`
 
 ## 圖片來源
 

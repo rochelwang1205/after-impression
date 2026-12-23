@@ -71,3 +71,6 @@ const PAINTINGS = [
  rest:'站起來伸個懶腰，手舉高，慢慢數到五。',
  look:[[78,38,2.6,'她專心擺著水果，像在做今天最重要的事。'],[20,28,2.4,'窗外是涼涼的綠色，樹上開滿白花。'],[42,68,2.8,'藍色的藤蔓從桌上爬到牆上。沿著它走走看。']]}
 ];
+// 以當地日期選畫：同一天永遠是同一幅。App、通知和小工具都用這個函式。
+const dayNo = (d = new Date) => Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5);
+const paintingOf = d => PAINTINGS[dayNo(d) % PAINTINGS.length];
