@@ -228,8 +228,9 @@ if(!window.claude&&'serviceWorker'in navigator&&location.protocol!=='file:'){
 
  // 先把接下來一週的畫和所有縮圖存好，沒有網路時也看得到
  navigator.serviceWorker.ready.then(()=>setTimeout(async()=>{
-  // 一張一張來，不和正在看的畫面搶網路
-  for(const u of[...PAINTINGS.map(thumb),...Array.from({length:7},(_,i)=>src(PAINTINGS[(dayNo()+i)%PAINTINGS.length]))])try{await(await fetch(u,{priority:'low'})).blob()}catch{return}},5e3));
+  // 先存小圖，再一張一張存大圖，不和正在看的畫面搶網路
+  const get=async u=>(await fetch(u,{priority:'low'})).blob();
+  try{await Promise.all(PAINTINGS.map(p=>get(thumb(p))));for(let i=0;i<7;i++)await get(src(PAINTINGS[(dayNo()+i)%PAINTINGS.length]))}catch{}},5e3));
  // 換手機時區或系統更新訂閱後，打開 App 就會重新同步
  if(load('push',false)&&pushMode()==='push'&&Notification.permission==='granted')syncPush().catch(()=>{});
 }
