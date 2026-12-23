@@ -52,6 +52,19 @@ svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
 .seg{display:flex;gap:18px;margin-bottom:16px}.seg button[aria-pressed=true]{font-weight:700;border-bottom:3px solid var(--pop)}
 #breathe{height:100%;display:grid;grid-template-rows:auto 1fr auto;text-align:center}
 .lung{place-self:center;width:min(58vw,250px,34vh);aspect-ratio:1;border-radius:50%;background-size:cover;transform:scale(.72);transition:transform 1s ease-in-out}
+.caps{place-self:center;width:min(54vw,230px,30vh);aspect-ratio:1;position:relative;animation:drop .9s cubic-bezier(.3,1.5,.5,1)}
+.caps i,.caps b{position:absolute;transition:transform .7s cubic-bezier(.3,1.3,.5,1),opacity .7s}
+.caps i{inset:0;border-radius:50%;background-size:cover;transform:scale(.4);opacity:0}
+.caps b{left:0;width:100%;height:49%;background:var(--pop);border-radius:999px 999px 0 0;top:0}.caps b+b{top:auto;bottom:0;background:var(--ink);border-radius:0 0 999px 999px}
+.caps.open{cursor:default}.caps.open i{transform:none;opacity:1}.caps.open b{transform:translateY(-70%) rotate(-16deg);opacity:0}.caps.open b+b{transform:translateY(70%) rotate(10deg)}
+@keyframes drop{0%{transform:translateY(-70vh) rotate(-80deg)}60%{transform:none}75%{transform:translateY(-22px) rotate(8deg)}}
+.machine{width:240px;margin:0 auto 26px}.globe{height:240px;border-radius:50%;border:4px solid;position:relative;overflow:hidden;display:grid;place-items:center;text-align:center;font-size:15px;line-height:1.5}
+.globe p{max-width:150px;margin:0}.globe i{position:absolute;left:50%;top:50%;width:44px;height:44px;margin:-22px;border-radius:50%;background-size:cover}
+.stand{height:72px;margin:-5px auto 0;width:176px;background:var(--ink);border-radius:14px 14px 22px 22px;position:relative;display:grid;place-items:center}.stand:before{content:"";width:40px;height:40px;border-radius:50%;background:var(--pop)}.stand:after{content:"";position:absolute;width:40px;height:8px;border-radius:9px;background:var(--ink);transform:rotate(-35deg)}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;list-style:none;margin:16px 0 0;padding:0;text-align:center;font-size:13px}
+.week b{display:grid;place-items:center;width:36px;height:36px;margin:4px auto 0;border-radius:50%;border:1.5px dashed;font-size:15px}.week .did{background:var(--ink);color:var(--bg);border-style:solid;border-color:var(--ink)}.week .now{font-weight:700;text-decoration:underline;text-underline-offset:4px}.week .now b{text-decoration:none}
+.page h2{font-variant-numeric:lining-nums;font-size:23px;line-height:1.3;margin-top:36px}
+.shelf{display:grid;grid-template-columns:repeat(4,1fr);gap:14px 12px;margin-top:16px}.shelf>*{aspect-ratio:1;border-radius:50%;background-size:cover;min-height:0}.shelf span{border:1.5px dashed;opacity:.4}
 .say{font-size:30px;min-height:46px}.left{margin:4px 0 20px;font-size:15px}
 .time{display:flex;align-items:center;justify-content:space-between;gap:14px;border-block:1.5px solid;padding:14px 0;margin-bottom:18px}
 .pick{display:flex;align-items:center;justify-content:space-between;border-bottom:1.5px solid;margin-top:26px;padding:8px 0}
@@ -95,6 +108,16 @@ const langBtn=()=>`<button class="lang" data-lang lang="${L===TEXT.en?'zh-Hant':
 const dress=()=>{if(L===TEXT.zh&&!$('#wenkai'))document.head.append(Object.assign(document.createElement('link'),{id:'wenkai',rel:'stylesheet',href:'https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&display=swap'}));document.documentElement.lang=L.html;rememberLang(L.code);$('nav').ariaLabel=L.menu;document.querySelectorAll('nav span').forEach((e,i)=>e.textContent=L.nav[i]);$('#look').ariaLabel=L.look;$('#share').ariaLabel=L.save;document.querySelectorAll('.x').forEach(e=>e.ariaLabel=L.close)};
 document.addEventListener('click',e=>{if(e.target.closest('[data-lang]'))setLang(L===TEXT.en?'zh':'en')});
 const paint=()=>{const r=document.documentElement.style;r.setProperty('--bg',cur.bg);r.setProperty('--ink',cur.ink);r.setProperty('--pop',cur.pop);$('meta[name=theme-color]').content=cur.bg};
+// 每完成一分鐘呼吸就記一筆 [時間, 畫的 id]，收藏和每週次數都從這裡算出來
+let breaths=load('breaths',[]);
+const ball=p=>`background-image:url(${thumb(p)});background-position:${p.pos}`,byId=id=>PAINTINGS.find(p=>p.id===id);
+const monday=back=>{const d=new Date;return new Date(d.getFullYear(),d.getMonth(),d.getDate()-(d.getDay()+6)%7-back*7)};
+const week=(back=0)=>breaths.filter(([t])=>t>=+monday(back)&&t<+monday(back-1));
+// 先得到剛剛陪你呼吸的那顆，已經有了就從還沒收集的畫裡抽，全部收集完才會重複
+const collect=()=>{const got=new Set(breaths.map(b=>b[1])),rest=PAINTINGS.filter(p=>!got.has(p.id)),pool=rest.length?rest:PAINTINGS;
+ const p=got.has(cur.id)?pool[Math.floor(Math.random()*pool.length)]:cur;breaths=[...breaths,[Date.now(),p.id]];save('breaths',breaths);return p};
+// 呼吸時不讓螢幕自動關閉，有些手機不支援
+let lock=null;const awake=async on=>{try{if(on)lock=await navigator.wakeLock?.request('screen');else{await lock?.release();lock=null}}catch{}};
 const show=p=>{cur=p;if(location.hash==='#today')view();else location.hash='today'};
 
 const views={
@@ -115,15 +138,35 @@ today(){
 breathe(){
  main.innerHTML=`<div id="breathe" class="pad page inv"><div><h1>${L.breathe}</h1><p style="margin:6px 0 0">${L.how}</p></div>
  <div class="lung" style="background-image:url(${src(cur)}),url(${thumb(cur)});background-position:${cur.pos}"></div>
- <div><p class="say" aria-live="polite">${L.ready}</p><p class="left">&nbsp;</p><button class="go" id="start">${L.start}</button></div></div>`;
+ <div><p class="say" aria-live="polite">${L.ready}</p><p class="left">&nbsp;</p><button class="go" id="start">${L.start}</button><button class="btn2" id="mine">${L.mine(week().length)}</button></div></div>`;
+ $('#mine').onclick=()=>location.hash='balls';
  const lung=$('.lung'),say=$('.say'),left=$('.left'),b=$('#start');
- const reset=t=>{stop();say.textContent=t;left.innerHTML='&nbsp;';b.textContent=L.start;lung.style.transition='transform 1s';lung.style.transform='';b.onclick=run};
- const run=()=>{b.textContent=L.stop;b.onclick=()=>reset(L.paused);
+ const reset=t=>{stop();awake(false);say.textContent=t;left.innerHTML='&nbsp;';b.textContent=L.start;lung.style.transition='transform 1s';lung.style.transform='';b.onclick=run};
+ const run=()=>{awake(true);b.textContent=L.stop;b.onclick=()=>reset(L.paused);
   for(let i=0;i<6;i++){
    timers.push(setTimeout(()=>{say.textContent=L.in;left.textContent=L.left(6-i);lung.style.transition='transform 4s ease-in-out';lung.style.transform='scale(1.12)'},i*1e4));
    timers.push(setTimeout(()=>{say.textContent=L.out;lung.style.transition='transform 6s ease-in-out';lung.style.transform='scale(.72)'},i*1e4+4e3))}
-  timers.push(setTimeout(()=>reset(L.done),6e4))};
+  timers.push(setTimeout(prize,6e4))};
+ const prize=()=>{const p=collect();reset(L.done);$('#mine').textContent=L.mine(week().length);
+  const c=document.createElement('button');c.className='caps';c.ariaLabel=L.open;c.innerHTML=`<i style="${ball(p)}"></i><b></b><b></b>`;lung.replaceWith(c);left.textContent=L.gift;b.textContent=L.open;
+  b.onclick=c.onclick=()=>{c.className='caps open';c.disabled=true;c.ariaLabel=tx(p).name;say.textContent=tx(p).name;left.textContent=L.got(new Set(breaths.map(b=>b[1])).size,PAINTINGS.length);b.textContent=L.more;b.onclick=view}};
  b.onclick=run;
+},
+balls(){
+ const now=week(),last=week(1).length,got=new Set(breaths.map(b=>b[1])),tally=Array(7).fill(0),d0=monday(0),idx=(new Date().getDay()+6)%7;
+ now.forEach(([t])=>tally[(new Date(t).getDay()+6)%7]++);
+ // 把球從底部往上一排一排放進圓罩，最多 17 顆
+ const spots=[];for(let y=94;y>-90;y-=44){const n=Math.floor(2*Math.sqrt(94*94-y*y)/46)+1;for(let i=0;i<n;i++)spots.push([(i-(n-1)/2)*46,y])}
+ const name=i=>new Intl.DateTimeFormat(L.locale,{weekday:L===TEXT.en?'short':'narrow'}).format(new Date(d0.getFullYear(),d0.getMonth(),d0.getDate()+i));
+ main.innerHTML=`<div class="pad page inv"><h1>${L.balls}</h1><p>${L.ballsNote}</p>
+ <div class="machine" aria-hidden="true"><div class="globe">${now.length?now.slice(-spots.length).map(([,id],i)=>`<i style="${ball(byId(id)??cur)};transform:translate(${spots[i][0]}px,${spots[i][1]}px)"></i>`).join(''):`<p>${L.empty}</p>`}</div><div class="stand"></div></div>
+ <button class="go" id="air">${L.earn}</button>
+ <h2>${L.week(now.length)}</h2>${last?`<p class="note" style="margin-top:4px">${L.last(last)}</p>`:''}
+ <ul class="week">${tally.map((n,i)=>`<li class="${i===idx?'now':''}">${name(i)}<b class="${n?'did':''}">${n||''}</b></li>`).join('')}</ul>
+ <h2>${L.shelf(got.size,PAINTINGS.length)}</h2><p class="note" style="margin-top:4px">${L.shelfNote}</p>
+ <div class="shelf">${PAINTINGS.map(p=>got.has(p.id)?`<button data-p="${p.id}" aria-label="${tx(p).name}" style="${ball(p)}"></button>`:'<span></span>').join('')}</div></div>`;
+ $('#air').onclick=()=>location.hash='breathe';
+ main.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>show(byId(b.dataset.p)));
 },
 gallery(){
  const list=only?PAINTINGS.filter(p=>likes.includes(p.id)):PAINTINGS;
@@ -214,7 +257,7 @@ const openLook=()=>{step=0;const big=new Image,p=cur;big.src=full(p);big.decode(
 $('#next').onclick=()=>{if(step<3){step++;talk()}else dlg.close()};$('#close').onclick=()=>dlg.close();addEventListener('resize',()=>dlg.open&&place());
 
 const stop=()=>{timers.forEach(clearTimeout);timers=[]};
-const view=()=>{stop();const v=views[location.hash.slice(1)]?location.hash.slice(1):'today';paint();views[v]();main.scrollTop=0;document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'))};
+const view=()=>{stop();awake(false);const v=views[location.hash.slice(1)]?location.hash.slice(1):'today';paint();views[v]();main.scrollTop=0;document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+(v==='balls'?'breathe':v)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'))};
 addEventListener('hashchange',view);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&day!==dayNo()){day=dayNo();cur=today();view()}});
 dress();if(!location.hash)history.replaceState(null,'','#today');view();
@@ -223,7 +266,7 @@ if(!window.claude&&'serviceWorker'in navigator&&location.protocol!=='file:'){
   // iPhone 從背景切回 App 時不會重新載入，所以每次回來都主動檢查新版
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)r.update().catch(()=>{})})}).catch(()=>{});
  // 有新版本時，在沒有打擾到人的時候重新載入
- navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!timers.length&&!dlg.open&&!give.open)location.reload()});
+ navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!timers.length&&!$('.caps')&&!dlg.open&&!give.open)location.reload()});
  navigator.serviceWorker.addEventListener('message',e=>{if(e.data==='today'){dlg.close();give.close();show(today())}});
 
  // 先把接下來一週的畫和所有縮圖存好，沒有網路時也看得到
