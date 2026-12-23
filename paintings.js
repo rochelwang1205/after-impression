@@ -130,6 +130,8 @@ const PAINTINGS = [
  en:['Bordighera','Plans can stretch\ntoward the sun.','Monet went to Bordighera, on the Italian coast, for three weeks and stayed almost three months. Painting the strong light there, he wrote, was like fencing and wrestling with the sun.','Change one small plan today, just because it would feel good.',['The town glows between the trees, warm as bread.','The trunks twist and lean, and still hold up all that green.','A strip of deep blue: the sea was there all along.']],
  zh:['博爾迪蓋拉','計畫可以改，\n往有陽光的地方去。','莫內原本只打算在義大利海邊的博爾迪蓋拉待三個星期，結果住了將近三個月。他在信中說，要畫出那裡強烈的光，就像和太陽鬥劍、摔角。','今天改一個小計畫，只因為這樣會比較開心。',['小鎮在樹林間發亮，像剛出爐的麵包。','樹幹彎彎斜斜的，還是撐起滿滿的綠。','一道深深的藍，原來海一直都在。']]},
 ];
+// 圖片的寬高比，讓版面在圖片下載前就固定
+const RATIO = {"snake": 1.11, "sunflowers": 0.793, "mist": 1.03, "kiss": 0.996, "rainy": 1.288, "mountain": 1.32, "fishing": 1.206, "apples": 1.249, "parliament": 1.146, "cards": 1.219, "poppy": 1.54, "comp4": 1.581, "garden": 0.747, "cafe": 1.267, "sandvika": 1.278, "comp7": 1.522, "marseille": 1.248, "starry": 1.263, "sisters": 0.806, "lilies": 1.042, "ball": 1.277, "bedroom": 1.277, "louveciennes": 1.522, "jatte": 1.493, "flowers": 0.684, "wheat": 1.693, "tiger": 1.252, "red": 1.213, "bridge": 1.124, "poet": 1.269, "lake": 1.194, "andelys": 1.53, "station": 1.333, "tulips": 0.705, "mill": 0.691, "cliff": 1.249, "fruit": 1.208, "house": 1.224, "bigtree": 1.268, "bordighera": 1.242};
 // 取出某種語言的內容
 const textOf = (p, lang) => { const zh = lang === 'zh', [t, heal, intro, rest, look] = p[zh ? 'zh' : 'en'], a = ARTISTS[p.by][+zh];
  return { t, heal, intro, rest, look, a, y: zh ? p.y.replace('c. ', '約 ').replace('0s', '0 年代') : p.y, name: zh ? `《${t}》` : t, full: zh ? `${a}《${t}》` : `${t} by ${a}` } };

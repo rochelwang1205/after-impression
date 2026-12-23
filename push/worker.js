@@ -42,18 +42,22 @@ export async function vapid(endpoint, keys, subject, now = Date.now()) {
   return `vapid t=${head}.${b64(sig)}, k=${keys.pub}`;
 }
 
+const vapidRow = db => db.prepare("SELECT v FROM meta WHERE k = 'vapid'").first();
 let ready;
 const setup = db => ready ??= (async () => {
+  // 平常只要查一次。第一次使用時資料表還不存在，才需要建立
+  let row = await vapidRow(db).catch(() => null);
+  if (row) return JSON.parse(row.v);
   await db.batch([
     db.prepare('CREATE TABLE IF NOT EXISTS subs (endpoint TEXT PRIMARY KEY, p256dh TEXT NOT NULL, auth TEXT NOT NULL, time TEXT NOT NULL, tz TEXT NOT NULL, next INTEGER NOT NULL, tested INTEGER NOT NULL DEFAULT 0)'),
     db.prepare('CREATE INDEX IF NOT EXISTS subs_next ON subs (next)'),
     db.prepare('CREATE TABLE IF NOT EXISTS meta (k TEXT PRIMARY KEY, v TEXT NOT NULL)')]);
-  let row = await db.prepare("SELECT v FROM meta WHERE k = 'vapid'").first();
+  row = await vapidRow(db);
   if (!row) {
     const p = await crypto.subtle.generateKey(SIGN, true, ['sign', 'verify']);
     const v = JSON.stringify({ pub: b64(await crypto.subtle.exportKey('raw', p.publicKey)), jwk: await crypto.subtle.exportKey('jwk', p.privateKey) });
     await db.prepare("INSERT OR IGNORE INTO meta VALUES ('vapid', ?)").bind(v).run();
-    row = await db.prepare("SELECT v FROM meta WHERE k = 'vapid'").first();
+    row = await vapidRow(db);
   }
   return JSON.parse(row.v);
 })().catch(e => { ready = undefined; throw e });
@@ -83,17 +87,15 @@ export default {
       if (route === 'DELETE /sub') { await env.DB.prepare('DELETE FROM subs WHERE endpoint = ?').bind(endpoint).run(); return reply({ ok: true }) }
       if (route === 'POST /test') {
         const now = Date.now(), s = await env.DB.prepare('UPDATE subs SET tested = ? WHERE endpoint = ? AND tested < ? RETURNING *').bind(now, endpoint, now - 20000).first();
-        if (!s) return reply({ error: 'unknown or too soon' }, 429);
+        if (!s) return await env.DB.prepare('SELECT 1 FROM subs WHERE endpoint = ?').bind(endpoint).first() ? reply({ error: 'too soon' }, 429) : reply({ error: 'unknown' }, 404);
         const status = await send(env, keys, s, 'test');
         return reply({ ok: status < 300, status }, status < 300 ? 200 : 502);
       }
       const { p256dh, auth, time, tz } = b;
       if (!validKey(p256dh, 65) || !validKey(auth, 16) || !/^([01]\d|2[0-3]):[0-5]\d$/.test(time) || typeof tz !== 'string' || !validTz(tz)) return reply({ error: 'bad subscription' }, 400);
-      const known = await env.DB.prepare('SELECT 1 FROM subs WHERE endpoint = ?').bind(endpoint).first();
-      if (!known && (await env.DB.prepare('SELECT COUNT(*) n FROM subs').first()).n >= MAX_SUBS) return reply({ error: 'full' }, 503);
       const next = nextAt(time, tz, Date.now());
-      await env.DB.prepare('INSERT INTO subs (endpoint, p256dh, auth, time, tz, next) VALUES (?1, ?2, ?3, ?4, ?5, ?6) ON CONFLICT (endpoint) DO UPDATE SET p256dh = ?2, auth = ?3, time = ?4, tz = ?5, next = ?6').bind(endpoint, p256dh, auth, time, tz, next).run();
-      return reply({ ok: true, next });
+      const saved = await env.DB.prepare('INSERT INTO subs (endpoint, p256dh, auth, time, tz, next) SELECT ?1, ?2, ?3, ?4, ?5, ?6 WHERE (SELECT COUNT(*) FROM subs) < ?7 OR EXISTS (SELECT 1 FROM subs WHERE endpoint = ?1) ON CONFLICT (endpoint) DO UPDATE SET p256dh = ?2, auth = ?3, time = ?4, tz = ?5, next = ?6 RETURNING next').bind(endpoint, p256dh, auth, time, tz, next, MAX_SUBS).first();
+      return saved ? reply({ ok: true, next, key: keys.pub }) : reply({ error: 'full' }, 503);
     } catch (e) { console.error(e); return reply({ error: 'server' }, 500) }
   },
 

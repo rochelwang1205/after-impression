@@ -43,6 +43,7 @@ test('訂閱、測試、每日發送與退訂', async t => {
   assert.equal((await call('PUT', '/sub', { ...sub, time: '07:00' }))[0], 200);
   assert.equal(env.DB.db.prepare('SELECT COUNT(*) n FROM subs').get().n, 1);
   assert.equal((await call('POST', '/test', sub))[0], 200); assert.equal((await call('POST', '/test', sub))[0], 429);
+  assert.equal((await call('POST', '/test', { endpoint: 'https://web.push.apple.com/unknown' }))[0], 404);
 
   // 用公開金鑰驗證簽章
   const [, jwt, k] = sent[0].o.headers.Authorization.match(/^vapid t=(.+), k=(.+)$/), [hd, pl, sg] = jwt.split('.');

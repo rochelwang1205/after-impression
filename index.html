@@ -6,8 +6,9 @@
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="after:impression">
 <meta name="theme-color" content="#16302b">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Young+Serif&display=swap">
+<link rel="preload" href="head.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+@font-face{font-family:"Young Serif";src:url(head.woff2) format("woff2");font-display:swap}
 :root{color-scheme:light;--head:"LXGW WenKai TC","Kaiti TC",serif;--bg:#16302b;--ink:#e9efdf;--pop:#efaaa5;--top:env(safe-area-inset-top,0px);--bot:env(safe-area-inset-bottom,0px)}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 html,body{height:100%;margin:0}
@@ -87,10 +88,11 @@ const load=(k,d)=>{try{return JSON.parse(localStorage.getItem('ai.'+k))??d}catch
 const today=()=>paintingOf();
 let L=TEXT[load('lang','en')]??TEXT.en;const tx=p=>textOf(p,L.code);
 let day=dayNo(),cur=today(),likes=load('likes',[]),only=false,timers=[];
-const src=p=>`img/${p.id}.jpg`,thumb=p=>`img/t/${p.id}.jpg`,heart='<svg viewBox="0 0 24 24"><path d="M12 20S4 15 4 9a4.2 4.2 0 0 1 8-2 4.2 4.2 0 0 1 8 2c0 6-8 11-8 11Z"/></svg>';
+// 三種大小：thumb 立刻顯示，src 用在畫面上，full 只在慢慢看和分享時下載
+const src=p=>`img/m/${p.id}.webp`,thumb=p=>`img/t/${p.id}.webp`,full=p=>`img/${p.id}.jpg`,heart='<svg viewBox="0 0 24 24"><path d="M12 20S4 15 4 9a4.2 4.2 0 0 1 8-2 4.2 4.2 0 0 1 8 2c0 6-8 11-8 11Z"/></svg>';
 const setLang=code=>{L=TEXT[code];save('lang',code);dress();view()};
 const langBtn=()=>`<button class="lang" data-lang lang="${L===TEXT.en?'zh-Hant':'en'}" aria-label="${L.otherLabel}">${L.other}</button>`;
-const dress=()=>{document.documentElement.lang=L.html;rememberLang(L.code);$('nav').ariaLabel=L.menu;document.querySelectorAll('nav span').forEach((e,i)=>e.textContent=L.nav[i]);$('#look').ariaLabel=L.look;$('#share').ariaLabel=L.save;document.querySelectorAll('.x').forEach(e=>e.ariaLabel=L.close)};
+const dress=()=>{if(L===TEXT.zh&&!$('#wenkai'))document.head.append(Object.assign(document.createElement('link'),{id:'wenkai',rel:'stylesheet',href:'https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&display=swap'}));document.documentElement.lang=L.html;rememberLang(L.code);$('nav').ariaLabel=L.menu;document.querySelectorAll('nav span').forEach((e,i)=>e.textContent=L.nav[i]);$('#look').ariaLabel=L.look;$('#share').ariaLabel=L.save;document.querySelectorAll('.x').forEach(e=>e.ariaLabel=L.close)};
 document.addEventListener('click',e=>{if(e.target.closest('[data-lang]'))setLang(L===TEXT.en?'zh':'en')});
 const paint=()=>{const r=document.documentElement.style;r.setProperty('--bg',cur.bg);r.setProperty('--ink',cur.ink);r.setProperty('--pop',cur.pop);$('meta[name=theme-color]').content=cur.bg};
 const show=p=>{cur=p;if(location.hash==='#today')view();else location.hash='today'};
@@ -98,7 +100,7 @@ const show=p=>{cur=p;if(location.hash==='#today')view();else location.hash='toda
 const views={
 today(){
  const same=cur===today(),w=tx(cur),d=new Intl.DateTimeFormat(L.locale,{month:'long',day:'numeric',weekday:'long'}).format(new Date);
- main.innerHTML=`<button class="hero" id="open"><img src="${src(cur)}" alt="${w.full}" style="object-position:${cur.pos}"><span>${L.slow}</span></button>
+ main.innerHTML=`<button class="hero" id="open"><img src="${src(cur)}" alt="${w.full}" fetchpriority="high" style="object-position:${cur.pos};background:url(${thumb(cur)}) ${cur.pos}/cover"><span>${L.slow}</span></button>
  <div class="pad"><div class="date"><span>${same?d:L.picked}</span>${langBtn()}</div><h1 class="heal">${w.heal}</h1>
  <div class="name"><div><h2>${w.name}</h2><p>${w.a}${L===TEXT.en?', ':'，'}${w.y}</p></div><div class="acts"><button class="like share" id="give" aria-label="${L.save}"><svg viewBox="0 0 24 24"><path d="M12 15V3m0 0L8 7m4-4 4 4M6 11H5v10h14V11h-1"/></svg></button><button class="like" id="like" aria-label="${L.like}" aria-pressed="${likes.includes(cur.id)}">${heart}</button></div></div>
  <p>${w.intro}</p>
@@ -112,7 +114,7 @@ today(){
 },
 breathe(){
  main.innerHTML=`<div id="breathe" class="pad page inv"><div><h1>${L.breathe}</h1><p style="margin:6px 0 0">${L.how}</p></div>
- <div class="lung" style="background-image:url(${src(cur)});background-position:${cur.pos}"></div>
+ <div class="lung" style="background-image:url(${src(cur)}),url(${thumb(cur)});background-position:${cur.pos}"></div>
  <div><p class="say" aria-live="polite">${L.ready}</p><p class="left">&nbsp;</p><button class="go" id="start">${L.start}</button></div></div>`;
  const lung=$('.lung'),say=$('.say'),left=$('.left'),b=$('#start');
  const reset=t=>{stop();say.textContent=t;left.innerHTML='&nbsp;';b.textContent=L.start;lung.style.transition='transform 1s';lung.style.transform='';b.onclick=run};
@@ -126,7 +128,7 @@ breathe(){
 gallery(){
  const list=only?PAINTINGS.filter(p=>likes.includes(p.id)):PAINTINGS;
  main.innerHTML=`<div class="pad page"><h1>${L.gallery}</h1><p>${L.galleryNote(PAINTINGS.length)}</p><div class="seg"><button aria-pressed="${!only}" id="all">${L.all}</button><button aria-pressed="${only}" id="fav">${L.fav}</button></div>
- ${list.length?`<div class="wall">${list.map(p=>`<button data-p="${p.id}"><img src="${thumb(p)}" alt="" loading="lazy">${tx(p).name}<small>${tx(p).a}</small></button>`).join('')}</div>`:`<p>${L.none}</p>`}</div>`;
+ ${list.length?`<div class="wall">${list.map(p=>`<button data-p="${p.id}"><img src="${thumb(p)}" alt="" loading="lazy" decoding="async" style="aspect-ratio:${RATIO[p.id]};background:${p.bg}">${tx(p).name}<small>${tx(p).a}</small></button>`).join('')}</div>`:`<p>${L.none}</p>`}</div>`;
  $('#all').onclick=()=>{only=false;view()};$('#fav').onclick=()=>{only=true;view()};
  main.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>show(PAINTINGS.find(p=>p.id===b.dataset.p)));
 },
@@ -141,7 +143,8 @@ remind(){
  else if(mode==='denied')how.innerHTML=`<p>${L.denied}</p>${cal}`;
  else if(load('push',false)){how.innerHTML=`<button class="go" id="try">${L.try}</button><button class="btn2" id="off">${L.off}</button>`;tell(L.daily(clock(t)));$('#try').onclick=busy(tryPush);$('#off').onclick=busy(pushOff)}
  else{how.innerHTML=`<button class="go" id="on">${L.on}</button>${cal}`;tell(L.onNote);$('#on').onclick=busy(pushOn)}
- $('#at').onchange=busy(async e=>{const v=e.target.value;if(!v)return;save('time',v);if(mode==='push'&&load('push',false)){await syncPush();tell(L.changed(clock(v)))}});
+ if(mode==='push')pushKey().catch(()=>{});
+ $('#at').onchange=busy(async e=>{const v=e.target.value;if(!v)return;save('time',v);if(mode==='push'&&load('push',false)){tell(L.wait);await sync?.catch(()=>{});await syncPush();tell(L.changed(clock(v)))}});
  if($('#cal'))$('#cal').onclick=addCal;
 }};
 
@@ -154,17 +157,27 @@ const pushMode=()=>{
  return/iPhone|iPad/.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&/Mac/.test(navigator.userAgent))?'install':'calendar'};
 const api=async(method,path,body)=>{const r=await fetch(PUSH_URL+path,{method,body:body&&JSON.stringify(body),signal:AbortSignal.timeout(15e3)}),j=await r.json().catch(()=>({}));if(!r.ok)throw Object.assign(Error(j.error),{status:r.status});return j};
 const busy=f=>async e=>{const b=e.currentTarget;b.disabled=true;try{await f(e)}catch(x){console.error(x);tell(x.message==='denied'?L.noPermission:L.offline)}finally{b.disabled=false}};
-const syncPush=async()=>{
- const reg=await navigator.serviceWorker.ready,{key}=await api('GET','/key'),raw=Uint8Array.from(atob(key.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
+// 金鑰先拿好存著，按下按鈕時就不用等
+let keyReady;const pushKey=()=>keyReady??=(async()=>{const k=load('key','');if(k)return k;const{key}=await api('GET','/key');save('key',key);return key})().catch(e=>{keyReady=null;throw e});
+let sync=null;const syncPush=()=>sync??=register().finally(()=>{sync=null});
+const register=async()=>{
+ const[reg,key]=await Promise.all([navigator.serviceWorker.ready,pushKey()]),raw=Uint8Array.from(atob(key.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
  let s=await reg.pushManager.getSubscription();
  const old=s?.options?.applicationServerKey&&new Uint8Array(s.options.applicationServerKey);
  if(s&&old&&old.join()!==raw.join()){await s.unsubscribe();s=null}
  s??=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:raw});
- const j=s.toJSON();await api('PUT','/sub',{endpoint:s.endpoint,p256dh:j.keys.p256dh,auth:j.keys.auth,time:load('time','21:30'),tz:Intl.DateTimeFormat().resolvedOptions().timeZone});return s};
+ const j=s.toJSON(),r=await api('PUT','/sub',{endpoint:s.endpoint,p256dh:j.keys.p256dh,auth:j.keys.auth,time:load('time','21:30'),tz:Intl.DateTimeFormat().resolvedOptions().timeZone});
+ if(r.key&&r.key!==key){save('key',r.key);keyReady=null;return register()}
+ return s};
 const again=()=>{if(location.hash==='#remind')view()};
-const pushOn=async()=>{if(await Notification.requestPermission()!=='granted'){if(Notification.permission==='denied')again();throw Error('denied')}await syncPush();save('push',true);again();tell(L.set(clock(load('time','21:30'))))};
-const pushOff=async()=>{const s=await(await navigator.serviceWorker.ready).pushManager.getSubscription();if(s){await api('DELETE','/sub',{endpoint:s.endpoint});await s.unsubscribe()}save('push',false);again();tell(L.offNote)};
-const tryPush=async()=>{const s=await syncPush();try{await api('POST','/test',{endpoint:s.endpoint});tell(L.sent)}catch(e){if(e.status!==429)throw e;tell(L.soon)}};
+const pushOn=async()=>{if(await Notification.requestPermission()!=='granted'){if(Notification.permission==='denied')again();throw Error('denied')}
+ // 先把按鈕換好，再到背景登記，失敗才換回來
+ const p=syncPush();save('push',true);again();tell(L.wait);
+ try{await p}catch(e){save('push',false);again();throw e}
+ tell(L.set(clock(load('time','21:30'))))};
+const pushOff=async()=>{await sync?.catch(()=>{});const s=await(await navigator.serviceWorker.ready).pushManager.getSubscription();if(s){await api('DELETE','/sub',{endpoint:s.endpoint});await s.unsubscribe()}save('push',false);again();tell(L.offNote)};
+const tryPush=async()=>{tell(L.sending);await sync;const test=async()=>{const s=await(await navigator.serviceWorker.ready).pushManager.getSubscription();if(!s)throw Object.assign(Error('gone'),{status:404});await api('POST','/test',{endpoint:s.endpoint})};
+ try{try{await test()}catch(e){if(e.status!==404)throw e;await syncPush();await test()}tell(L.sent)}catch(e){if(e.status!==429)throw e;tell(L.soon)}};
 
 // 每天重複的行事曆活動，由手機內建的行事曆負責通知
 const ics=t=>{const p=n=>String(n).padStart(2,'0'),[h,m]=t.split(':').map(Number),d=new Date;d.setHours(h,m,0,0);if(d<new Date)d.setDate(d.getDate()+1);
@@ -197,7 +210,7 @@ const place=()=>{const s=$('#stage'),W=s.clientWidth,H=s.clientHeight,w=im.natur
  const at=(c,V,v)=>v*k<=V?(V-v*k)/2:Math.min(0,Math.max(V-v*k,V/2-c/100*v*k));
  im.style.transform=`translate(${at(l?l[0]:50,W,w)}px,${at(l?l[1]:50,H,h)}px) scale(${k})`};
 const talk=()=>{$('.cap p').textContent=step?tx(cur).look[step-1]:L.whole;$('#next').textContent=step<3?L.next:L.end;place()};
-const openLook=()=>{step=0;im.src=src(cur);im.alt=tx(cur).full;im.style.transition='none';dlg.showModal();talk();const go=()=>{place();requestAnimationFrame(()=>requestAnimationFrame(()=>im.style.transition=''))};im.complete?go():im.onload=go};
+const openLook=()=>{step=0;const big=new Image,p=cur;big.src=full(p);big.decode().then(()=>{if(dlg.open&&cur===p){im.style.transition='none';im.onload=()=>{im.onload=null;place();requestAnimationFrame(()=>requestAnimationFrame(()=>im.style.transition=''))};im.src=big.src}}).catch(()=>{});im.src=src(cur);im.alt=tx(cur).full;im.style.transition='none';dlg.showModal();talk();const go=()=>{place();requestAnimationFrame(()=>requestAnimationFrame(()=>im.style.transition=''))};im.complete?go():im.onload=go};
 $('#next').onclick=()=>{if(step<3){step++;talk()}else dlg.close()};$('#close').onclick=()=>dlg.close();addEventListener('resize',()=>dlg.open&&place());
 
 const stop=()=>{timers.forEach(clearTimeout);timers=[]};
@@ -214,7 +227,9 @@ if(!window.claude&&'serviceWorker'in navigator&&location.protocol!=='file:'){
  navigator.serviceWorker.addEventListener('message',e=>{if(e.data==='today'){dlg.close();give.close();show(today())}});
 
  // 先把接下來一週的畫和所有縮圖存好，沒有網路時也看得到
- navigator.serviceWorker.ready.then(()=>setTimeout(()=>{for(let i=0;i<7;i++)fetch(src(PAINTINGS[(dayNo()+i)%PAINTINGS.length])).catch(()=>{});PAINTINGS.forEach(p=>fetch(thumb(p)).catch(()=>{}))},4e3));
+ navigator.serviceWorker.ready.then(()=>setTimeout(async()=>{
+  // 一張一張來，不和正在看的畫面搶網路
+  for(const u of[...PAINTINGS.map(thumb),...Array.from({length:7},(_,i)=>src(PAINTINGS[(dayNo()+i)%PAINTINGS.length]))])try{await(await fetch(u,{priority:'low'})).blob()}catch{return}},5e3));
  // 換手機時區或系統更新訂閱後，打開 App 就會重新同步
  if(load('push',false)&&pushMode()==='push'&&Notification.permission==='granted')syncPush().catch(()=>{});
 }
