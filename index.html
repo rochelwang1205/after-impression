@@ -91,6 +91,7 @@ dialog[open]{display:flex;flex-direction:column}
 #night .in{width:100%;max-width:560px;margin:0 auto;padding:12px 24px calc(20px + var(--bot))}#night h2{font-size:26px;line-height:1.35}#night .in>p{margin:6px 0 16px;font-size:15px}
 .wrap{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}.wrap button{padding:0 15px}
 #night.on{cursor:pointer}#night.on>*{transition:opacity 12s}#night.on:not(.peek)>*{opacity:0;pointer-events:none}#night.on.peek>*{transition-duration:.4s}
+.more{display:block;color:inherit;font-size:15px;text-underline-offset:4px;padding:10px 0;margin-top:10px}.more+.more{margin-top:0}.page .top{margin-top:22px}ul.steps{margin-top:10px}ul.steps li{margin-bottom:10px}.page h2+p{margin:8px 0 14px}
 .pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.pills .hear{margin:0}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
@@ -125,7 +126,7 @@ const monday=back=>{const d=new Date;return new Date(d.getFullYear(),d.getMonth(
 const week=(back=0)=>breaths.filter(([t])=>t>=+monday(back)&&t<+monday(back-1));
 // 先得到剛剛陪你呼吸的那顆，已經有了就從還沒收集的畫裡抽，全部收集完才會重複
 const collect=()=>{const got=new Set(breaths.map(b=>b[1])),rest=PAINTINGS.filter(p=>!got.has(p.id)),pool=rest.length?rest:PAINTINGS;
- const p=got.has(cur.id)?pool[Math.floor(Math.random()*pool.length)]:cur;breaths=[...breaths,[Date.now(),p.id]];save('breaths',breaths);return p};
+ const p=got.has(cur.id)?pool[Math.floor(Math.random()*pool.length)]:cur;breaths=[...breaths,[Date.now(),p.id]];save('breaths',breaths);navigator.storage?.persist?.().catch(()=>{});return p};
 // 呼吸時不讓螢幕自動關閉，有些手機不支援
 let lock=null;const awake=async on=>{try{if(on)lock=await navigator.wakeLock?.request('screen');else{await lock?.release();lock=null}}catch{}};
 // 呼吸法：每一步是 [動作, 秒數, 球的大小]
@@ -188,7 +189,7 @@ balls(){
  <h2>${L.week(now.length)}</h2>${last?`<p class="note" style="margin-top:4px">${L.last(last)}</p>`:''}
  <ul class="week">${tally.map((n,i)=>`<li class="${i===idx?'now':''}">${name(i)}<b class="${n?'did':''}">${n||''}</b></li>`).join('')}</ul>
  <h2>${L.shelf(got.size,PAINTINGS.length)}</h2><p class="note" style="margin-top:4px">${L.shelfNote}</p>
- <div class="shelf">${PAINTINGS.map(p=>got.has(p.id)?`<button data-p="${p.id}" aria-label="${tx(p).name}" style="${ball(p)}"></button>`:'<span></span>').join('')}</div></div>`;
+ <div class="shelf">${PAINTINGS.map(p=>got.has(p.id)?`<button data-p="${p.id}" aria-label="${tx(p).name}" style="${ball(p)}"></button>`:'<span></span>').join('')}</div><a class="more" href="#about">${L.backup}</a></div>`;
  $('#air').onclick=()=>location.hash='breathe';
  main.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>show(byId(b.dataset.p)));
 },
@@ -199,11 +200,22 @@ gallery(){
  $('#all').onclick=()=>{only=false;view()};$('#fav').onclick=()=>{only=true;view()};
  main.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>show(PAINTINGS.find(p=>p.id===b.dataset.p)));
 },
+about(){
+ const last=load('backedUp',0),facts=L.facts.map(t=>`<li>${t}</li>`).join('');
+ main.innerHTML=`<div class="pad page inv"><h1>${L.about}</h1>
+ <h2 class="top">${L.backup}</h2><p>${L.backupNote(breaths.length,likes.length)}</p><button class="go" id="keep">${L.saveFile}</button><button class="btn2" id="bring">${L.openFile}</button><input type="file" id="file" accept=".json,application/json" hidden>
+ <p class="note" id="msg" aria-live="polite">${last?L.lastSaved(new Intl.DateTimeFormat(L.locale,{dateStyle:'medium'}).format(last)):navigator.canShare?L.saveHint:''}</p>
+ <h2>${L.privacy}</h2><ul class="steps">${facts}</ul>
+ <h2>${L.help}</h2><p>${L.helpNote}</p>${L.lines.map(([t,u])=>`<a class="more" href="${u}"${u.startsWith('http')?' target="_blank" rel="noopener"':''}>${t}</a>`).join('')}</div>`;
+ $('#keep').onclick=keep;$('#bring').onclick=()=>$('#file').click();
+ $('#file').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;let r;try{if(f.size>5e6)throw 0;r=restore(JSON.parse(await f.text()))}catch{return tell(L.badFile)}
+  dress();view();tell(L.restored(...r))};
+},
 remind(){
  const t=load('time','21:30'),mode=pushMode();
  main.innerHTML=`<div class="pad page inv"><h1>${L.remind}</h1><p>${L.remindNote}</p>
  <label class="time" for="at">${L.time}<input type="time" id="at" value="${t}"></label><div id="how"></div>
- <p class="note" id="msg" aria-live="polite"></p><div class="pick"><span>${L.language}</span>${langBtn()}</div></div>`;
+ <p class="note" id="msg" aria-live="polite"></p><div class="pick"><span>${L.language}</span>${langBtn()}</div><a class="more" href="#about">${L.about}</a></div>`;
  const how=$('#how'),cal=`<button class="btn2" id="cal">${L.cal}</button>`;
  if(mode==='calendar'){how.innerHTML=`<button class="go" id="cal">${L.addCal}</button>`;tell(L.calNote)}
  else if(mode==='install')how.innerHTML=`<p><b>${L.install}</b></p><ol class="steps">${L.steps.map(t=>`<li>${t}</li>`).join('')}</ol>${cal}`;
@@ -217,6 +229,22 @@ remind(){
 
 const clock=t=>new Intl.DateTimeFormat(L.locale,{hour:'numeric',minute:'2-digit'}).format(new Date(`2000-01-01T${t}`));
 const tell=t=>{const m=$('#msg');if(m)m.textContent=t};
+// 備份檔只放收藏、呼吸紀錄和設定，不含通知網址與金鑰
+const own=o=>v=>typeof v==='string'&&Object.hasOwn(o,v);
+const SETTINGS={lang:own(TEXT),time:v=>typeof v==='string'&&/^([01]\d|2[0-3]):[0-5]\d$/.test(v),mode:own(MODES),mins:v=>[1,3,5].includes(v),sound:v=>typeof v==='boolean',nightSound:own(SCENES),nightMin:v=>[10,20,30].includes(v)};
+const keep=async()=>{
+ const settings={};for(const k in SETTINGS){const v=load(k,null);if(v!==null)settings[k]=v}
+ const d=new Date,p=n=>String(n).padStart(2,'0'),name=`after-impression-${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}.json`,f=new File([JSON.stringify({app:'after-impression',version:1,saved:+d,likes,breaths,settings})],name,{type:'application/json'});
+ try{if(navigator.canShare?.({files:[f]}))await navigator.share({files:[f]});else{const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),6e4)}
+  save('backedUp',+d);tell(L.saved)}catch(e){if(e.name!=='AbortError'){console.error(e);tell(L.saveFail)}}};
+// 還原是合併：手機上原有的資料都會留著，只補上缺少的，看不懂的內容略過
+const restore=o=>{
+ if(o?.app!=='after-impression'||!Array.isArray(o.breaths)||!Array.isArray(o.likes))throw Error('not a backup');
+ const seen=new Set(breaths.map(String)),fresh=o.breaths.filter(b=>Array.isArray(b)&&b.length===2&&Number.isSafeInteger(b[0])&&b[0]>16e11&&b[0]<Date.now()+864e5&&byId(b[1])&&!seen.has(String(b))&&seen.add(String(b)));
+ const more=[...new Set(o.likes)].filter(i=>byId(i)&&!likes.includes(i));
+ breaths=[...breaths,...fresh].sort((a,b)=>a[0]-b[0]);likes=[...likes,...more];save('breaths',breaths);save('likes',likes);
+ for(const k in SETTINGS){const v=o.settings?.[k];if(v!=null&&load(k,null)===null&&SETTINGS[k](v))save(k,v)}
+ L=TEXT[load('lang','en')]??TEXT.en;mode=load('mode',mode);mins=load('mins',mins);sound=load('sound',sound);return[fresh.length,more.length]};
 // 每日推播。iPhone 要先加到主畫面才支援。
 const pushMode=()=>{
  if(!PUSH_URL||window.claude)return'calendar';
@@ -302,7 +330,7 @@ const openLook=()=>{step=0;const big=new Image,p=cur;big.src=full(p);big.decode(
 $('#next').onclick=()=>{if(step<3){step++;talk()}else dlg.close()};$('#close').onclick=()=>dlg.close();addEventListener('resize',()=>dlg.open&&place());
 
 const stop=()=>{timers.forEach(clearTimeout);timers=[]};
-const view=()=>{stop();awake(false);const v=views[location.hash.slice(1)]?location.hash.slice(1):'today';Sound.hush();if(v!=='today')Sound.stop();paint();views[v]();main.scrollTop=0;document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+(v==='balls'?'breathe':v)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'))};
+const view=()=>{stop();awake(false);const v=views[location.hash.slice(1)]?location.hash.slice(1):'today';Sound.hush();if(v!=='today')Sound.stop();paint();views[v]();main.scrollTop=0;document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+({balls:'breathe',about:'remind'}[v]??v)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'))};
 addEventListener('hashchange',view);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&day!==dayNo()){day=dayNo();cur=today();view()}});
 dress();if(!location.hash)history.replaceState(null,'','#today');view();
