@@ -52,6 +52,9 @@ const Globe = (el, items, { still = false, onPick = () => {} } = {}) => {
   spare += Math.min(.04, (now - last) / 1000 || 0); last = now; while (spare >= H) { tick(H); spare -= H } draw();
   rest = world.moved() < .3 && next === items.length && !world.held ? rest + 1 : 0; if (rest < 45) frame = requestAnimationFrame(loop);
  };
+ // 系統開啟「減少動態效果」時不播放過程，直接算到全部停下
+ const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+ const settle = () => { for (let i = 0; i < 240 * 5; i++) tick(H); world.all.forEach(b => { b.vx = b.vy = b.w = 0 }); draw() };
  const wake = () => { rest = 0; if (!frame) { last = performance.now(); frame = requestAnimationFrame(loop) } };
  const spot = e => { const q = el.getBoundingClientRect(); return [e.clientX - q.left - q.width / 2, e.clientY - q.top - q.height / 2] };
  shapes.forEach((s, i) => {
@@ -60,9 +63,9 @@ const Globe = (el, items, { still = false, onPick = () => {} } = {}) => {
   s.onpointermove = e => { if (!from) return; const [x, y] = spot(e), b = world.all[i]; b.tx = x + from.dx; b.ty = y + from.dy; if (Math.hypot(x - from.x, y - from.y) > 7) from.far = true; wake() };
   const end = e => { if (!from) return; const b = world.all[i], tap = e.type === 'pointerup' && !from.far && e.timeStamp - from.t < 400; from = null; world.held = null; s.classList.remove('held');
    // 輕點：球跳一下，並告訴頁面是哪一幅畫
-   if (tap) { b.vy = -620; b.vx = (Math.random() - .5) * 260; onPick(items[i].id) } wake() };
+   if (tap) { b.vy = -620; b.vx = (Math.random() - .5) * 260; onPick(items[i].id) } calm ? settle() : wake() };
   s.onpointerup = end; s.onpointercancel = end;
  });
- if (still || matchMedia('(prefers-reduced-motion:reduce)').matches) { for (let i = 0; i < 240 * 5; i++) tick(H); world.all.forEach(b => { b.vx = b.vy = b.w = 0 }); draw() } else wake();
- return { world, shake() { world.all.forEach(b => { b.vx += (Math.random() - .5) * 1100; b.vy -= 350 + Math.random() * 650 }); wake() } };
+ still || calm ? settle() : wake();
+ return { world, shake() { world.all.forEach(b => { b.vx += (Math.random() - .5) * 1100; b.vy -= 350 + Math.random() * 650 }); calm ? settle() : wake() } };
 };

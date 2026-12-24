@@ -1,13 +1,15 @@
 // 離線快取。改動檔案後請把版本號加一。畫作另外存放，更新版本時不必重新下載。
 importScripts('i18n.js','paintings.js');
-const V='ai-26',ART='ai-art-2',KEEP=[V,ART,'ai-prefs'];
+const V='ai-27',ART='ai-art-2',KEEP=[V,ART,'ai-prefs'];
 const A=['./','index.html','config.js','i18n.js','paintings.js','share.js','sound.js','globe.js','manifest.webmanifest','icon-180.png','icon-512.png','head.woff2'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll(A.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>!KEEP.includes(x)).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 // 最大的原圖只留最近看過的 30 張，避免佔滿手機空間
-const trim=async c=>{const big=(await c.keys()).filter(r=>/\/img\/[^/]+\.jpg$/.test(new URL(r.url).pathname));await Promise.all(big.slice(0,-30).map(r=>c.delete(r)))};
+const isBig=r=>/\/img\/[^/]+\.jpg$/.test(new URL(r.url).pathname),trim=async c=>{const big=(await c.keys()).filter(isBig);await Promise.all(big.slice(0,-30).map(r=>c.delete(r)))};
 // 大圖看過就留著；沒有網路又還沒看過時，先用縮圖代替
-const art=async(e,id)=>{const req=e.request;const c=await caches.open(ART),hit=await c.match(req);if(hit)return hit;
+const art=async(e,id)=>{const req=e.request;const c=await caches.open(ART),hit=await c.match(req);
+ // 再存一次會排到最後面，常看的原圖才不會先被刪掉
+ if(hit){if(isBig(req))e.waitUntil(c.put(req,hit.clone()));return hit}
  try{const r=await fetch(req);if(r.ok)e.waitUntil(c.put(req,r.clone()).then(()=>trim(c)));return r}catch(x){const t=await caches.match(new URL(`img/t/${id}.webp`,self.registration.scope).href);if(t)return t;throw x}};
 self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==location.origin)return;
  const pic=u.pathname.match(/\/img\/(?:[tm]\/)?([^/]+)\.(?:jpg|webp)$/);
