@@ -49,7 +49,7 @@ id 會存進使用者的收藏和心情紀錄，上線後就不能改名或刪�
 
 `push/` 是一個 Cloudflare Worker，免費方案就夠用。它只存推播網址與金鑰、提醒時間和時區。
 
-設定檔是根目錄的 `wrangler.jsonc`。在 Cloudflare 匯入這個儲存庫，之後每次推送到 `main` 都會自動部署。
+設定檔是根目錄的 `wrangler.jsonc`。在 Cloudflare 匯入這個儲存庫，之後每次推送到 `main` 都會自動部署。開 PR 時會另外建立一份預覽版，它沒有接資料庫，所以不能訂閱，也不會影響正式的提醒。
 
 部署後，把 Worker 的網址填進 `config.js` 的 `PUSH_URL`，再把 `sw.js` 的版本號加一。
 

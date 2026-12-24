@@ -5,5 +5,7 @@
   "triggers": { "crons": ["* * * * *"] },
   "vars": { "SITE": "https://rochelwang1205.github.io/after-impression/" },
   "d1_databases": [{ "binding": "DB", "database_name": "after-impression-push" }],
-  "observability": { "enabled": true }
+  "observability": { "enabled": true },
+  // PR 的預覽版。刻意不接資料庫，才不會動到正式的訂閱資料
+  "previews": { "vars": { "SITE": "https://rochelwang1205.github.io/after-impression/" } }
 }
