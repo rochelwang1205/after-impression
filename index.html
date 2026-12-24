@@ -74,7 +74,8 @@ dialog[open]{animation:fade .45s}#hello .in>*,#night:not(.on) .in{animation:rise
 .go{transition:transform .15s}.go:active{transform:scale(.97)}
 .caps s{position:absolute;left:50%;top:50%;width:10px;height:10px;margin:-5px;border-radius:50%;background:var(--pop);opacity:0}.caps s:nth-of-type(even){background:var(--ink);width:7px;height:7px}.caps.open s{animation:burst .9s .1s ease-out}@keyframes burst{0%{transform:rotate(var(--r)) translateY(-40%);opacity:1}to{transform:rotate(var(--r)) translateY(-150px) scale(.3);opacity:0}}
 /* 心情 */
-.feel{margin:0 0 28px}.tags{display:flex;flex-wrap:wrap;gap:8px}.tags button{border:1.5px solid;border-radius:99px;font-size:15px;line-height:1.3;padding:0 15px;min-height:42px;transition:background .2s,transform .15s}.tags button:active{transform:scale(.94)}.tags [aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:700}
+.feel{margin:0 0 28px}.tags{display:flex;flex-wrap:wrap;gap:8px}.tags button{border:1.5px solid;border-radius:99px;font-size:15px;line-height:1.3;padding:0 15px;min-height:42px;transition:background .2s,transform .15s}.tags button:active{transform:scale(.94)}.tags [aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}/* 選取時不加粗，寬度才不會變、後面的選項也不會換行 */.tags button{max-width:100%;overflow-wrap:anywhere}
+.own{display:flex;gap:8px;margin-top:12px}.own input{flex:1;min-width:0;height:44px;padding:0 16px;border:1.5px solid;border-radius:99px;background:none;color:inherit;font:inherit;font-size:16px}.own input::placeholder{color:inherit;opacity:.7}.own button{padding:0 18px;border:1.5px solid;border-radius:99px;font-size:15px;white-space:nowrap}#breathe .own{margin:-4px 0 16px}
 .feel .note{margin-top:10px}.feel .note button{text-decoration:underline;text-underline-offset:4px;font-size:15px;text-align:left;display:block}#breathe .tags{justify-content:center;margin-bottom:16px}
 .vault{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;margin-top:12px}.vault .hear{color:inherit;text-decoration:none;display:inline-block;margin:0;font-weight:700}.vault button{text-decoration:underline;text-underline-offset:4px;font-size:15px}#breathe .vault{justify-content:center;margin:0 0 14px}#vname{font-size:17px;text-align:right;width:58%}
 textarea{display:block;width:100%;margin:12px 0 0;padding:12px 16px;border:1.5px solid;border-radius:20px;background:none;color:inherit;font:inherit;line-height:1.5;resize:none;field-sizing:content;max-height:9em}textarea::placeholder{color:inherit;opacity:.7}#breathe textarea{margin:-4px 0 16px}.diary p{margin:2px 0;white-space:pre-line;overflow-wrap:anywhere}
@@ -155,22 +156,29 @@ const dress=()=>{if(L===TEXT.zh&&!$('#wenkai'))document.head.append(Object.assig
 document.addEventListener('click',e=>{if(e.target.closest('[data-lang]')){setLang(L===TEXT.en?'zh':'en');if(hello.open)greet()}});
 const paint=()=>{const r=document.documentElement.style;r.setProperty('--bg',cur.bg);r.setProperty('--ink',cur.ink);r.setProperty('--pop',cur.pop);$('meta[name=theme-color]').content=cur.bg;
  const[a,b,c]=[1,3,5].map(i=>parseInt(cur.bg.slice(i,i+2),16));r.setProperty('--glow',a*.3+b*.59+c*.11>140?'#fffffff0':'#fff0d08c')};
-// 心情：每筆是 [時間, 畫的 id, 'day' 或 'breath', [標籤], 文字]，文字可以沒有。「今天」頁一天一筆，可以再改
+// 心情：每筆是 [時間, 畫的 id, 'day' 或 'breath', [標籤], 文字]，文字可以沒有。自己輸入的標籤以 # 開頭。「今天」頁一天一筆，可以再改
 let feels=load('feels',[]),allFeels=false;
+const feelName=k=>k[0]==='#'?k.slice(1):L.feelings[k],ownTag=t=>'#'+t.replace(/\s+/g,' ').trim().slice(0,20).trim();
 // 送進 Obsidian：把一行文字交給使用者自己的捷徑，由捷徑寫入。這裡不存也不需要任何金鑰
 const viaShortcut=text=>`shortcuts://run-shortcut?name=${encodeURIComponent(load('vaultName','Obsidian Note'))}&input=text&text=${encodeURIComponent(text)}`;
 const sendRow=(box,text)=>{const d=document.createElement('div'),a=document.createElement('a');d.className='vault';a.className='hear';a.href=viaShortcut(text);a.textContent=L.send;a.onclick=()=>setTimeout(()=>a.textContent=L.sendAgain,600);d.append(a);
  if(navigator.share){const b=document.createElement('button');b.textContent=L.sendShare;b.onclick=()=>navigator.share({text}).catch(()=>{});d.append(b)}box.append(d)};
-const offerSend=(box,e,p,more)=>{box.querySelector('.vault')?.remove();if(e&&load('vault',false))sendRow(box,L.mood1(e[3].map(k=>L.feelings[k]).join(L===TEXT.en?', ':'、'),tx(p).full,more,e[4]))};
+const offerSend=(box,e,p,more)=>{box.querySelector('.vault')?.remove();if(e&&load('vault',false))sendRow(box,L.mood1(e[3].map(feelName).join(L===TEXT.en?', ':'、'),tx(p).full,more,e[4]))};
 const esc=t=>t.replace(/[&<>"]/g,c=>`&#${c.charCodeAt(0)};`);
 const sameDay=(a,b)=>new Date(a).toDateString()===new Date(b).toDateString();
 const pickMood=(box,kind,id,changed)=>{let e=kind==='day'?feels.find(f=>f[2]==='day'&&sameDay(f[0],Date.now())):null;
- box.innerHTML=Object.entries(L.feelings).map(([k,t])=>`<button data-f="${k}" aria-pressed="${!!e?.[3].includes(k)}">${t}</button>`).join('');
- const words=document.createElement('textarea');words.rows=2;words.maxLength=500;words.placeholder=words.ariaLabel=L.write;words.value=e?.[4]??'';box.parentNode.querySelector('textarea')?.remove();box.after(words);
+ // 內建的心情之後，接著最近用過的 6 個自訂心情
+ const mine=[...new Set([...(e?.[3]??[]),...[...feels].reverse().flatMap(f=>f[3])].filter(k=>k[0]==='#'))].slice(0,Math.max(6,e?.[3].length??0));
+ const chip=k=>{const b=document.createElement('button');b.dataset.f=k;b.textContent=feelName(k);b.setAttribute('aria-pressed',!!e?.[3].includes(k));b.onclick=()=>toggle(b);box.append(b);return b};
+ const toggle=b=>{const k=b.dataset.f,on=!e?.[3].includes(k);put(e=>{e[3]=on?[...e[3],k]:e[3].filter(x=>x!==k)});b.setAttribute('aria-pressed',on);changed(e,on?k:null)};
+ box.replaceChildren();[...Object.keys(L.feelings),...mine].forEach(chip);
+ const words=document.createElement('textarea');words.rows=2;words.maxLength=500;words.placeholder=words.ariaLabel=L.write;words.value=e?.[4]??'';box.parentNode.querySelectorAll('textarea,.own').forEach(x=>x.remove());
+ const form=document.createElement('form');form.className='own';form.innerHTML=`<input maxlength="20" enterkeyhint="done" autocomplete="off" placeholder="${L.own}" aria-label="${L.own}"><button>${L.add}</button>`;box.after(form,words);
+ // 按「加入」、鍵盤的完成，或離開欄位都算輸入完成。和現有心情同名就直接選那一個
+ const field=form.firstChild,add=()=>{const k=ownTag(field.value);field.value='';if(k==='#')return;const b=[...box.children].find(b=>b.textContent.toLowerCase()===k.slice(1).toLowerCase())??chip(k);if(!e?.[3].includes(b.dataset.f))toggle(b)};
+ form.onsubmit=ev=>{ev.preventDefault();add();field.blur()};field.onchange=add;
  // 標籤和文字都清空時，就把這一筆拿掉
  const put=f=>{if(!e)feels.push(e=[Date.now(),id,kind,[]]);f(e);if(!e[3].length&&!e[4]){feels=feels.filter(x=>x!==e);e=null}save('feels',feels)};
- box.querySelectorAll('button').forEach(b=>b.onclick=()=>{const k=b.dataset.f,on=!e?.[3].includes(k);
-  put(e=>{e[3]=on?[...e[3],k]:e[3].filter(x=>x!==k)});b.setAttribute('aria-pressed',on);changed(e,on?k:null)});
  words.oninput=()=>{const t=words.value.trim();put(e=>{if(t)e[4]=t;else e.length=4});changed(e,null,true)};
  if(e)changed(e,null)};
 // 每完成一分鐘呼吸就記一筆 [時間, 畫的 id]，收藏和每週次數都從這裡算出來
@@ -244,7 +252,7 @@ balls(){
  const now=week(),last=week(1).length,got=new Set(breaths.map(b=>b[1])),tally=Array(7).fill(0),d0=monday(0),idx=(new Date().getDay()+6)%7;
  now.forEach(([t])=>tally[(new Date(t).getDay()+6)%7]++);
  const log=[...feels].sort((a,b)=>b[0]-a[0]),count={},when=new Intl.DateTimeFormat(L.locale,{month:'short',day:'numeric',weekday:'short',hour:'numeric',minute:'2-digit'});feels.forEach(f=>f[3].forEach(k=>count[k]=(count[k]??0)+1));
- const often=Object.entries(count).sort((a,b)=>b[1]-a[1]).slice(0,3).map(([k])=>L.feelings[k]).join(L===TEXT.en?', ':'、');
+ const often=Object.entries(count).sort((a,b)=>b[1]-a[1]).slice(0,3).map(([k])=>esc(feelName(k)??'')).filter(Boolean).join(L===TEXT.en?', ':'、');
  const name=i=>new Intl.DateTimeFormat(L.locale,{weekday:L===TEXT.en?'short':'narrow'}).format(new Date(d0.getFullYear(),d0.getMonth(),d0.getDate()+i));
  main.innerHTML=`<div class="pad page inv"><h1>${L.balls}</h1><p>${L.ballsNote}</p>
  <div class="machine"><div class="globe">${now.length?'':`<p>${L.empty}</p>`}</div><div class="stand"><button class="knob" aria-label="${L.shake}"></button></div></div>
@@ -254,7 +262,7 @@ balls(){
  <ul class="week">${tally.map((n,i)=>`<li class="${i===idx?'now':''}">${name(i)}<b class="${n?'did':''}">${n||''}</b></li>`).join('')}</ul>
  <h2>${L.shelf(got.size,PAINTINGS.length)}</h2><p class="note" style="margin-top:4px">${L.shelfNote}</p>
  <div class="shelf">${PAINTINGS.map(p=>got.has(p.id)?`<button data-p="${p.id}" aria-label="${tx(p).name}" style="${ball(p)}"></button>`:'<span></span>').join('')}</div>
- <h2>${L.diary}</h2>${feels.length?`<p class="note" style="margin-top:4px">${often?L.diaryNote(often):''}</p><ul class="diary">${log.slice(0,allFeels?undefined:7).map(f=>`<li><i style="${ball(byId(f[1])??cur)}"></i><div>${f[3].map(k=>L.feelings[k]).filter(Boolean).join(L===TEXT.en?', ':'、')}${f[4]?`<p>${esc(f[4])}</p>`:''}<small>${when.format(f[0])}${f[2]==='breath'?(L===TEXT.en?', ':'，')+L.after:''}</small></div><button data-del="${feels.indexOf(f)}" aria-label="${L.del}"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></li>`).join('')}</ul>${log.length>7&&!allFeels?`<button class="btn2" id="allFeels">${L.all2}</button>`:''}`:`<p class="note" style="margin-top:4px">${L.diaryNone}</p>`}
+ <h2>${L.diary}</h2>${feels.length?`<p class="note" style="margin-top:4px">${often?L.diaryNote(often):''}</p><ul class="diary">${log.slice(0,allFeels?undefined:7).map(f=>`<li><i style="${ball(byId(f[1])??cur)}"></i><div>${f[3].map(k=>esc(feelName(k)??'')).filter(Boolean).join(L===TEXT.en?', ':'、')}${f[4]?`<p>${esc(f[4])}</p>`:''}<small>${when.format(f[0])}${f[2]==='breath'?(L===TEXT.en?', ':'，')+L.after:''}</small></div><button data-del="${feels.indexOf(f)}" aria-label="${L.del}"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></li>`).join('')}</ul>${log.length>7&&!allFeels?`<button class="btn2" id="allFeels">${L.all2}</button>`:''}`:`<p class="note" style="margin-top:4px">${L.diaryNone}</p>`}
  <a class="more" href="#about">${L.backup}</a></div>`;
  const keepPlace=()=>{const y=main.scrollTop;view();main.scrollTop=y};
  main.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{feels.splice(+b.dataset.del,1);save('feels',feels);keepPlace()});if($('#allFeels'))$('#allFeels').onclick=()=>{allFeels=true;keepPlace()};
@@ -320,7 +328,7 @@ const restore=o=>{
  const seen=new Set(breaths.map(String)),fresh=o.breaths.filter(b=>Array.isArray(b)&&b.length===2&&Number.isSafeInteger(b[0])&&b[0]>16e11&&b[0]<Date.now()+864e5&&byId(b[1])&&!seen.has(String(b))&&seen.add(String(b)));
  const more=[...new Set(o.likes)].filter(i=>byId(i)&&!likes.includes(i));
  breaths=[...breaths,...fresh].sort((a,b)=>a[0]-b[0]);likes=[...likes,...more];
- const had=new Set(feels.map(f=>f[0]+f[2])),moods=(Array.isArray(o.feels)?o.feels:[]).filter(f=>Array.isArray(f)&&[4,5].includes(f.length)&&Number.isSafeInteger(f[0])&&f[0]>16e11&&f[0]<Date.now()+864e5&&byId(f[1])&&['day','breath'].includes(f[2])&&Array.isArray(f[3])&&!had.has(f[0]+f[2])).map(f=>[f[0],f[1],f[2],[...new Set(f[3])].filter(own(L.feelings)),...(typeof f[4]==='string'&&f[4].trim()?[f[4].trim().slice(0,500)]:[])]).filter(f=>(f[3].length||f[4])&&had.add(f[0]+f[2]));
+ const had=new Set(feels.map(f=>f[0]+f[2])),moods=(Array.isArray(o.feels)?o.feels:[]).filter(f=>Array.isArray(f)&&[4,5].includes(f.length)&&Number.isSafeInteger(f[0])&&f[0]>16e11&&f[0]<Date.now()+864e5&&byId(f[1])&&['day','breath'].includes(f[2])&&Array.isArray(f[3])&&!had.has(f[0]+f[2])).map(f=>[f[0],f[1],f[2],[...new Set(f[3])].filter(k=>own(L.feelings)(k)||typeof k==='string'&&k.length>1&&k[0]==='#'&&k===ownTag(k.slice(1))),...(typeof f[4]==='string'&&f[4].trim()?[f[4].trim().slice(0,500)]:[])]).filter(f=>(f[3].length||f[4])&&had.add(f[0]+f[2]));
  feels=[...feels,...moods].sort((a,b)=>a[0]-b[0]);save('feels',feels);save('breaths',breaths);save('likes',likes);
  for(const k in SETTINGS){const v=o.settings?.[k];if(v!=null&&load(k,null)===null&&SETTINGS[k](v))save(k,v)}
  L=TEXT[load('lang','en')]??TEXT.en;mode=load('mode',mode);mins=load('mins',mins);sound=load('sound',sound);return[fresh.length,more.length,moods.length]};
