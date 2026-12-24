@@ -1,4 +1,365 @@
 {
+ "snake": {
+  "museum": "Musée d’Orsay, Paris",
+  "title": "The Snake Charmer",
+  "artist": "Henri Rousseau",
+  "date": "1907",
+  "page": "https://artsandculture.google.com/asset/the-snake-charmer/_AFZ5ooCQgdUvA",
+  "license": "Public domain (artist died more than 70 years ago)",
+  "imageFrom": "Not recorded when the picture was first added"
+ },
+ "sunflowers": {
+  "museum": "The National Gallery, London",
+  "title": "Sunflowers",
+  "artist": "Vincent van Gogh",
+  "date": "1888",
+  "page": "https://www.nationalgallery.org.uk/paintings/vincent-van-gogh-sunflowers",
+  "license": "Public domain (artist died more than 70 years ago)",
+  "imageFrom": "Wikimedia Commons"
+ },
+ "mist": {
+  "museum": "Art Institute of Chicago",
+  "title": "Branch of the Seine near Giverny (Mist)",
+  "artist": "Claude Monet",
+  "date": "1897",
+  "page": "https://www.artic.edu/artworks/16564",
+  "license": "CC0 (public domain)",
+  "credit": "Mr. and Mrs. Martin A. Ryerson Collection"
+ },
+ "kiss": {
+  "museum": "Belvedere, Vienna",
+  "title": "The Kiss",
+  "artist": "Gustav Klimt",
+  "date": "1907–1908",
+  "page": "https://artsandculture.google.com/asset/kuss/HQGxUutM_F6ZGg",
+  "license": "Public domain (artist died more than 70 years ago)",
+  "imageFrom": "Not recorded when the picture was first added"
+ },
+ "rainy": {
+  "museum": "Art Institute of Chicago",
+  "title": "Paris Street; Rainy Day",
+  "artist": "Gustave Caillebotte",
+  "date": "1877",
+  "page": "https://www.artic.edu/artworks/20684",
+  "license": "CC0 (public domain)",
+  "credit": "Charles H. and Mary F. S. Worcester Collection"
+ },
+ "mountain": {
+  "museum": "Philadelphia Museum of Art",
+  "title": "Mont Sainte-Victoire",
+  "artist": "Paul Cezanne",
+  "date": "1902–1904",
+  "page": "https://philamuseum.org/collection/object/102997",
+  "license": "Public domain (artist died more than 70 years ago)",
+  "imageFrom": "Not recorded when the picture was first added",
+  "note": "Unconfirmed. Cezanne painted this view many times. The composition fits published descriptions of the Philadelphia version, but the two pictures have not been compared side by side."
+ },
+ "fishing": {
+  "museum": "Art Institute of Chicago",
+  "title": "Fishing in Spring, the Pont de Clichy (Asnières)",
+  "artist": "Vincent van Gogh",
+  "date": "1887",
+  "page": "https://www.artic.edu/artworks/109314",
+  "license": "CC0 (public domain)",
+  "credit": "Gift of Charles Deering McCormick, Brooks McCormick, and Roger McCormick"
+ },
+ "apples": {
+  "museum": "Art Institute of Chicago",
+  "title": "The Basket of Apples",
+  "artist": "Paul Cezanne",
+  "date": "c. 1893",
+  "page": "https://www.artic.edu/artworks/111436",
+  "license": "CC0 (public domain)",
+  "credit": "Helen Birch Bartlett Memorial Collection"
+ },
+ "parliament": {
+  "museum": "Art Institute of Chicago",
+  "title": "Houses of Parliament, London",
+  "artist": "Claude Monet",
+  "date": "1900–1",
+  "page": "https://www.artic.edu/artworks/16584",
+  "license": "CC0 (public domain)",
+  "credit": "Mr. and Mrs. Martin A. Ryerson Collection"
+ },
+ "cards": {
+  "museum": "Musée d’Orsay, Paris",
+  "title": "The Card Players",
+  "artist": "Paul Cezanne",
+  "date": "1890s",
+  "page": "https://www.musee-orsay.fr/fr/oeuvres/1312",
+  "license": "Public domain (artist died more than 70 years ago)",
+  "imageFrom": "Not recorded when the picture was first added"
+ },
+ "poppy": {
+  "museum": "Art Institute of Chicago",
+  "title": "Poppy Field (Giverny)",
+  "artist": "Claude Monet",
+  "date": "1890–91",
+  "page": "https://www.artic.edu/artworks/4783",
+  "license": "CC0 (public domain)",
+  "credit": "Mr. and Mrs. W. W. Kimball Collection"
+ },
+ "comp4": {
+  "museum": "Kunstsammlung Nordrhein-Westfalen, Düsseldorf",
+  "title": "Composition IV",
+  "artist": "Wassily Kandinsky",
+  "date": "1911",
+  "page": "https://sammlung.kunstsammlung.de/en/works/64",
+  "license": "Public domain (artist died more than 70 years ago)",
+  "imageFrom": "Not recorded when the picture was first added"
+ },
+ "garden": {
+  "museum": "Art Institute of Chicago",
+  "title": "Woman in a Garden",
+  "artist": "Berthe Morisot",
+  "date": "1882–83",
+  "page": "https://www.artic.edu/artworks/153798",
+  "license": "CC0 (public domain)",
+  "credit": "A Millennium Gift of Sara Lee Corporation"
+ },
+ "cafe": {
+  "museum": "Yale University Art Gallery",
+  "title": "The Night Café",
+  "artist": "Vincent van Gogh",
+  "date": "1888",
+  "page": "https://artgallery.yale.edu/collections/objects/12507",
+  "license": "Public domain (artist died more than 70 years ago)",
+  "imageFrom": "Not recorded when the picture was first added"
+ },
+ "sandvika": {
+  "museum": "Art Institute of Chicago",
+  "title": "Sandvika, Norway",
+  "artist": "Claude Monet",
+  "date": "1895",
+  "page": "https://www.artic.edu/artworks/86998",
+  "license": "CC0 (public domain)",
+  "credit": "Gift of Bruce Borland"
+ },
+ "comp7": {
+  "museum": "The State Tretyakov Gallery, Moscow",
+  "title": "Composition VII",
+  "artist": "Wassily Kandinsky",
+  "date": "1913",
+  "page": "https://artsandculture.google.com/asset/composition-vii-vasily-kandinsky/CQHOKgpWcL_UPA",
+  "license": "Public domain (artist died more than 70 years ago)",
+  "imageFrom": "Not recorded when the picture was first added"
+ },
+ "marseille": {
+  "museum": "Art Institute of Chicago",
+  "title": "The Bay of Marseille, Seen from L'Estaque",
+  "artist": "Paul Cezanne",
+  "date": "c. 1885",
+  "page": "https://www.artic.edu/artworks/16487",
+  "license": "CC0 (public domain)",
+  "credit": "Mr. and Mrs. Martin A. Ryerson Collection"
+ },
+ "starry": {
+  "museum": "The Museum of Modern Art, New York",
+  "title": "The Starry Night",
+  "artist": "Vincent van Gogh",
+  "date": "1889",
+  "page": "https://www.moma.org/collection/works/79802",
+  "license": "Public domain (artist died more than 70 years ago)",
+  "imageFrom": "Wikimedia Commons"
+ },
+ "sisters": {
+  "museum": "Art Institute of Chicago",
+  "title": "Two Sisters (On the Terrace)",
+  "artist": "Pierre-Auguste Renoir",
+  "date": "1881",
+  "page": "https://www.artic.edu/artworks/14655",
+  "license": "CC0 (public domain)",
+  "credit": "Mr. and Mrs. Lewis Larned Coburn Memorial Collection"
+ },
+ "lilies": {
+  "museum": "Art Institute of Chicago",
+  "title": "Water Lilies",
+  "artist": "Claude Monet",
+  "date": "1906",
+  "page": "https://www.artic.edu/artworks/16568",
+  "license": "CC0 (public domain)",
+  "credit": "Mr. and Mrs. Martin A. Ryerson Collection"
+ },
+ "ball": {
+  "museum": "Musée d’Orsay, Paris",
+  "title": "Le Ballon",
+  "artist": "Félix Vallotton",
+  "date": "1899",
+  "page": "https://www.musee-orsay.fr/fr/oeuvres/le-ballon-8032",
+  "license": "Public domain (artist died more than 70 years ago)",
+  "imageFrom": "Wikimedia Commons"
+ },
+ "bedroom": {
+  "museum": "Art Institute of Chicago",
+  "title": "The Bedroom",
+  "artist": "Vincent van Gogh",
+  "date": "1889",
+  "page": "https://www.artic.edu/artworks/28560",
+  "license": "CC0 (public domain)",
+  "credit": "Helen Birch Bartlett Memorial Collection"
+ },
+ "louveciennes": {
+  "museum": "Art Institute of Chicago",
+  "title": "Snow at Louveciennes",
+  "artist": "Camille Pissarro",
+  "date": "c. 1870",
+  "page": "https://www.artic.edu/artworks/45838",
+  "license": "CC0 (public domain)",
+  "credit": "Mr. and Mrs. Lewis Larned Coburn Memorial Endowment"
+ },
+ "jatte": {
+  "museum": "Art Institute of Chicago",
+  "title": "A Sunday on La Grande Jatte — 1884",
+  "artist": "Georges Seurat",
+  "date": "1884–86, border added 1888–89",
+  "page": "https://www.artic.edu/artworks/27992",
+  "license": "CC0 (public domain)",
+  "credit": "Helen Birch Bartlett Memorial Collection"
+ },
+ "flowers": {
+  "museum": "Art Institute of Chicago",
+  "title": "Still Life with Flowers",
+  "artist": "Odilon Redon",
+  "date": "1905",
+  "page": "https://www.artic.edu/artworks/110982",
+  "license": "CC0 (public domain)",
+  "credit": "Gift of Mary and Leigh Block"
+ },
+ "wheat": {
+  "museum": "Art Institute of Chicago",
+  "title": "Stacks of Wheat (End of Summer)",
+  "artist": "Claude Monet",
+  "date": "1890–91",
+  "page": "https://www.artic.edu/artworks/64818",
+  "license": "CC0 (public domain)",
+  "credit": "Gift of Arthur M. Wood, Sr. in memory of Pauline Palmer Wood"
+ },
+ "tiger": {
+  "museum": "The National Gallery, London",
+  "title": "Surprised!",
+  "artist": "Henri Rousseau",
+  "date": "1891",
+  "page": "https://www.nationalgallery.org.uk/paintings/henri-rousseau-surprised",
+  "license": "Public domain (artist died more than 70 years ago)",
+  "imageFrom": "Wikimedia Commons"
+ },
+ "red": {
+  "museum": "The State Hermitage Museum, Saint Petersburg",
+  "title": "The Dessert: Harmony in Red (The Red Room)",
+  "artist": "Henri Matisse",
+  "date": "1908",
+  "page": "https://en.wikipedia.org/wiki/The_Dessert:_Harmony_in_Red_(The_Red_Room)",
+  "license": "Public domain (artist died more than 70 years ago)",
+  "imageFrom": "Wikimedia Commons"
+ },
+ "bridge": {
+  "museum": "Art Institute of Chicago",
+  "title": "Water Lily Pond",
+  "artist": "Claude Monet",
+  "date": "1900",
+  "page": "https://www.artic.edu/artworks/87088",
+  "license": "CC0 (public domain)",
+  "credit": "Mr. and Mrs. Lewis Larned Coburn Memorial Collection"
+ },
+ "poet": {
+  "museum": "Art Institute of Chicago",
+  "title": "The Poet's Garden",
+  "artist": "Vincent van Gogh",
+  "date": "1888",
+  "page": "https://www.artic.edu/artworks/14586",
+  "license": "CC0 (public domain)",
+  "credit": "Mr. and Mrs. Lewis Larned Coburn Memorial Collection"
+ },
+ "lake": {
+  "museum": "Art Institute of Chicago",
+  "title": "Near the Lake",
+  "artist": "Pierre-Auguste Renoir",
+  "date": "1879–80",
+  "page": "https://www.artic.edu/artworks/95654",
+  "license": "CC0 (public domain)",
+  "credit": "Potter Palmer Collection"
+ },
+ "andelys": {
+  "museum": "Art Institute of Chicago",
+  "title": "Les Andelys, Côte d'Aval",
+  "artist": "Paul Signac",
+  "date": "1886",
+  "page": "https://www.artic.edu/artworks/122130",
+  "license": "CC0 (public domain)",
+  "credit": "Through prior gift of William Wood Prince"
+ },
+ "station": {
+  "museum": "Art Institute of Chicago",
+  "title": "Arrival of the Normandy Train, Gare Saint-Lazare",
+  "artist": "Claude Monet",
+  "date": "1877",
+  "page": "https://www.artic.edu/artworks/16571",
+  "license": "CC0 (public domain)",
+  "credit": "Mr. and Mrs. Martin A. Ryerson Collection"
+ },
+ "tulips": {
+  "museum": "Art Institute of Chicago",
+  "title": "The Vase of Tulips",
+  "artist": "Paul Cezanne",
+  "date": "c. 1890",
+  "page": "https://www.artic.edu/artworks/14561",
+  "license": "CC0 (public domain)",
+  "credit": "Mr. and Mrs. Lewis Larned Coburn Memorial Collection"
+ },
+ "mill": {
+  "museum": "Art Institute of Chicago",
+  "title": "The Bewitched Mill",
+  "artist": "Franz Marc",
+  "date": "1913",
+  "page": "https://www.artic.edu/artworks/9021",
+  "license": "CC0 (public domain)",
+  "credit": "Arthur Jerome Eddy Memorial Collection"
+ },
+ "cliff": {
+  "museum": "Art Institute of Chicago",
+  "title": "Cliff Walk at Pourville",
+  "artist": "Claude Monet",
+  "date": "1882",
+  "page": "https://www.artic.edu/artworks/14620",
+  "license": "CC0 (public domain)",
+  "credit": "Mr. and Mrs. Lewis Larned Coburn Memorial Collection"
+ },
+ "fruit": {
+  "museum": "Art Institute of Chicago",
+  "title": "Grapes, Lemons, Pears, and Apples",
+  "artist": "Vincent van Gogh",
+  "date": "1887",
+  "page": "https://www.artic.edu/artworks/64957",
+  "license": "CC0 (public domain)",
+  "credit": "Gift of Kate L. Brewster"
+ },
+ "house": {
+  "museum": "Art Institute of Chicago",
+  "title": "The Artist's House at Argenteuil",
+  "artist": "Claude Monet",
+  "date": "1873",
+  "page": "https://www.artic.edu/artworks/16554",
+  "license": "CC0 (public domain)",
+  "credit": "Mr. and Mrs. Martin A. Ryerson Collection"
+ },
+ "bigtree": {
+  "museum": "Art Institute of Chicago",
+  "title": "Te raau rahi (The Big Tree)",
+  "artist": "Paul Gauguin",
+  "date": "1891",
+  "page": "https://www.artic.edu/artworks/111062",
+  "license": "CC0 (public domain)",
+  "credit": "Gift of Kate L. Brewster"
+ },
+ "bordighera": {
+  "museum": "Art Institute of Chicago",
+  "title": "Bordighera",
+  "artist": "Claude Monet",
+  "date": "1884",
+  "page": "https://www.artic.edu/artworks/81537",
+  "license": "CC0 (public domain)",
+  "credit": "Potter Palmer Collection"
+ },
  "wave": {
   "museum": "Art Institute of Chicago",
   "title": "Under the Wave off Kanagawa (Kanagawa oki nami ura), also known as The Great Wave, from the series \"Thirty-Six Views of Mount Fuji (Fugaku sanjurokkei)\"",
