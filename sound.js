@@ -1,13 +1,13 @@
 // 環境聲全部在手機上即時算出來，不用下載音檔，沒有網路也能播放。
 // 每種聲音是 24 秒、頭尾相接的立體聲。
 const SCENES = {
- sea: ['parliament', 'marseille', 'cliff', 'bordighera', 'sandvika', 'wave', 'pond', 'adresse', 'cabasson', 'holiday', 'calmsea'],
- water: ['mist', 'fishing', 'lilies', 'bridge', 'lake', 'andelys', 'mill', 'whitebridge', 'icebound', 'vetheuil', 'bennecourt', 'waterloo', 'farm', 'irises', 'rest'],
+ sea: ['parliament', 'marseille', 'cliff', 'bordighera', 'sandvika', 'wave', 'pond', 'adresse', 'cabasson', 'holiday', 'calmsea', 'flowerclouds', 'etretat', 'lowtide', 'customs', 'bognor', 'harbor', 'headlands', 'baileys'],
+ water: ['mist', 'fishing', 'lilies', 'bridge', 'lake', 'andelys', 'mill', 'whitebridge', 'icebound', 'vetheuil', 'bennecourt', 'waterloo', 'farm', 'irises', 'rest', 'boyboat', 'moonbridge', 'millpond', 'monetiris', 'bath', 'wisteria', 'seinesand', 'charing', 'goldfish', 'marne'],
  rain: ['rainy', 'tiger', 'comp7', 'station', 'shower', 'fuji'],
- wind: ['mountain', 'wheat', 'louveciennes', 'comp4', 'house', 'music', 'valley', 'snowstack', 'sands', 'catskill'],
- night: ['snake', 'starry', 'cafe', 'kiss', 'cat', 'fireflies', 'glories'],
- birds: ['sunflowers', 'poppy', 'garden', 'sisters', 'ball', 'jatte', 'poet', 'bigtree', 'flowers', 'citypark', 'lark', 'plum', 'spring', 'reading', 'peach', 'marly', 'morning', 'auvers', 'eveningstacks'],
- hearth: ['apples', 'cards', 'bedroom', 'red', 'tulips', 'fruit', 'mums', 'rabbit', 'berries', 'plate', 'geranium', 'sewing'],
+ wind: ['mountain', 'wheat', 'louveciennes', 'comp4', 'house', 'music', 'valley', 'snowstack', 'sands', 'catskill', 'winterlove', 'troika', 'snowrabbit'],
+ night: ['snake', 'starry', 'cafe', 'kiss', 'cat', 'fireflies', 'glories', 'foxfires', 'magnolia', 'kintai', 'heron', 'mistset', 'fireflycage', 'numazu'],
+ birds: ['sunflowers', 'poppy', 'garden', 'sisters', 'ball', 'jatte', 'poet', 'bigtree', 'flowers', 'citypark', 'lark', 'plum', 'spring', 'reading', 'peach', 'marly', 'morning', 'auvers', 'eveningstacks', 'avenue', 'hibiscus', 'redplum', 'newfuji', 'flowergirl', 'balcony', 'fields'],
+ hearth: ['apples', 'cards', 'bedroom', 'red', 'tulips', 'fruit', 'mums', 'rabbit', 'berries', 'plate', 'geranium', 'sewing', 'applegrape', 'curtain', 'jeansewing', 'letter', 'bowl'],
 };
 const sceneOf = p => Object.keys(SCENES).find(k => SCENES[k].includes(p.id)) ?? 'wind';
 
