@@ -11,16 +11,18 @@
 @font-face{font-family:"Young Serif";src:url(head.woff2) format("woff2");font-display:swap}
 :root{color-scheme:light;--head:"LXGW WenKai TC","Kaiti TC",serif;--bg:#16302b;--ink:#e9efdf;--pop:#efaaa5;--top:env(safe-area-inset-top,0px);--bot:env(safe-area-inset-bottom,0px)}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
-html,body{height:100%;margin:0}
+html,body{height:var(--h,100%);margin:0}
+/* iPhone 從主畫面打開時，一開始回報的高度會少掉狀態列那一段，選單因此貼不到底，這裡補回來 */
+@media(display-mode:standalone){:root{--h:min(100vh,calc(100dvh + var(--top)))}}
 html[lang=en]{--head:"Young Serif",Georgia,serif}
 body{background:var(--bg);color:var(--ink);font:17px/1.75 -apple-system,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;transition:background .8s,color .8s;overflow:hidden;-webkit-tap-highlight-color:transparent}
 h1,h2,.heal,.say{font-family:var(--head);font-weight:700;margin:0;text-wrap:balance}
 button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none;min-height:44px;padding:0}
 :focus-visible{outline:3px solid var(--pop);outline-offset:3px}
-#app{height:100%;max-width:560px;margin:auto;position:relative;display:flex;flex-direction:column}
+#app{height:var(--h,100%);max-width:560px;margin:auto;position:relative;display:flex;flex-direction:column}
 main{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
 .pad{padding:24px 24px 36px}
-nav{display:grid;grid-template-columns:repeat(4,1fr);background:var(--bg);transition:background .8s;padding:4px 8px calc(4px + var(--bot))}
+nav{display:grid;grid-template-columns:repeat(4,1fr);background:var(--bg);transition:background .8s;padding:4px 8px max(4px,calc(var(--bot) - 8px))}
 nav a{color:inherit;text-decoration:none;font-size:13px;line-height:1.3;display:grid;justify-items:center;gap:2px;padding:8px 0;opacity:.78;border-radius:14px}
 nav a[aria-current]{opacity:1;font-weight:700}
 svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
@@ -74,7 +76,7 @@ svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
 .pick{display:flex;align-items:center;justify-content:space-between;border-bottom:1.5px solid;margin-top:26px;padding:8px 0}
 .time input{font-size:28px;font-weight:700;background:none;border:0;min-height:48px;color-scheme:light}
 .note{font-size:15px;margin:14px 0 0}
-dialog{border:0;padding:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;background:var(--bg);color:var(--ink)}
+dialog{border:0;padding:0;margin:0;width:100%;height:var(--h,100%);max-width:none;max-height:none;background:var(--bg);color:var(--ink)}
 dialog[open]{display:flex;flex-direction:column}
 #stage{flex:1;position:relative;overflow:hidden}
 #stage img{position:absolute;left:0;top:0;transform-origin:0 0;transition:transform 2.6s cubic-bezier(.45,.05,.3,1);max-width:none}
