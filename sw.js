@@ -1,6 +1,6 @@
 // 離線快取。改動檔案後請把版本號加一。畫作另外存放，更新版本時不必重新下載。
 importScripts('i18n.js','paintings.js');
-const V='ai-23',ART='ai-art-2',KEEP=[V,ART,'ai-prefs'];
+const V='ai-24',ART='ai-art-2',KEEP=[V,ART,'ai-prefs'];
 const A=['./','index.html','config.js','i18n.js','paintings.js','share.js','sound.js','globe.js','manifest.webmanifest','icon-180.png','icon-512.png','head.woff2'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll(A.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>!KEEP.includes(x)).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
