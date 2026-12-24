@@ -52,20 +52,19 @@ svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
 .wall button{display:block;width:100%;break-inside:avoid;margin:0 0 18px;text-align:left;line-height:1.4;font-size:15px}
 .wall img{width:100%;display:block;border-radius:12px;margin-bottom:6px}.wall small{font-size:13px;display:block}
 .seg{display:flex;gap:18px;margin-bottom:16px}.seg button[aria-pressed=true]{font-weight:700;border-bottom:3px solid var(--pop)}
-#breathe{min-height:100%;display:grid;grid-template-rows:auto 1fr auto;text-align:center}
-/* 呼吸：--z 是球的大小，--o 是光暈，--b 是亮度，--v 是周圍變暗的程度，--s 是這一步的秒數 */
+#breathe{min-height:100%;overflow-x:clip;display:grid;grid-template-rows:auto 1fr auto;text-align:center}
+/* 呼吸：--z 是球的大小，--o 是光暈的亮度，--s 是這一步的秒數。光暈只用底色調亮的同一種光，不疊黑色或畫的顏色，才不會髒 */
 .orb{place-self:center;width:min(54vw,240px,30vh);height:min(54vw,240px,30vh);margin:4px 0;position:relative}.orb>*{position:absolute;inset:0;border-radius:50%}
-.lung{background-size:cover;transform:scale(var(--z,.72));filter:brightness(var(--b,1));transition:transform var(--s,1s) ease-in-out,filter var(--s,1s) ease-in-out;will-change:transform}
-.halo{background-size:cover;filter:blur(26px) saturate(1.5);opacity:var(--o,.35);transform:scale(calc(var(--z,.72)*1.28));transition:transform var(--s,1s) ease-in-out,opacity var(--s,1s) ease-in-out;will-change:transform,opacity}
-.shine{background:radial-gradient(var(--glow) 38%,#0000 70%);opacity:var(--o,.35);transform:scale(calc(var(--z,.72)*1.75));transition:transform var(--s,1s) ease-in-out,opacity var(--s,1s) ease-in-out;will-change:transform,opacity}
+.lung{background-size:cover;transform:scale(var(--z,.72));transition:transform var(--s,1s) cubic-bezier(.37,0,.63,1);will-change:transform}
+.halo,.shine{background:radial-gradient(closest-side,rgb(var(--glow)) 30%,rgb(var(--glow)/.86) 42%,rgb(var(--glow)/.62) 54%,rgb(var(--glow)/.36) 66%,rgb(var(--glow)/.16) 78%,rgb(var(--glow)/.05) 89%,rgb(var(--glow)/0));transition:transform var(--s,1s) cubic-bezier(.37,0,.63,1),opacity var(--s,1s) cubic-bezier(.37,0,.63,1);will-change:transform,opacity}
+.halo{opacity:var(--o,.35);transform:scale(calc(var(--z,.72)*1.7))}.shine{opacity:calc(var(--o,.35)*.55);transform:scale(calc(var(--z,.72)*2.7))}
 .ring{border:2px solid var(--ink);opacity:0}.hold .ring{animation:ring 2.4s ease-out infinite}@keyframes ring{0%{transform:scale(var(--z));opacity:0}25%{opacity:.5}to{transform:scale(calc(var(--z)*1.4));opacity:0}}
 #breathe>*{position:relative}#breathe>:first-child{z-index:1}#breathe .say,#breathe .left,#breathe .how{z-index:1;position:relative}
-#app:after{content:"";position:absolute;inset:0;background:#000;opacity:var(--v,0);transition:opacity var(--s,1s) ease-in-out;pointer-events:none;z-index:5}
 .say.swap{animation:word .7s ease-out}@keyframes word{from{opacity:0;transform:translateY(8px)}}
 /* 開場與換頁 */
 #intro{position:fixed;inset:0;height:var(--h,100%);z-index:9;background:var(--bg);display:grid;place-content:center;justify-items:center;gap:30px;transition:background-color .7s}
 #intro .sun{width:150px;height:150px;border-radius:50%;background-size:cover;opacity:0;transform:scale(.3)}#intro p{margin:0;font-family:"Young Serif",Georgia,serif;font-size:22px;opacity:0}
-#intro.lit .sun{opacity:1;transform:none;box-shadow:0 0 70px 14px var(--glow);transition:transform 1.1s cubic-bezier(.2,.8,.3,1),opacity .6s,box-shadow 1.2s}#intro.lit p{opacity:1;transition:opacity .7s .35s}
+#intro.lit .sun{opacity:1;transform:none;box-shadow:0 0 70px 14px rgb(var(--glow));transition:transform 1.1s cubic-bezier(.2,.8,.3,1),opacity .6s,box-shadow 1.2s}#intro.lit p{opacity:1;transition:opacity .7s .35s}
 #intro.out{background-color:#0000;pointer-events:none}#intro.out .sun{transform:scale(6);opacity:0;transition:transform .8s cubic-bezier(.5,0,.8,.5),opacity .7s .05s}#intro.out p{opacity:0;transition:opacity .25s}
 .enter .hero{animation:fade .8s both}.enter .pad>*{animation:rise .6s cubic-bezier(.2,.7,.3,1) both}.enter .pad>:nth-child(2){animation-delay:.07s}.enter .pad>:nth-child(3){animation-delay:.14s}.enter .pad>:nth-child(n+4){animation-delay:.2s}
 @keyframes fade{from{opacity:0}}@keyframes rise{from{opacity:0;transform:translateY(16px)}}
@@ -155,7 +154,9 @@ const langBtn=()=>`<button class="lang" data-lang lang="${L===TEXT.en?'zh-Hant':
 const dress=()=>{if(L===TEXT.zh&&!$('#wenkai'))document.head.append(Object.assign(document.createElement('link'),{id:'wenkai',rel:'stylesheet',href:'https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&display=swap'}));document.documentElement.lang=L.html;rememberLang(L.code);$('nav').ariaLabel=L.menu;document.querySelectorAll('nav span').forEach((e,i)=>e.textContent=L.nav[i]);$('#look').ariaLabel=L.look;$('#night').ariaLabel=L.night;$('#share').ariaLabel=L.save;document.querySelectorAll('.x').forEach(e=>e.ariaLabel=L.close)};
 document.addEventListener('click',e=>{if(e.target.closest('[data-lang]')){setLang(L===TEXT.en?'zh':'en');if(hello.open)greet()}});
 const paint=()=>{const r=document.documentElement.style;r.setProperty('--bg',cur.bg);r.setProperty('--ink',cur.ink);r.setProperty('--pop',cur.pop);$('meta[name=theme-color]').content=cur.bg;
- const[a,b,c]=[1,3,5].map(i=>parseInt(cur.bg.slice(i,i+2),16));r.setProperty('--glow',a*.3+b*.59+c*.11>140?'#fffffff0':'#fff0d08c')};
+ // 光暈的顏色：淺色底往暖白調亮；深色底保留原本的色相、只提高明度，混白會變灰，太飽和又像霓虹燈
+ const c=[1,3,5].map(i=>parseInt(cur.bg.slice(i,i+2),16)),hi=Math.max(...c),lo=Math.min(...c);
+ r.setProperty('--glow',(c[0]*.3+c[1]*.59+c[2]*.11>140?c.map((v,i)=>v+([255,250,238][i]-v)*.82):c.map(v=>212-(hi-v)/(hi-lo||1)*(34+46*(hi-lo)/hi))).map(Math.round).join(' '))};
 // 心情：每筆是 [時間, 畫的 id, 'day' 或 'breath', [標籤], 文字]，文字可以沒有。自己輸入的標籤以 # 開頭。「今天」頁一天一筆，可以再改
 let feels=load('feels',[]),allFeels=false;
 const feelName=k=>k[0]==='#'?k.slice(1):L.feelings[k],ownTag=t=>'#'+t.replace(/\s+/g,' ').trim().slice(0,20).trim();
@@ -189,8 +190,8 @@ const week=(back=0)=>breaths.filter(([t])=>t>=+monday(back)&&t<+monday(back-1));
 // 先得到剛剛陪你呼吸的那顆，已經有了就從還沒收集的畫裡抽，全部收集完才會重複
 const collect=()=>{const got=new Set(breaths.map(b=>b[1])),rest=PAINTINGS.filter(p=>!got.has(p.id)),pool=rest.length?rest:PAINTINGS;
  const p=got.has(cur.id)?pool[Math.floor(Math.random()*pool.length)]:cur;breaths=[...breaths,[Date.now(),p.id]];save('breaths',breaths);navigator.storage?.persist?.().catch(()=>{});return p};
-// 設定呼吸畫面的大小和明暗，不給值就恢復原狀
-const light=o=>{const s=$('#app').style;for(const k of'zobvs')o?s.setProperty('--'+k,o[k]):s.removeProperty('--'+k)};
+// 設定呼吸畫面的大小和光暈，不給值就恢復原狀
+const light=o=>{const s=$('#app').style;for(const k of'zos')o?s.setProperty('--'+k,o[k]):s.removeProperty('--'+k)};
 // 呼吸時不讓螢幕自動關閉，有些手機不支援
 let lock=null;const awake=async on=>{try{if(on)lock=await navigator.wakeLock?.request('screen');else{await lock?.release();lock=null}}catch{}};
 // 呼吸法：每一步是 [動作, 秒數, 球的大小]
@@ -224,7 +225,7 @@ today(){
 breathe(){
  const w=MODES[mode],scene=sceneOf(cur),chips=(k,o,on)=>Object.entries(o).map(([v,t])=>`<button data-${k}="${v}" aria-pressed="${v===String(on)}">${t}</button>`).join('');
  main.innerHTML=`<div id="breathe" class="pad page inv"><div><h1>${L.breathe}</h1><p class="how" style="margin:6px 0 0">${L.modes[mode][1]}</p></div>
- <div class="orb"><div class="shine"></div><div class="halo" style="${ball(cur)}"></div><div class="ring"></div><div class="lung" style="background-image:url(${src(cur)}),url(${thumb(cur)});background-position:${cur.pos}"></div></div>
+ <div class="orb"><div class="shine"></div><div class="halo"></div><div class="ring"></div><div class="lung" style="background-image:url(${src(cur)}),url(${thumb(cur)});background-position:${cur.pos}"></div></div>
  <div><div id="set"><div class="chips" role="group" aria-label="${L.mode}">${chips('mode',Object.fromEntries(Object.keys(MODES).map(k=>[k,L.modes[k][0]])),mode)}</div><div class="chips three" role="group" aria-label="${L.length}">${chips('min',{1:L.min(1),3:L.min(3),5:L.min(5)},mins)}</div></div>
  <div id="run" hidden><p class="say" aria-live="polite"></p><p class="left"></p><div class="feel2" hidden><p class="q">${L.feelAfter}</p><div class="tags"></div><div class="note" id="feelNote2"></div></div></div>
  <button class="go" id="start">${L.start}</button><div class="two"><button id="snd2"></button><button id="mine">${L.mine(week().length)}</button></div><p class="care">${L.care}</p></div></div>`;
@@ -239,7 +240,7 @@ breathe(){
   if(sound)Sound.start(scene);
   // 一步一步往下走：每一步是 [動作, 秒數, 球的大小]
   const go=(n,i)=>{if(n===total)return prize();const[act,sec,size]=w[i];say.textContent=L[act];say.classList.remove('swap');void say.offsetWidth;say.classList.add('swap');left.textContent=L.left(total-n);
-   const k=(size-.72)/.4;orb.classList.toggle('hold',act==='hold');light({z:size,o:.12+.88*k,b:.74+.34*k,v:.12*(1-k),s:sec+'s'});
+   const k=(size-.72)/.4;orb.classList.toggle('hold',act==='hold');light({z:size,o:.2+.8*k,s:sec+'s'});
    if(sound){if(act==='in')Sound.glide(330,440,sec);else if(act==='sip')Sound.glide(440,494,sec);else if(act==='out')Sound.glide(440,294,sec)}
    timers=[setTimeout(()=>i+1<w.length?go(n,i+1):go(n+1,0),sec*1e3)]};
   go(0,0)};
