@@ -76,3 +76,14 @@ const Sound = typeof window === 'undefined' ? null : (() => {
  if (typeof document !== 'undefined') document.addEventListener('visibilitychange', () => { if (!ctx) return; if (document.hidden) ctx.suspend().catch(() => {}); else ctx.resume().catch(() => {}) });
  return { start, stop, glide, hush, bell, get playing() { return now?.scene ?? null } };
 })();
+
+// 睡前的聲音。手機鎖定後網頁的計時器會停，所以把整段長度和結尾的漸弱直接寫進一個 WAV 檔，交給系統播放
+const nightFile = (scene, minutes) => {
+ const [l, r] = renderScene(scene), N = l.length, loops = minutes * 60 / LOOP, tail = 8, one = new Int16Array(N), first = new Int16Array(N), fade = new Int16Array(N * tail);
+ for (let i = 0; i < N; i++) { one[i] = Math.max(-1, Math.min(1, (l[i] + r[i]) * .65)) * 32767; first[i] = one[i] * Math.min(1, i / (RATE * 4)) }
+ for (let i = 0; i < fade.length; i++) fade[i] = one[i % N] * (1 - i / fade.length) ** 2;
+ const h = new DataView(new ArrayBuffer(44)), size = N * 2 * loops, s = (at, t) => [...t].forEach((c, i) => h.setUint8(at + i, c.charCodeAt(0)));
+ s(0, 'RIFF'); h.setUint32(4, 36 + size, true); s(8, 'WAVEfmt '); h.setUint32(16, 16, true); h.setUint16(20, 1, true); h.setUint16(22, 1, true); h.setUint32(24, RATE, true); h.setUint32(28, RATE * 2, true); h.setUint16(32, 2, true); h.setUint16(34, 16, true); s(36, 'data'); h.setUint32(40, size, true);
+ const body = new Blob([one]); // 中間重複的部分共用同一份資料，不佔額外的記憶體
+ return new Blob([h, first, ...Array(loops - tail - 1).fill(body), fade], { type: 'audio/wav' });
+};

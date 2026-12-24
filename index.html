@@ -87,6 +87,11 @@ dialog[open]{display:flex;flex-direction:column}
 #share .seg{align-self:flex-start;margin-bottom:18px}#share .pic{flex:1;min-height:0;width:100%;display:grid;place-items:center;margin-bottom:18px}
 #share img{max-width:100%;max-height:100%;min-height:0;border-radius:18px;box-shadow:0 10px 36px #0004}#share .note{text-align:center;margin:12px 0 0}
 #share .go:disabled{opacity:.6}
+#night{--bg:#06080d;--ink:#cdbb98;--pop:#cdbb98}#night .moon{flex:1;min-height:120px;background-size:cover;filter:brightness(.65) saturate(.9);-webkit-mask:linear-gradient(#000 55%,#0000);mask:linear-gradient(#000 55%,#0000)}
+#night .in{width:100%;max-width:560px;margin:0 auto;padding:12px 24px calc(20px + var(--bot))}#night h2{font-size:26px;line-height:1.35}#night .in>p{margin:6px 0 16px;font-size:15px}
+.wrap{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}.wrap button{padding:0 15px}
+#night.on{cursor:pointer}#night.on>*{transition:opacity 12s}#night.on:not(.peek)>*{opacity:0;pointer-events:none}#night.on.peek>*{transition-duration:.4s}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.pills .hear{margin:0}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
 <div id="app"><main id="main"></main>
@@ -98,6 +103,7 @@ dialog[open]{display:flex;flex-direction:column}
 </nav></div>
 <dialog id="look"><button class="x" id="close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div id="stage"><img alt=""></div><div class="cap inv"><p aria-live="polite"></p><button class="go" id="next"></button></div></dialog>
 <dialog id="share"><button class="x" id="shut"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div class="in inv"><div class="seg" id="shapes"></div><div class="pic"><img alt="" hidden></div><button class="go" id="send"></button><p class="note" aria-live="polite"></p></div></dialog>
+<dialog id="night"><button class="x"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div class="moon"></div><div class="in inv"></div></dialog>
 <script src="config.js"></script><script src="i18n.js"></script><script src="paintings.js"></script><script src="share.js"></script><script src="sound.js"></script>
 <script>{
 const $=s=>document.querySelector(s),main=$('#main'),dlg=$('#look');
@@ -109,7 +115,7 @@ let day=dayNo(),cur=today(),likes=load('likes',[]),only=false,timers=[];
 const src=p=>`img/m/${p.id}.webp`,thumb=p=>`img/t/${p.id}.webp`,full=p=>`img/${p.id}.jpg`,heart='<svg viewBox="0 0 24 24"><path d="M12 20S4 15 4 9a4.2 4.2 0 0 1 8-2 4.2 4.2 0 0 1 8 2c0 6-8 11-8 11Z"/></svg>';
 const setLang=code=>{L=TEXT[code];save('lang',code);dress();view()};
 const langBtn=()=>`<button class="lang" data-lang lang="${L===TEXT.en?'zh-Hant':'en'}" aria-label="${L.otherLabel}">${L.other}</button>`;
-const dress=()=>{if(L===TEXT.zh&&!$('#wenkai'))document.head.append(Object.assign(document.createElement('link'),{id:'wenkai',rel:'stylesheet',href:'https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&display=swap'}));document.documentElement.lang=L.html;rememberLang(L.code);$('nav').ariaLabel=L.menu;document.querySelectorAll('nav span').forEach((e,i)=>e.textContent=L.nav[i]);$('#look').ariaLabel=L.look;$('#share').ariaLabel=L.save;document.querySelectorAll('.x').forEach(e=>e.ariaLabel=L.close)};
+const dress=()=>{if(L===TEXT.zh&&!$('#wenkai'))document.head.append(Object.assign(document.createElement('link'),{id:'wenkai',rel:'stylesheet',href:'https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&display=swap'}));document.documentElement.lang=L.html;rememberLang(L.code);$('nav').ariaLabel=L.menu;document.querySelectorAll('nav span').forEach((e,i)=>e.textContent=L.nav[i]);$('#look').ariaLabel=L.look;$('#night').ariaLabel=L.night;$('#share').ariaLabel=L.save;document.querySelectorAll('.x').forEach(e=>e.ariaLabel=L.close)};
 document.addEventListener('click',e=>{if(e.target.closest('[data-lang]'))setLang(L===TEXT.en?'zh':'en')});
 const paint=()=>{const r=document.documentElement.style;r.setProperty('--bg',cur.bg);r.setProperty('--ink',cur.ink);r.setProperty('--pop',cur.pop);$('meta[name=theme-color]').content=cur.bg};
 // 每完成一分鐘呼吸就記一筆 [時間, 畫的 id]，收藏和每週次數都從這裡算出來
@@ -133,13 +139,13 @@ today(){
  main.innerHTML=`<button class="hero" id="open"><img src="${src(cur)}" alt="${w.full}" fetchpriority="high" style="object-position:${cur.pos};background:url(${thumb(cur)}) ${cur.pos}/cover"><span>${L.slow}</span></button>
  <div class="pad"><div class="date"><span>${same?d:L.picked}</span>${langBtn()}</div><h1 class="heal">${w.heal}</h1>
  <div class="name"><div><h2>${w.name}</h2><p>${w.a}${L===TEXT.en?', ':'，'}${w.y}</p></div><div class="acts"><button class="like share" id="give" aria-label="${L.save}"><svg viewBox="0 0 24 24"><path d="M12 15V3m0 0L8 7m4-4 4 4M6 11H5v10h14V11h-1"/></svg></button><button class="like" id="like" aria-label="${L.like}" aria-pressed="${likes.includes(cur.id)}">${heart}</button></div></div>
- <button class="hear" id="hear"></button><p>${w.intro}</p>
+ <div class="pills"><button class="hear" id="hear"></button><button class="hear" id="bed">${L.night}</button></div><p>${w.intro}</p>
  <section class="rest"><h3>${L.rest}</h3><p>${w.rest}</p><button class="go" id="air">${L.air}</button></section>
  <p class="q">${L.need}</p><div class="moods">${Object.entries(L.moods).map(m=>`<button data-m="${m[0]}">${m[1]}</button>`).join('')}</div>
  ${same?'':'<button class="back" id="back">'+L.back+'</button>'}</div>`;
  const hear=$('#hear'),sc=sceneOf(cur),say=()=>{hear.textContent=Sound.playing===sc?L.quiet:L.hear(L.sounds[sc])};
  if(Sound.playing&&Sound.playing!==sc)Sound.start(sc);say();hear.onclick=()=>{Sound.playing===sc?Sound.stop():Sound.start(sc);say()};
- $('#open').onclick=openLook;$('#give').onclick=openShare;$('#air').onclick=()=>location.hash='breathe';
+ $('#open').onclick=openLook;$('#bed').onclick=openNight;$('#give').onclick=openShare;$('#air').onclick=()=>location.hash='breathe';
  $('#like').onclick=e=>{likes=likes.includes(cur.id)?likes.filter(i=>i!==cur.id):[...likes,cur.id];save('likes',likes);e.currentTarget.setAttribute('aria-pressed',likes.includes(cur.id))};
  main.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{const o=PAINTINGS.filter(p=>p.mood===b.dataset.m&&p!==cur);show(o[Math.floor(Math.random()*o.length)])});
  if(!same)$('#back').onclick=()=>show(today());
@@ -264,6 +270,27 @@ const openShare=()=>{give.showModal();make()};
 snd.onclick=async()=>{if(!file)return;if(navigator.canShare?.({files:[file]})){try{await navigator.share({files:[file]})}catch(e){if(e.name!=='AbortError')hint.textContent=L.shareFail}}else{const a=document.createElement('a');a.href=pic.src;a.download=file.name;a.click()}};
 $('#shut').onclick=()=>give.close();give.onclose=()=>{turn++};
 
+// 睡前模式：畫面會慢慢全暗，點一下再出現
+const night=$('#night'),box=$('#night .in'),NIGHTS=['starry','snake','mist','parliament','lilies','bridge'],tape=new Audio;let peek=0,until=0;
+const bright=()=>{clearTimeout(peek);night.classList.add('peek');peek=setTimeout(()=>night.classList.remove('peek'),1e4)};
+const nightView=msg=>{const p=byId(NIGHTS[dayNo()%NIGHTS.length]),on=!tape.paused&&!tape.ended,sc=load('nightSound',null)??sceneOf(p),len=load('nightMin',20);
+ night.classList.toggle('on',on);$('.moon').style.cssText=`background-image:url(${src(p)}),url(${thumb(p)});background-position:${p.pos}`;
+ const pick=(k,o,v)=>Object.entries(o).map(([i,t])=>`<button data-${k}="${i}" aria-pressed="${i===String(v)}">${t}</button>`).join('');
+ box.innerHTML=`<h2>${L.nightLine}</h2><p aria-live="polite">${msg??(on?L.nightOn(new Intl.DateTimeFormat(L.locale,{hour:'numeric',minute:'2-digit'}).format(until)):L.nightNote)}</p>`+(on?`<button class="go" id="wake">${L.nightStop}</button>`
+  :`<div class="chips wrap" role="group" aria-label="${L.which}">${pick('scene',L.sounds,sc)}</div><div class="chips three" role="group" aria-label="${L.length}">${pick('len',{10:L.min(10),20:L.min(20),30:L.min(30)},len)}</div><button class="go" id="sleep">${L.nightStart}</button>`);
+ box.querySelectorAll('[data-scene]').forEach(b=>b.onclick=()=>{save('nightSound',b.dataset.scene);nightView()});
+ box.querySelectorAll('[data-len]').forEach(b=>b.onclick=()=>{save('nightMin',+b.dataset.len);nightView()});
+ if(on)$('#wake').onclick=()=>tape.pause();
+ else $('#sleep').onclick=()=>{if(navigator.audioSession)navigator.audioSession.type='playback';if(tape.src)URL.revokeObjectURL(tape.src);tape.src=URL.createObjectURL(nightFile(sc,len));
+  if('mediaSession'in navigator)navigator.mediaSession.metadata=new MediaMetadata({title:L.sounds[sc],artist:'after:impression',artwork:[{src:new URL(thumb(p),location.href).href,type:'image/webp'}]});
+  tape.play().catch(e=>{console.error(e);nightView(L.nightFail)})}};
+tape.onplaying=()=>{until=Date.now()+(tape.duration-tape.currentTime)*1e3;nightView();bright()};
+tape.onpause=()=>{if(night.open&&!tape.ended)nightView()};tape.onended=()=>{if(night.open)nightView(L.nightEnd)};
+const tint=c=>$('meta[name=theme-color]').content=c;
+const openNight=()=>{Sound.stop();nightView();night.showModal();tint('#06080d')};
+night.addEventListener('click',()=>{if(night.classList.contains('on'))bright()});
+$('#night .x').onclick=()=>night.close();night.onclose=()=>{tape.pause();clearTimeout(peek);night.className='';paint();if(location.hash==='#today')view()};
+
 // 慢慢看：先看全圖，再依序移到三個細節
 let step=0;const im=$('#stage img');
 const place=()=>{const s=$('#stage'),W=s.clientWidth,H=s.clientHeight,w=im.naturalWidth,h=im.naturalHeight;if(!w||!W)return;
@@ -284,8 +311,8 @@ if(!window.claude&&'serviceWorker'in navigator&&location.protocol!=='file:'){
   // iPhone 從背景切回 App 時不會重新載入，所以每次回來都主動檢查新版
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)r.update().catch(()=>{})})}).catch(()=>{});
  // 有新版本時，在沒有打擾到人的時候重新載入
- navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!timers.length&&!$('.caps')&&!dlg.open&&!give.open)location.reload()});
- navigator.serviceWorker.addEventListener('message',e=>{if(e.data==='today'){dlg.close();give.close();show(today())}});
+ navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!timers.length&&!$('.caps')&&!dlg.open&&!give.open&&!night.open)location.reload()});
+ navigator.serviceWorker.addEventListener('message',e=>{if(e.data==='today'){dlg.close();give.close();night.close();show(today())}});
 
  // 先把接下來一週的畫和所有縮圖存好，沒有網路時也看得到
  navigator.serviceWorker.ready.then(()=>setTimeout(async()=>{
