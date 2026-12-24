@@ -1,0 +1,370 @@
+{
+ "wave": {
+  "museum": "Art Institute of Chicago",
+  "title": "Under the Wave off Kanagawa (Kanagawa oki nami ura), also known as The Great Wave, from the series \"Thirty-Six Views of Mount Fuji (Fugaku sanjurokkei)\"",
+  "artist": "Katsushika Hokusai",
+  "date": "1830/33",
+  "page": "https://www.artic.edu/artworks/89503",
+  "license": "CC0 (public domain)",
+  "credit": "Clarence Buckingham Collection",
+  "edited": "Paper margin cropped"
+ },
+ "whitebridge": {
+  "museum": "Art Institute of Chicago",
+  "title": "The White Bridge",
+  "artist": "John Henry Twachtman",
+  "date": "after 1895",
+  "page": "https://www.artic.edu/artworks/25872",
+  "license": "CC0 (public domain)",
+  "credit": "Mr. and Mrs. Martin A. Ryerson Collection"
+ },
+ "cat": {
+  "museum": "Art Institute of Chicago",
+  "title": "Asakusa Rice Fields and Torinomachi Festival (Asakusa tanbo Torinomachi mode), from the series \"One Hundred Famous Views of Edo (Meisho Edo hyakkei)\"",
+  "artist": "Utagawa Hiroshige",
+  "date": "1857",
+  "page": "https://www.artic.edu/artworks/26534",
+  "license": "CC0 (public domain)",
+  "credit": "Clarence Buckingham Collection",
+  "edited": "Paper margin cropped"
+ },
+ "citypark": {
+  "museum": "Art Institute of Chicago",
+  "title": "A City Park",
+  "artist": "William Merritt Chase",
+  "date": "c. 1887",
+  "page": "https://www.artic.edu/artworks/28849",
+  "license": "CC0 (public domain)",
+  "credit": "Bequest of Dr. John J. Ireland"
+ },
+ "mums": {
+  "museum": "Art Institute of Chicago",
+  "title": "Chrysanthemums",
+  "artist": "Pierre-Auguste Renoir",
+  "date": "1881–82",
+  "page": "https://www.artic.edu/artworks/16617",
+  "license": "CC0 (public domain)",
+  "credit": "Mr. and Mrs. Martin A. Ryerson Collection"
+ },
+ "rabbit": {
+  "museum": "Art Institute of Chicago",
+  "title": "Portrait of a Rabbit",
+  "artist": "Yabu Chosui",
+  "date": "1867",
+  "page": "https://www.artic.edu/artworks/42068",
+  "license": "CC0 (public domain)",
+  "credit": "Charles H. Mitchell Collection unrestricted gift",
+  "edited": "Paper margin cropped"
+ },
+ "icebound": {
+  "museum": "Art Institute of Chicago",
+  "title": "Icebound",
+  "artist": "John Henry Twachtman",
+  "date": "c. 1889",
+  "page": "https://www.artic.edu/artworks/72801",
+  "license": "CC0 (public domain)",
+  "credit": "Friends of American Art Collection"
+ },
+ "lark": {
+  "museum": "Art Institute of Chicago",
+  "title": "The Song of the Lark",
+  "artist": "Jules Breton",
+  "date": "1884",
+  "page": "https://www.artic.edu/artworks/94841",
+  "license": "CC0 (public domain)",
+  "credit": "Henry Field Memorial Collection"
+ },
+ "vetheuil": {
+  "museum": "Art Institute of Chicago",
+  "title": "Vétheuil",
+  "artist": "Claude Monet",
+  "date": "1901",
+  "page": "https://www.artic.edu/artworks/14634",
+  "license": "CC0 (public domain)",
+  "credit": "Mr. and Mrs. Lewis Larned Coburn Memorial Collection"
+ },
+ "shower": {
+  "museum": "Art Institute of Chicago",
+  "title": "Sudden Shower over Shin Ohashi Bridge and Atake (Ohashi Atake no yudachi), from the series \"One Hundred Famous Views of Edo (Meisho Edo hyakkei)\"",
+  "artist": "Utagawa Hiroshige",
+  "date": "1857",
+  "page": "https://www.artic.edu/artworks/26545",
+  "license": "CC0 (public domain)",
+  "credit": "Clarence Buckingham Collection",
+  "edited": "Paper margin cropped"
+ },
+ "pond": {
+  "museum": "Art Institute of Chicago",
+  "title": "The Little Pond, Appledore",
+  "artist": "Childe Hassam",
+  "date": "1890",
+  "page": "https://www.artic.edu/artworks/105462",
+  "license": "CC0 (public domain)",
+  "credit": "Through prior acquisition of the Friends of American Art and the Walter H. Schulze Memorial collections"
+ },
+ "bennecourt": {
+  "museum": "Art Institute of Chicago",
+  "title": "On the Bank of the Seine, Bennecourt",
+  "artist": "Claude Monet",
+  "date": "1868",
+  "page": "https://www.artic.edu/artworks/81539",
+  "license": "CC0 (public domain)",
+  "credit": "Potter Palmer Collection"
+ },
+ "berries": {
+  "museum": "Art Institute of Chicago",
+  "title": "Still Life—Strawberries, Nuts, &c.",
+  "artist": "Raphaelle Peale",
+  "date": "1822",
+  "page": "https://www.artic.edu/artworks/120154",
+  "license": "CC0 (public domain)",
+  "credit": "Gift of Jamee J. and Marshall Field"
+ },
+ "plum": {
+  "museum": "Art Institute of Chicago",
+  "title": "Plum Garden at Kameido (Kameido Umeyashiki), from the series \"One Hundred Famous Views of Edo (Meisho Edo hyakkei)\"",
+  "artist": "Utagawa Hiroshige",
+  "date": "1857",
+  "page": "https://www.artic.edu/artworks/26577",
+  "license": "CC0 (public domain)",
+  "credit": "Clarence Buckingham Collection",
+  "edited": "Paper margin cropped"
+ },
+ "music": {
+  "museum": "Art Institute of Chicago",
+  "title": "Interior. The Music Room, Strandgade 30",
+  "artist": "Vilhelm Hammershøi",
+  "date": "1907",
+  "page": "https://www.artic.edu/artworks/270002",
+  "license": "CC0 (public domain)",
+  "credit": "Joseph Winterbotham Collection"
+ },
+ "spring": {
+  "museum": "Art Institute of Chicago",
+  "title": "Spring in France",
+  "artist": "Robert William Vonnoh",
+  "date": "1890",
+  "page": "https://www.artic.edu/artworks/97292",
+  "license": "CC0 (public domain)",
+  "credit": "Wirt D. Walker Fund"
+ },
+ "waterloo": {
+  "museum": "Art Institute of Chicago",
+  "title": "Waterloo Bridge, Sunlight Effect",
+  "artist": "Claude Monet",
+  "date": "1903",
+  "page": "https://www.artic.edu/artworks/20701",
+  "license": "CC0 (public domain)",
+  "credit": "Mr. and Mrs. Martin A. Ryerson Collection"
+ },
+ "farm": {
+  "museum": "Art Institute of Chicago",
+  "title": "Farm near Duivendrecht",
+  "artist": "Piet Mondrian",
+  "date": "c. 1916",
+  "page": "https://www.artic.edu/artworks/144467",
+  "license": "CC0 (public domain)",
+  "credit": "Gift of Dolly J. van der Hoop Schoenberg"
+ },
+ "reading": {
+  "museum": "Art Institute of Chicago",
+  "title": "Woman Reading",
+  "artist": "Édouard Manet",
+  "date": "1880–82",
+  "page": "https://www.artic.edu/artworks/14591",
+  "license": "CC0 (public domain)",
+  "credit": "Mr. and Mrs. Lewis Larned Coburn Memorial Collection"
+ },
+ "adresse": {
+  "museum": "Art Institute of Chicago",
+  "title": "The Beach at Sainte-Adresse",
+  "artist": "Claude Monet",
+  "date": "1867",
+  "page": "https://www.artic.edu/artworks/14598",
+  "license": "CC0 (public domain)",
+  "credit": "Mr. and Mrs. Lewis Larned Coburn Memorial Collection"
+ },
+ "fireflies": {
+  "museum": "Art Institute of Chicago",
+  "title": "Catching Fireflies",
+  "artist": "Eishosai Choki",
+  "date": "c.1790s",
+  "page": "https://www.artic.edu/artworks/90193",
+  "license": "CC0 (public domain)",
+  "credit": "Kate S. Buckingham Endowment",
+  "edited": "Paper margin cropped"
+ },
+ "peach": {
+  "museum": "Art Institute of Chicago",
+  "title": "Peach Blossoms",
+  "artist": "Winslow Homer",
+  "date": "1878",
+  "page": "https://www.artic.edu/artworks/55494",
+  "license": "CC0 (public domain)",
+  "credit": "Gift of George B. Harrington"
+ },
+ "fuji": {
+  "museum": "Art Institute of Chicago",
+  "title": "Shower Below the Summit (Sanka hakuu), from the series \"Thirty-Six Views of Mount Fuji (Fugaku sanjurokkei)\"",
+  "artist": "Katsushika Hokusai",
+  "date": "c. 1830/33",
+  "page": "https://www.artic.edu/artworks/87008",
+  "license": "CC0 (public domain)",
+  "credit": "Clarence Buckingham Collection",
+  "edited": "Paper margin cropped"
+ },
+ "plate": {
+  "museum": "Art Institute of Chicago",
+  "title": "The Plate of Apples",
+  "artist": "Paul Cezanne",
+  "date": "c. 1877",
+  "page": "https://www.artic.edu/artworks/65811",
+  "license": "CC0 (public domain)",
+  "credit": "Gift of Kate L. Brewster"
+ },
+ "cabasson": {
+  "museum": "Art Institute of Chicago",
+  "title": "Beach at Cabasson (Baigne-Cul)",
+  "artist": "Henri Edmond Cross",
+  "date": "1891–92",
+  "page": "https://www.artic.edu/artworks/100476",
+  "license": "CC0 (public domain)",
+  "credit": "L. L. and A. S. Coburn, and Bette and Neison Harris funds; Charles H. and Mary F. S. Worcester Collection; through prior acquisition of the Kate L. Brewster Collection"
+ },
+ "irises": {
+  "museum": "Art Institute of Chicago",
+  "title": "Irises at Horikiri (Horikiri no hanashobu), from the series \"One Hundred Famous Views of Edo (Meisho Edo hyakkei)\"",
+  "artist": "Utagawa Hiroshige",
+  "date": "1857",
+  "page": "https://www.artic.edu/artworks/150302",
+  "license": "CC0 (public domain)",
+  "credit": "Gift of Mr. and Mrs. Harold G. Henderson",
+  "edited": "Paper margin cropped"
+ },
+ "valley": {
+  "museum": "Art Institute of Chicago",
+  "title": "The Valley of Arconville",
+  "artist": "Theodore Robinson",
+  "date": "c. 1887",
+  "page": "https://www.artic.edu/artworks/40549",
+  "license": "CC0 (public domain)",
+  "credit": "Friends of American Art Collection"
+ },
+ "holiday": {
+  "museum": "Art Institute of Chicago",
+  "title": "A Holiday",
+  "artist": "Edward Henry Potthast",
+  "date": "c. 1915",
+  "page": "https://www.artic.edu/artworks/71573",
+  "license": "CC0 (public domain)",
+  "credit": "Friends of American Art Collection"
+ },
+ "snowstack": {
+  "museum": "Art Institute of Chicago",
+  "title": "Stacks of Wheat (Sunset, Snow Effect)",
+  "artist": "Claude Monet",
+  "date": "1890–91",
+  "page": "https://www.artic.edu/artworks/81545",
+  "license": "CC0 (public domain)",
+  "credit": "Potter Palmer Collection"
+ },
+ "geranium": {
+  "museum": "Art Institute of Chicago",
+  "title": "Still Life with Geranium",
+  "artist": "Henri Matisse",
+  "date": "1906",
+  "page": "https://www.artic.edu/artworks/87045",
+  "license": "CC0 (public domain)",
+  "credit": "Joseph Winterbotham Collection"
+ },
+ "marly": {
+  "museum": "Art Institute of Chicago",
+  "title": "Watering Place at Marly",
+  "artist": "Alfred Sisley",
+  "date": "1875",
+  "page": "https://www.artic.edu/artworks/37741",
+  "license": "CC0 (public domain)",
+  "credit": "Gift of Mrs. Clive Runnells"
+ },
+ "glories": {
+  "museum": "Art Institute of Chicago",
+  "title": "Morning Glories",
+  "artist": "Suzuki Kiitsu",
+  "date": "19th century",
+  "page": "https://www.artic.edu/artworks/60300",
+  "license": "CC0 (public domain)",
+  "credit": "Kate S. Buckingham Endowment"
+ },
+ "morning": {
+  "museum": "Art Institute of Chicago",
+  "title": "Early Morning, Tarpon Springs",
+  "artist": "George Inness",
+  "date": "1892",
+  "page": "https://www.artic.edu/artworks/64729",
+  "license": "CC0 (public domain)",
+  "credit": "Edward B. Butler Collection"
+ },
+ "sewing": {
+  "museum": "Art Institute of Chicago",
+  "title": "Young Woman Sewing",
+  "artist": "Pierre-Auguste Renoir",
+  "date": "1879",
+  "page": "https://www.artic.edu/artworks/14647",
+  "license": "CC0 (public domain)",
+  "credit": "Mr. and Mrs. Lewis Larned Coburn Memorial Collection"
+ },
+ "calmsea": {
+  "museum": "Art Institute of Chicago",
+  "title": "Sea View, Calm Weather (Vue de mer, temps calme)",
+  "artist": "Édouard Manet",
+  "date": "1864",
+  "page": "https://www.artic.edu/artworks/81535",
+  "license": "CC0 (public domain)",
+  "credit": "Potter Palmer Collection"
+ },
+ "auvers": {
+  "museum": "Art Institute of Chicago",
+  "title": "Auvers, Panoramic View",
+  "artist": "Paul Cezanne",
+  "date": "1873–75",
+  "page": "https://www.artic.edu/artworks/14556",
+  "license": "CC0 (public domain)",
+  "credit": "Mr. and Mrs. Lewis Larned Coburn Memorial Collection"
+ },
+ "sands": {
+  "museum": "Art Institute of Chicago",
+  "title": "The Beach of Les Grands Sables at Le Pouldu",
+  "artist": "Paul Sérusier",
+  "date": "1890",
+  "page": "https://www.artic.edu/artworks/212300",
+  "license": "CC0 (public domain)",
+  "credit": "Through prior gift of Mrs. Clive Runnells"
+ },
+ "rest": {
+  "museum": "Art Institute of Chicago",
+  "title": "Boats at Rest",
+  "artist": "Arthur Wesley Dow",
+  "date": "c. 1895",
+  "page": "https://www.artic.edu/artworks/121377",
+  "license": "CC0 (public domain)",
+  "credit": "Through prior acquisition of the Charles H. and Mary F. S. Worcester Collection"
+ },
+ "eveningstacks": {
+  "museum": "Art Institute of Chicago",
+  "title": "Stacks of Wheat (End of Day, Autumn)",
+  "artist": "Claude Monet",
+  "date": "1890–91",
+  "page": "https://www.artic.edu/artworks/14624",
+  "license": "CC0 (public domain)",
+  "credit": "Mr. and Mrs. Lewis Larned Coburn Memorial Collection"
+ },
+ "catskill": {
+  "museum": "Art Institute of Chicago",
+  "title": "Catskill Mountains",
+  "artist": "George Inness",
+  "date": "1870",
+  "page": "https://www.artic.edu/artworks/68388",
+  "license": "CC0 (public domain)",
+  "credit": "Edward B. Butler Collection"
+ }
+}

@@ -1,13 +1,13 @@
 // 環境聲全部在手機上即時算出來，不用下載音檔，沒有網路也能播放。
 // 每種聲音是 24 秒、頭尾相接的立體聲。
 const SCENES = {
- sea: ['parliament', 'marseille', 'cliff', 'bordighera', 'sandvika'],
- water: ['mist', 'fishing', 'lilies', 'bridge', 'lake', 'andelys', 'mill'],
- rain: ['rainy', 'tiger', 'comp7', 'station'],
- wind: ['mountain', 'wheat', 'louveciennes', 'comp4', 'house'],
- night: ['snake', 'starry', 'cafe', 'kiss'],
- birds: ['sunflowers', 'poppy', 'garden', 'sisters', 'ball', 'jatte', 'poet', 'bigtree', 'flowers'],
- hearth: ['apples', 'cards', 'bedroom', 'red', 'tulips', 'fruit'],
+ sea: ['parliament', 'marseille', 'cliff', 'bordighera', 'sandvika', 'wave', 'pond', 'adresse', 'cabasson', 'holiday', 'calmsea'],
+ water: ['mist', 'fishing', 'lilies', 'bridge', 'lake', 'andelys', 'mill', 'whitebridge', 'icebound', 'vetheuil', 'bennecourt', 'waterloo', 'farm', 'irises', 'rest'],
+ rain: ['rainy', 'tiger', 'comp7', 'station', 'shower', 'fuji'],
+ wind: ['mountain', 'wheat', 'louveciennes', 'comp4', 'house', 'music', 'valley', 'snowstack', 'sands', 'catskill'],
+ night: ['snake', 'starry', 'cafe', 'kiss', 'cat', 'fireflies', 'glories'],
+ birds: ['sunflowers', 'poppy', 'garden', 'sisters', 'ball', 'jatte', 'poet', 'bigtree', 'flowers', 'citypark', 'lark', 'plum', 'spring', 'reading', 'peach', 'marly', 'morning', 'auvers', 'eveningstacks'],
+ hearth: ['apples', 'cards', 'bedroom', 'red', 'tulips', 'fruit', 'mums', 'rabbit', 'berries', 'plate', 'geranium', 'sewing'],
 };
 const sceneOf = p => Object.keys(SCENES).find(k => SCENES[k].includes(p.id)) ?? 'wind';
 

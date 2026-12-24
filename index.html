@@ -255,6 +255,8 @@ balls(){
  const log=[...feels].sort((a,b)=>b[0]-a[0]),count={},when=new Intl.DateTimeFormat(L.locale,{month:'short',day:'numeric',weekday:'short',hour:'numeric',minute:'2-digit'});feels.forEach(f=>f[3].forEach(k=>count[k]=(count[k]??0)+1));
  const often=Object.entries(count).sort((a,b)=>b[1]-a[1]).slice(0,3).map(([k])=>esc(feelName(k)??'')).filter(Boolean).join(L===TEXT.en?', ':'、');
  const name=i=>new Intl.DateTimeFormat(L.locale,{weekday:L===TEXT.en?'short':'narrow'}).format(new Date(d0.getFullYear(),d0.getMonth(),d0.getDate()+i));
+ // 收藏過的都列出來，空位只補到至少三排，不然兩百個空圈會把心情紀錄推得很遠
+ const have=PAINTINGS.filter(p=>got.has(p.id)).length,spare=Math.min(PAINTINGS.length-have,Math.max(12,Math.ceil((have+1)/4)*4)-have);
  main.innerHTML=`<div class="pad page inv"><h1>${L.balls}</h1><p>${L.ballsNote}</p>
  <div class="machine"><div class="globe">${now.length?'':`<p>${L.empty}</p>`}</div><div class="stand"><button class="knob" aria-label="${L.shake}"></button></div></div>
  <div class="picked" aria-live="polite">${now.length?L.play:''}</div>
@@ -262,7 +264,7 @@ balls(){
  <h2>${L.week(now.length)}</h2>${last?`<p class="note" style="margin-top:4px">${L.last(last)}</p>`:''}
  <ul class="week">${tally.map((n,i)=>`<li class="${i===idx?'now':''}">${name(i)}<b class="${n?'did':''}">${n||''}</b></li>`).join('')}</ul>
  <h2>${L.shelf(got.size,PAINTINGS.length)}</h2><p class="note" style="margin-top:4px">${L.shelfNote}</p>
- <div class="shelf">${PAINTINGS.map(p=>got.has(p.id)?`<button data-p="${p.id}" aria-label="${tx(p).name}" style="${ball(p)}"></button>`:'<span></span>').join('')}</div>
+ <div class="shelf">${PAINTINGS.filter(p=>got.has(p.id)).map(p=>`<button data-p="${p.id}" aria-label="${tx(p).name}" style="${ball(p)}"></button>`).join('')}${'<span></span>'.repeat(spare)}</div>
  <h2>${L.diary}</h2>${feels.length?`<p class="note" style="margin-top:4px">${often?L.diaryNote(often):''}</p><ul class="diary">${log.slice(0,allFeels?undefined:7).map(f=>`<li><i style="${ball(byId(f[1])??cur)}"></i><div>${f[3].map(k=>esc(feelName(k)??'')).filter(Boolean).join(L===TEXT.en?', ':'、')}${f[4]?`<p>${esc(f[4])}</p>`:''}<small>${when.format(f[0])}${f[2]==='breath'?(L===TEXT.en?', ':'，')+L.after:''}</small></div><button data-del="${feels.indexOf(f)}" aria-label="${L.del}"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></li>`).join('')}</ul>${log.length>7&&!allFeels?`<button class="btn2" id="allFeels">${L.all2}</button>`:''}`:`<p class="note" style="margin-top:4px">${L.diaryNone}</p>`}
  <a class="more" href="#about">${L.backup}</a></div>`;
  const keepPlace=()=>{const y=main.scrollTop;view();main.scrollTop=y};
@@ -467,11 +469,13 @@ if(!window.claude&&'serviceWorker'in navigator&&location.protocol!=='file:'){
  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!timers.length&&!$('.caps')&&!dlg.open&&!give.open&&!night.open&&!hello.open)location.reload()});
  navigator.serviceWorker.addEventListener('message',e=>{if(e.data==='today'){dlg.close();give.close();night.close();hello.close();show(today())}});
 
- // 先把接下來一週的畫和所有縮圖存好，沒有網路時也看得到
+ // 先把接下來一週的畫存好，再慢慢補齊所有縮圖，沒有網路時也看得到
  navigator.serviceWorker.ready.then(()=>setTimeout(async()=>{
-  // 先存小圖，再一張一張存大圖，不和正在看的畫面搶網路
-  const get=async u=>(await fetch(u,{priority:'low'})).blob();
-  try{await Promise.all(PAINTINGS.map(p=>get(thumb(p))));for(let i=0;i<7;i++)await get(src(PAINTINGS[(dayNo()+i)%PAINTINGS.length]))}catch{}},5e3));
+  // 存過的不再下載，一次最多抓六張，不和正在看的畫面搶網路
+  const get=async u=>{if(!await caches.match(u))await(await fetch(u,{priority:'low'})).blob()};
+  const now=new Date,soon=[...Array(7).keys()].map(i=>paintingOf(new Date(now.getFullYear(),now.getMonth(),now.getDate()+i)));
+  try{for(const p of soon){await get(thumb(p));await get(src(p))}
+   if(!navigator.connection?.saveData)for(let i=0;i<PAINTINGS.length;i+=6)await Promise.all(PAINTINGS.slice(i,i+6).map(p=>get(thumb(p))))}catch{}},5e3));
  // 換手機時區或系統更新訂閱後，打開 App 就會重新同步
  if(load('push',false)&&pushMode()==='push'&&Notification.permission==='granted')syncPush().catch(()=>{});
 }
