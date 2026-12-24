@@ -1111,5 +1111,378 @@
   "license": "CC0 (public domain)",
   "credit": "Marjorie Hubachek Watkins Fund in honor of her parents",
   "edited": "Paper margin cropped"
+ },
+ "cranes": {
+  "museum": "Art Institute of Chicago",
+  "title": "Multitudes of Cranes",
+  "artist": "Bokushin",
+  "date": "spring 1863",
+  "page": "https://www.artic.edu/artworks/41906",
+  "license": "CC0 (public domain)",
+  "credit": "Charles H. Mitchell Collection unrestricted gift",
+  "edited": "Paper margin cropped"
+ },
+ "twoboys": {
+  "museum": "Art Institute of Chicago",
+  "title": "Two Boys Watching Schooners",
+  "artist": "Winslow Homer",
+  "date": "1880",
+  "page": "https://www.artic.edu/artworks/16803",
+  "license": "CC0 (public domain)",
+  "credit": "Mr. and Mrs. Martin A. Ryerson Collection",
+  "edited": "Paper margin cropped"
+ },
+ "evening": {
+  "museum": "Art Institute of Chicago",
+  "title": "Prout's Neck, Evening",
+  "artist": "Winslow Homer",
+  "date": "c. 1894",
+  "page": "https://www.artic.edu/artworks/16821",
+  "license": "CC0 (public domain)",
+  "credit": "Mr. and Mrs. Martin A. Ryerson Collection"
+ },
+ "waterfan": {
+  "museum": "Art Institute of Chicago",
+  "title": "The Water Fan",
+  "artist": "Winslow Homer",
+  "date": "1898/99",
+  "page": "https://www.artic.edu/artworks/38666",
+  "license": "CC0 (public domain)",
+  "credit": "Gift of Dorothy A., John A., Jr., and Christopher Holabird in memory of William and Mary Holabird"
+ },
+ "greenhills": {
+  "museum": "Art Institute of Chicago",
+  "title": "Landscape",
+  "artist": "Hilaire Germain Edgar Degas",
+  "date": "1892",
+  "page": "https://www.artic.edu/artworks/185850",
+  "license": "CC0 (public domain)",
+  "credit": "Gift of Dorothy Braude Edinburg to the Harry B. and Bessie K. Braude Memorial Collection",
+  "edited": "Paper margin cropped"
+ },
+ "atwindow": {
+  "museum": "Art Institute of Chicago",
+  "title": "At the Window, rue des Trois Frères",
+  "artist": "Camille Pissarro",
+  "date": "1878–79",
+  "page": "https://www.artic.edu/artworks/186398",
+  "license": "CC0 (public domain)",
+  "credit": "Gift of Dorothy Braude Edinburg to the Harry B. and Bessie K. Braude Memorial Collection",
+  "edited": "Paper margin cropped"
+ },
+ "sita": {
+  "museum": "Art Institute of Chicago",
+  "title": "Sita",
+  "artist": "Odilon Redon",
+  "date": "c. 1893",
+  "page": "https://www.artic.edu/artworks/80594",
+  "license": "CC0 (public domain)",
+  "credit": "Joseph Winterbotham Collection",
+  "edited": "Paper margin cropped"
+ },
+ "orangesky": {
+  "museum": "Art Institute of Chicago",
+  "title": "Blue and Orange Sky",
+  "artist": "Paul Huet",
+  "date": "1838/40",
+  "page": "https://www.artic.edu/artworks/159360",
+  "license": "CC0 (public domain)",
+  "credit": "Mr. and Mrs. William McKittrick Fund",
+  "edited": "Paper margin cropped"
+ },
+ "portdusk": {
+  "museum": "Art Institute of Chicago",
+  "title": "Seaside, Port of Honfleur",
+  "artist": "Eugène Louis Boudin",
+  "date": "c. 1860",
+  "page": "https://www.artic.edu/artworks/187703",
+  "license": "CC0 (public domain)",
+  "credit": "Helmuth Bartsch Endowment",
+  "edited": "Paper margin cropped"
+ },
+ "amsterdam": {
+  "museum": "Art Institute of Chicago",
+  "title": "Amsterdam Skyline Viewed from the West",
+  "artist": "Piet Mondrian",
+  "date": "c. 1899",
+  "page": "https://www.artic.edu/artworks/186314",
+  "license": "CC0 (public domain)",
+  "credit": "Gift of Dorothy Braude Edinburg to the Harry B. and Bessie K. Braude Memorial Collection",
+  "edited": "Paper margin cropped"
+ },
+ "caress": {
+  "museum": "Art Institute of Chicago",
+  "title": "Maternal Caress",
+  "artist": "Mary Cassatt",
+  "date": "1890–91",
+  "page": "https://www.artic.edu/artworks/13531",
+  "license": "CC0 (public domain)",
+  "credit": "Mr. and Mrs. Martin A. Ryerson Collection",
+  "edited": "Paper margin cropped"
+ },
+ "estuary": {
+  "museum": "Art Institute of Chicago",
+  "title": "Fishing Boats off an Estuary",
+  "artist": "Jan van Goyen",
+  "date": "1633",
+  "page": "https://www.artic.edu/artworks/16370",
+  "license": "CC0 (public domain)",
+  "credit": "Mr. and Mrs. Martin A. Ryerson Collection"
+ },
+ "watermill": {
+  "museum": "Art Institute of Chicago",
+  "title": "The Watermill with the Great Red Roof",
+  "artist": "Meindert Hobbema",
+  "date": "c. 1665",
+  "page": "https://www.artic.edu/artworks/869",
+  "license": "CC0 (public domain)",
+  "credit": "Gift of Mr. and Mrs. Frank G. Logan"
+ },
+ "grandcanal": {
+  "museum": "Art Institute of Chicago",
+  "title": "The Grand Canal, Venice",
+  "artist": "Francesco Guardi",
+  "date": "c. 1760",
+  "page": "https://www.artic.edu/artworks/111074",
+  "license": "CC0 (public domain)",
+  "credit": "Wirt D. Walker Fund"
+ },
+ "contarini": {
+  "museum": "Art Institute of Chicago",
+  "title": "The Garden of Palazzo Contarini dal Zaffo",
+  "artist": "Francesco Guardi",
+  "date": "Late 1770s",
+  "page": "https://www.artic.edu/artworks/111610",
+  "license": "CC0 (public domain)",
+  "credit": "Gift of Marion and Max Ascoli Fund"
+ },
+ "cockscomb": {
+  "museum": "Art Institute of Chicago",
+  "title": "Maize and Cockscombs",
+  "artist": null,
+  "date": "mid 17th century",
+  "page": "https://www.artic.edu/artworks/11272",
+  "license": "CC0 (public domain)",
+  "credit": "Kate S. Buckingham Endowment",
+  "edited": "Paper margin cropped"
+ },
+ "halfdoor": {
+  "museum": "Art Institute of Chicago",
+  "title": "Young Woman at an Open Half-Door",
+  "artist": "Workshop of Rembrandt van Rijn",
+  "date": "1645",
+  "page": "https://www.artic.edu/artworks/94840",
+  "license": "CC0 (public domain)",
+  "credit": "Mr. and Mrs. Martin A. Ryerson Collection"
+ },
+ "geese": {
+  "museum": "Art Institute of Chicago",
+  "title": "Geese on a Riverbank",
+  "artist": "Shen Kai",
+  "date": "Qing dynasty (1644–1911), 1750",
+  "page": "https://www.artic.edu/artworks/212492",
+  "license": "CC0 (public domain)",
+  "credit": "Avery Brundage Fund"
+ },
+ "ribbonbouquet": {
+  "museum": "Art Institute of Chicago",
+  "title": "Bouquet of Flowers and Fruit with Blue Ribbon",
+  "artist": "Maria van Oosterwijck",
+  "date": "c. 1680",
+  "page": "https://www.artic.edu/artworks/264716",
+  "license": "CC0 (public domain)",
+  "credit": "Rhoades Foundation and Julius Lewis Acquisition Endowment Fund; Josephine and John J. Louis Jr. Endowed Acquisition Fund; C. Harker and Mae Svoboda Rhodes Acquisition Fund; John A. Bross Fund in memory of Louise Smith Bross"
+ },
+ "basketgirl": {
+  "museum": "Art Institute of Chicago",
+  "title": "Young Girl Holding a Basket",
+  "artist": "Berthe Morisot",
+  "date": "1891",
+  "page": "https://www.artic.edu/artworks/186319",
+  "license": "CC0 (public domain)",
+  "credit": "Gift of Dorothy Braude Edinburg to the Harry B. and Bessie K. Braude Memorial Collection"
+ },
+ "battersea": {
+  "museum": "Art Institute of Chicago",
+  "title": "Grey and Silver: Old Battersea Reach",
+  "artist": "James McNeill Whistler",
+  "date": "1863",
+  "page": "https://www.artic.edu/artworks/81574",
+  "license": "CC0 (public domain)",
+  "credit": "Gift of Honoré and Potter Palmer"
+ },
+ "coastbathers": {
+  "museum": "Art Institute of Chicago",
+  "title": "Coast Scene, Bathers",
+  "artist": "James McNeill Whistler",
+  "date": "1884–85",
+  "page": "https://www.artic.edu/artworks/14309",
+  "license": "CC0 (public domain)",
+  "credit": "Walter S. Brewster Collection"
+ },
+ "cotopaxi": {
+  "museum": "Art Institute of Chicago",
+  "title": "View of Cotopaxi",
+  "artist": "Frederic Edwin Church",
+  "date": "1857",
+  "page": "https://www.artic.edu/artworks/76571",
+  "license": "CC0 (public domain)",
+  "credit": "Gift of Jennette Hamlin in memory of Mr. and Mrs. Louis Dana Webster"
+ },
+ "nile": {
+  "museum": "Art Institute of Chicago",
+  "title": "On the Nile",
+  "artist": "Eugène Fromentin",
+  "date": "1871",
+  "page": "https://www.artic.edu/artworks/57191",
+  "license": "CC0 (public domain)",
+  "credit": "Nickerson Collection"
+ },
+ "nantasket": {
+  "museum": "Art Institute of Chicago",
+  "title": "Nantasket Beach",
+  "artist": "Emil Carlsen",
+  "date": "1876",
+  "page": "https://www.artic.edu/artworks/39691",
+  "license": "CC0 (public domain)",
+  "credit": "Friends of American Art Collection"
+ },
+ "jattesketch": {
+  "museum": "Art Institute of Chicago",
+  "title": "Oil Sketch for \"A Sunday on La Grande Jatte — 1884\"",
+  "artist": "Georges Seurat",
+  "date": "1884",
+  "page": "https://www.artic.edu/artworks/61616",
+  "license": "CC0 (public domain)",
+  "credit": "Gift of Mary and Leigh Block"
+ },
+ "cornertable": {
+  "museum": "Art Institute of Chicago",
+  "title": "Still Life: Corner of a Table",
+  "artist": "Henri Fantin-Latour",
+  "date": "1873",
+  "page": "https://www.artic.edu/artworks/75507",
+  "license": "CC0 (public domain)",
+  "credit": "Ada Turnbull Hertle Endowment"
+ },
+ "grapesflowers": {
+  "museum": "Art Institute of Chicago",
+  "title": "Still Life with Grapes and Flowers",
+  "artist": "Mélanie de Comoléra",
+  "date": "c. 1827",
+  "page": "https://www.artic.edu/artworks/265263",
+  "license": "CC0 (public domain)",
+  "credit": "Through prior purchase with funds provided by Eugene and Helen Huang in memory of Ada and Wilfred Polkinghorne, Justin K. Thannhauser, A. A. Munger Collection, bequest of Celia Schmidt Estate"
+ },
+ "thestar": {
+  "museum": "Art Institute of Chicago",
+  "title": "The Star",
+  "artist": "Hilaire Germain Edgar Degas",
+  "date": "1879/81",
+  "page": "https://www.artic.edu/artworks/60656",
+  "license": "CC0 (public domain)",
+  "credit": "Bequest of Mrs. Diego Suarez"
+ },
+ "sanyacanal": {
+  "museum": "Art Institute of Chicago",
+  "title": "Night View of Matsuchi Hill and the San’ya Canal (Matsuchiyama San’yabori yakei), from the series \"One Hundred Famous Views of Edo (Meisho Edo hyakkei)\"",
+  "artist": "Utagawa Hiroshige",
+  "date": "1857",
+  "page": "https://www.artic.edu/artworks/33999",
+  "license": "CC0 (public domain)",
+  "credit": "Frederick W. Gookin Collection",
+  "edited": "Paper margin cropped"
+ },
+ "eagle": {
+  "museum": "Art Institute of Chicago",
+  "title": "Fukagawa Susaki and Jumantsubo (Fukagawa Susaki Jumantsubo), from the series \"One Hundred Famous Views of Edo (Meisho Edo hyakkei)\"",
+  "artist": "Utagawa Hiroshige",
+  "date": "1857",
+  "page": "https://www.artic.edu/artworks/26605",
+  "license": "CC0 (public domain)",
+  "credit": "Clarence Buckingham Collection",
+  "edited": "Paper margin cropped"
+ },
+ "crystal": {
+  "museum": "Art Institute of Chicago",
+  "title": "The Crystal Palace",
+  "artist": "Camille Pissarro",
+  "date": "1871",
+  "page": "https://www.artic.edu/artworks/110541",
+  "license": "CC0 (public domain)",
+  "credit": "Gift of Mr. and Mrs. B. E. Bensinger"
+ },
+ "toilette": {
+  "museum": "Art Institute of Chicago",
+  "title": "Woman at Her Toilette",
+  "artist": "Berthe Morisot",
+  "date": "1875–80",
+  "page": "https://www.artic.edu/artworks/11723",
+  "license": "CC0 (public domain)",
+  "credit": "Stickney Fund"
+ },
+ "nightlane": {
+  "museum": "Art Institute of Chicago",
+  "title": "Lane Scene at Night",
+  "artist": "John Atkinson Grimshaw",
+  "date": "1872",
+  "page": "https://www.artic.edu/artworks/273331",
+  "license": "CC0 (public domain)",
+  "credit": "The Harry B. and Bessie K. Braude Memorial Endowment Fund; purchased with funds provided by Frances and Edward Blair; European Painting and Sculpture Purchase Fund"
+ },
+ "nemi": {
+  "museum": "Art Institute of Chicago",
+  "title": "Souvenir of the Environs of Lake Nemi",
+  "artist": "Jean Baptiste Camille Corot",
+  "date": "1865",
+  "page": "https://www.artic.edu/artworks/59002",
+  "license": "CC0 (public domain)",
+  "credit": "Bequest of Florence S. McCormick"
+ },
+ "newengland": {
+  "museum": "Art Institute of Chicago",
+  "title": "New England Scenery",
+  "artist": "Thomas Cole",
+  "date": "1839",
+  "page": "https://www.artic.edu/artworks/57163",
+  "license": "CC0 (public domain)",
+  "credit": "Nickerson Collection"
+ },
+ "threefriends": {
+  "museum": "Art Institute of Chicago",
+  "title": "Plum, Pine, and Bamboo",
+  "artist": "Xugu",
+  "date": "Qing dynasty (1644–1911), mid- to late 19th century",
+  "page": "https://www.artic.edu/artworks/46487",
+  "license": "CC0 (public domain)",
+  "credit": "Gift of Florence Ayscough and Harley Farnsworth MacNair",
+  "edited": "Paper margin cropped"
+ },
+ "rapids": {
+  "museum": "Art Institute of Chicago",
+  "title": "The Rapids, Hudson River, Adirondacks",
+  "artist": "Winslow Homer",
+  "date": "1894",
+  "page": "https://www.artic.edu/artworks/16823",
+  "license": "CC0 (public domain)",
+  "credit": "Mr. and Mrs. Martin A. Ryerson Collection"
+ },
+ "lookriver": {
+  "museum": "Art Institute of Chicago",
+  "title": "Looking upon the River",
+  "artist": "Julie Hart Beers",
+  "date": "1880",
+  "page": "https://www.artic.edu/artworks/262794",
+  "license": "CC0 (public domain)",
+  "credit": "Purchased with funds provided by the bequest of Muriel J. Kogan"
+ },
+ "naarden": {
+  "museum": "Art Institute of Chicago",
+  "title": "River Landscape with a View of Naarden",
+  "artist": "Salomon van Ruysdael",
+  "date": "1642",
+  "page": "https://www.artic.edu/artworks/238272",
+  "license": "CC0 (public domain)",
+  "credit": "Gift of Nuveen"
  }
 }
