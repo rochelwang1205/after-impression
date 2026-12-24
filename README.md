@@ -61,3 +61,7 @@
 ## 心情與動畫
 
 心情存在 `ai.feels`，每筆是時間、畫的 id、`day` 或 `breath`、標籤。標籤的名稱在 `i18n.js` 的 `feelings`。呼吸的大小和明暗由 `light()` 設定。系統開啟「減少動態效果」時，所有動畫都會關閉。
+
+## 送進 Obsidian
+
+預設關閉，在「備份與隱私」開啟。APP 只用 `shortcuts://run-shortcut` 把一行文字交給使用者自己的 iPhone 捷徑（預設名稱 `Obsidian Note`），寫入由捷徑負責。金鑰只放在捷徑裡，請勿放進這個公開的儲存庫。
