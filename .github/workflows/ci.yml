@@ -1,0 +1,27 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - name: 檢查畫作資料、聲音、扭蛋機和推播服務
+        run: node --test
+      - name: 安裝瀏覽器
+        working-directory: e2e
+        run: npm ci && npx playwright install --with-deps chromium-headless-shell
+      - name: 用瀏覽器操作一遍
+        working-directory: e2e
+        run: npm test
