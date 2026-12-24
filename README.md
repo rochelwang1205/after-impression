@@ -65,3 +65,7 @@
 ## 送進 Obsidian
 
 預設關閉，在「備份與隱私」開啟。APP 只用 `shortcuts://run-shortcut` 把心情和文字交給使用者自己的 iPhone 捷徑（預設名稱 `Obsidian Note`），寫入由捷徑負責。金鑰只放在捷徑裡，請勿放進這個公開的儲存庫。
+
+## 扭蛋機
+
+`globe.js` 的 `Balls` 計算落下、碰撞和滾動，`Globe` 負責畫面與手勢。全部的球停下後就不再計算，節省電力。
