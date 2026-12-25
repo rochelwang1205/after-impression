@@ -195,3 +195,20 @@ test('略過歡迎畫面的人會看到導覽邀請，按「不用了」就不�
   await page.waitForSelector('#tags button');
   assert.equal(await page.locator('.invite').count(), 0);
 });
+
+test('提醒時間跟著 APP 的語言顯示，不受瀏覽器語言影響', async t => {
+  const { page, errors } = await open(t, { hash: '#remind', data: { welcomed: true, lang: 'en', time: '21:35' }, locale: 'zh-TW' });
+  const shown = () => page.evaluate(() => ['#hh', '#mm'].map(s => document.querySelector(s).selectedOptions[0].text));
+  assert.deepEqual(await shown(), ['9 PM', ':35']);
+  assert.equal(await page.locator('input[type=time]').count(), 0);
+  await page.selectOption('#hh', '07');
+  await page.selectOption('#mm', '05');
+  assert.equal(await page.evaluate(() => localStorage['ai.time']), '"07:05"');
+  await page.click('[data-lang]');
+  assert.deepEqual(await shown(), ['上午7時', '05 分']);
+  // 不是 5 的倍數的舊設定也要照原樣保留
+  await page.evaluate(() => { localStorage['ai.time'] = '"22:47"' });
+  await page.reload();
+  assert.deepEqual(await shown(), ['下午10時', '47 分']);
+  assert.deepEqual(errors, []);
+});
