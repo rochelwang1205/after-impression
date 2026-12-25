@@ -163,16 +163,22 @@ test('第一次來的人可以走完功能導覽，之後不再出現邀請', as
   await page.click('#see');
   await page.waitForSelector('#tour[open]');
   const seen = [];
+  let signs = 0;
   while (await page.locator('#tour[open]').count()) {
     seen.push(await page.evaluate(() => location.hash.slice(1)));
     // 等點亮的範圍移到定位，再確認卡片在畫面內，也沒有蓋住它
     await page.waitForFunction(() => document.querySelector('#tour').getAnimations({ subtree: true }).every(a => a.playState !== 'running'));
     assert.ok(await page.evaluate(() => { const [a, b] = ['#lit', '#tour .card'].map(s => document.querySelector(s).getBoundingClientRect()); return b.top >= 0 && b.bottom <= innerHeight && a.height >= 44 && (a.bottom <= b.top || a.top >= b.bottom) }), `第 ${seen.length} 步的位置不對`);
+    // 換頁前要先指出接下來去哪一頁
+    const before = seen.at(-1);
     await page.click('#tNext');
-    await page.waitForTimeout(50);
+    await page.waitForFunction(() => { const s = document.querySelector('#way.on')?.textContent; if (s) window.signs = new Set([...(window.signs ?? []), s]); return !document.querySelector('#tour').open || !document.querySelector('#tour .card.off') });
+    if (await page.evaluate(b => location.hash.slice(1) !== b && document.querySelector('#tour').open, before)) signs++;
   }
   assert.deepEqual(seen, ['today', 'today', 'today', 'today', 'breathe', 'balls', 'gallery', 'remind']);
-  assert.equal(await page.evaluate(() => location.hash), '#today');
+  assert.equal(signs, 4);
+  assert.deepEqual(await page.evaluate(() => [...window.signs]), ['接著到「呼吸」', '接著到「我的扭蛋」', '接著到「畫廊」', '接著到「提醒」']);
+  await page.waitForFunction(() => location.hash === '#today');
   assert.equal(await page.locator('.invite').count(), 0);
   await page.evaluate(() => { location.hash = 'remind' });
   await page.click('#tourGo');

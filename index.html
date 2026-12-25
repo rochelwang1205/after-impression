@@ -121,7 +121,13 @@ dialog[open]{display:flex;flex-direction:column}
 #tour{position:fixed;inset:0;height:100%;background:none;overflow:hidden}#tour::backdrop{background:none}
 #lit{position:absolute;min-height:0;border-radius:24px;box-shadow:0 0 0 200vmax #0009;transition:left .45s,top .45s,width .45s,height .45s;transition-timing-function:cubic-bezier(.3,.8,.3,1)}
 #tour .card{position:absolute;left:50%;transform:translateX(-50%);width:min(100% - 32px,440px);padding:18px 20px 14px;border-radius:24px;background:var(--bg);color:var(--ink);transition:top .45s cubic-bezier(.3,.8,.3,1);box-shadow:0 8px 30px #0003}
-#tour .card small{font-size:13px;display:block;line-height:1.4}#tour h2{font-size:23px;line-height:1.35;margin:2px 0 4px}#tour .card p{margin:0 0 12px;font-size:16px;line-height:1.6}#tour .row{display:flex;gap:18px;align-items:center}#tour .row button{font-size:15px;white-space:nowrap}#tour .row .go{width:auto;margin-left:auto;padding:0 26px;min-height:46px}
+#tour .card{transition:opacity .2s,translate .3s}#tour .card.off{opacity:0;translate:0 10px;pointer-events:none}
+#tour .where{display:flex;align-items:center;gap:6px;font-size:14px;line-height:1.4;font-weight:700}#tour .where svg{width:19px;height:19px}#tour .where small{margin-left:auto;font-size:13px;font-weight:400}
+#tour .bars{display:flex;gap:4px;margin:8px 0 10px}#tour .bars i{flex:1;height:4px;border-radius:4px;background:currentColor;opacity:.2;transition:opacity .3s}#tour .bars i.new{margin-left:6px}#tour .bars i.on{opacity:1}
+/* 換頁前的路標：指著等一下要按的按鈕 */
+#way{position:absolute;padding:9px 18px;border-radius:99px;background:var(--bg);color:var(--ink);font-weight:700;font-size:16px;line-height:1.4;white-space:nowrap;opacity:0;translate:0 8px;transition:opacity .25s,translate .25s;pointer-events:none}#way.on{opacity:1;translate:0 0}#way:after{content:"";position:absolute;left:var(--tip);bottom:-5px;width:14px;height:14px;margin-left:-7px;background:inherit;transform:rotate(45deg);border-radius:0 0 3px 0}
+#lit.tap{animation:tap .5s .45s}@keyframes tap{45%{transform:scale(.86)}}
+#tour h2{font-size:23px;line-height:1.35;margin:2px 0 4px}#tour .card p{margin:0 0 12px;font-size:16px;line-height:1.6}#tour .row{display:flex;gap:18px;align-items:center}#tour .row button{font-size:15px;white-space:nowrap}#tour .row .go{width:auto;margin-left:auto;padding:0 26px;min-height:46px}
 .invite{border:1.5px solid;border-radius:24px;padding:16px 20px 10px;margin:0 0 22px}.invite p{margin:2px 0 10px;font-size:16px}.invite .row{display:flex;gap:20px;align-items:center}.invite .go{width:auto;padding:0 24px;min-height:46px}.invite .row button:last-child{font-size:15px}button.more{text-decoration:underline;text-align:left}
 #hello{overflow-y:auto}#hello .bar{display:flex;justify-content:space-between;width:100%;max-width:560px;margin:0 auto;padding:calc(10px + var(--top)) 24px 0}#hello .bar .lang{padding:0}
 #hello .disc{flex:1 0 auto;width:min(58vw,var(--disc,28vh));align-self:center;display:grid;place-items:center}#hello .disc:before{content:"";width:100%;aspect-ratio:1;border-radius:50%;background:var(--pic);background-size:cover;background-position:var(--at)}
@@ -145,7 +151,7 @@ dialog[open]{display:flex;flex-direction:column}
 <dialog id="look"><button class="x" id="close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div id="stage"><img alt=""></div><div class="cap inv"><p aria-live="polite"></p><button class="go" id="next"></button></div></dialog>
 <dialog id="share"><button class="x" id="shut"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div class="in inv"><div class="seg" id="shapes"></div><div class="pic"><img alt="" hidden></div><button class="go" id="send"></button><p class="note" aria-live="polite"></p></div></dialog>
 <dialog id="hello"><div class="bar"><span></span><button class="lang" id="skip"></button></div><div class="disc"></div><div class="in inv"></div></dialog>
-<dialog id="tour"><button id="lit" tabindex="-1" aria-hidden="true"></button><div class="card inv"><div aria-live="polite"><small></small><h2></h2><p></p></div><div class="row"><button id="tSkip"></button><button id="tBack"></button><button class="go" id="tNext"></button></div></div></dialog>
+<dialog id="tour"><button id="lit" tabindex="-1" aria-hidden="true"></button><div id="way" role="status"></div><div class="card inv"><div class="where"><span></span><small></small></div><div class="bars" aria-hidden="true"></div><div aria-live="polite"><h2></h2><p></p></div><div class="row"><button id="tSkip"></button><button id="tBack"></button><button class="go" id="tNext"></button></div></div></dialog>
 <dialog id="night"><button class="x"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div class="moon"></div><div class="in inv"></div></dialog>
 <script src="config.js"></script><script src="i18n.js"></script><script src="paintings.js"></script><script src="share.js"></script><script src="sound.js"></script><script src="globe.js"></script>
 <script>{
@@ -458,18 +464,35 @@ $('#skip').onclick=()=>hello.close();
 hello.onclose=()=>{save('welcomed',true);if(!load('tour',''))save('tour','due');if(page!==3){cur=today();view()}if(page===4)openTour()};
 
 // 功能導覽：依序換到每一頁，點亮要介紹的那一塊。每一步是 [文字, 頁面, 要點亮的範圍（從第一個到最後一個）]
-const tour=$('#tour'),STEPS=[['open','today','#open'],['keep','today','.acts'],['hear','today','.pills'],['feel','today','.feel'],['breathe','breathe','.orb','#set'],['balls','balls','.machine'],['gallery','gallery','.pad>h1','.wall'],['remind','remind','.time','#how']];let at=0;
-const aim=()=>{if(!tour.open)return;const[,,a,b=a]=STEPS[at],card=$('#tour .card'),H=tour.clientHeight,W=tour.clientWidth,h=card.offsetHeight;
+const tour=$('#tour'),STEPS=[['open','today','#open'],['keep','today','.acts'],['hear','today','.pills'],['feel','today','.feel'],['breathe','breathe','.orb','#set'],['balls','balls','.machine'],['gallery','gallery','.pad>h1','.wall'],['remind','remind','.time','#how']];let at=0,trip=0,moving=false;
+const aim=()=>{if(!tour.open||$('#way.on'))return;const[,,a,b=a]=STEPS[at],card=$('#tour .card'),H=tour.clientHeight,W=tour.clientWidth,h=card.offsetHeight;
  const box=()=>{const p=$(a).getBoundingClientRect(),q=$(b).getBoundingClientRect();return{x:Math.min(p.left,q.left),r:Math.max(p.right,q.right),t:p.top,b:q.bottom}};
  // 把要介紹的範圍捲到看得見的地方，卡片放在它下面；下面放不下就放上面，都放不下就蓋住它的尾端
  main.scrollTop=0;const m=main.getBoundingClientRect(),lead=Math.max(24,(H-h-(box().b-box().t))/3);let o=box();if(o.b+h+36>H)main.scrollTop=o.t-m.top-lead;o=box();
  const under=o.b+20+h+12<=H,over=!under&&o.t-20-h>=12,top=under?o.b+20:over?o.t-20-h:H-h-12,end=under||over?o.b:top-14,x=Math.max(0,o.x-8),y=Math.max(0,o.t-8);
  Object.assign($('#lit').style,{left:x+'px',top:y+'px',width:Math.min(W,o.r+8)-x+'px',height:Math.min(H,end+(under||over?8:0))-y+'px'});card.style.top=top+'px'};
-const walk=n=>{at=n;const[k,page]=STEPS[n],[t,p]=L.tourSteps[k];if(location.hash!=='#'+page||!n){cur=today();only=false;history.replaceState(null,'','#'+page);view();main.classList.remove('enter')}
- $('#tour small').textContent=L.tourAt(n+1,STEPS.length);$('#tour h2').textContent=t;$('#tour .card p').textContent=p;$('#tSkip').textContent=L.skip;$('#tBack').textContent=L.tourBack;$('#tBack').hidden=!n;$('#tNext').textContent=n===STEPS.length-1?L.tourEnd:L.tourNext;$('#tSkip').hidden=n===STEPS.length-1;aim()};
-const openTour=()=>{tour.ariaLabel=L.tour;tour.showModal();walk(0);$('#tNext').focus({preventScroll:true});document.fonts.ready.then(aim)};
-$('#tNext').onclick=$('#lit').onclick=()=>at<STEPS.length-1?walk(at+1):tour.close();$('#tBack').onclick=()=>{walk(at-1);if(!at)$('#tNext').focus()};$('#tSkip').onclick=()=>tour.close();
-addEventListener('resize',aim);tour.onclose=()=>{save('tour','done');history.replaceState(null,'','#today');cur=today();view()};
+const nap=ms=>new Promise(r=>setTimeout(r,ms)),calm=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
+const pageName=v=>v==='balls'?L.balls:L.nav[['today','breathe','gallery','remind'].indexOf(v)],tab=v=>$(`nav a[href="#${v==='balls'?'breathe':v}"]`);
+// 內容已經排到新位置，只是從舊的捲動位置滑過去，讓人看得出往哪裡移動
+const glide=from=>{const to=main.scrollTop,t0=performance.now();if(from===to||calm())return;const id=trip,f=now=>{if(id!==trip)return;const t=Math.min(1,Math.max(0,(now-t0)/500));main.scrollTop=from+(to-from)*(1-(1-t)**3);if(t<1)requestAnimationFrame(f)};main.scrollTop=from;requestAnimationFrame(f)};
+const describe=()=>{const[k,page]=STEPS[at],[t,p]=L.tourSteps[k];$('#tour .where span').textContent=page==='balls'?`${L.nav[1]} › ${L.balls}`:pageName(page);$('#tour .where svg')?.remove();$('#tour .where').prepend(tab(page).querySelector('svg').cloneNode(true));$('#tour small').textContent=L.tourAt(at+1,STEPS.length);
+ $('#tour .bars').innerHTML=STEPS.map((x,i)=>`<i class="${i<=at?'on':''}${i&&STEPS[i-1][1]!==x[1]?' new':''}"></i>`).join('');
+ $('#tour h2').textContent=t;$('#tour .card p').textContent=p;$('#tSkip').textContent=L.skip;$('#tBack').textContent=L.tourBack;$('#tBack').hidden=!at;$('#tNext').textContent=at===STEPS.length-1?L.tourEnd:L.tourNext;$('#tSkip').hidden=at===STEPS.length-1};
+const flip=page=>{history.replaceState(null,'','#'+page);view();main.classList.remove('enter')};
+// 點亮通往下一頁的按鈕，掛上路標，再假裝按下去
+const signpost=async(page,back)=>{const id=trip,from=STEPS[at][1],el=page==='balls'&&from==='breathe'?$('#mine'):tab(page),old=main.scrollTop;if(main.contains(el))el.scrollIntoView({block:'nearest'});
+ const b=el.getBoundingClientRect(),w=$('#way'),lit=$('#lit');w.textContent=(back?L.tourBackTo:L.tourTo)(pageName(page));const x=Math.min(tour.clientWidth-w.offsetWidth-12,Math.max(12,b.left+b.width/2-w.offsetWidth/2));
+ Object.assign(w.style,{left:x+'px',top:b.top-w.offsetHeight-18+'px'});w.style.setProperty('--tip',b.left+b.width/2-x+'px');Object.assign(lit.style,{left:b.left-4+'px',top:b.top-4+'px',width:b.width+8+'px',height:b.height+8+'px'});glide(old);w.classList.add('on');lit.classList.add('tap');
+ await nap(1150);if(id===trip)halt()};
+const halt=()=>{$('#way').classList.remove('on');$('#lit').classList.remove('tap')};
+const walk=async n=>{if(moving)return;moving=true;const id=++trip,card=$('#tour .card'),back=n<at,page=STEPS[n][1],swap=STEPS[at][1]!==page;card.classList.add('off');await nap(180);if(id!==trip)return;
+ if(swap){await signpost(page,back);if(id!==trip)return;flip(page)}
+ const old=swap?0:main.scrollTop;at=n;describe();aim();
+ if(swap){if(!calm())main.animate([{opacity:0,transform:`translateX(${back?-48:48}px)`},{opacity:1,transform:'none'}],{duration:480,easing:'cubic-bezier(.2,.7,.3,1)'})}else glide(old);
+ await nap(swap?420:340);if(id!==trip)return;card.classList.remove('off');moving=false};
+const openTour=()=>{tour.ariaLabel=L.tour;trip++;at=0;moving=only=false;cur=today();flip("today");halt();describe();$('#tour .card').classList.remove('off');tour.showModal();aim();$('#tNext').focus({preventScroll:true});document.fonts.ready.then(()=>moving||aim())};
+$('#tNext').onclick=$('#lit').onclick=()=>{if(moving)return;at<STEPS.length-1?walk(at+1):tour.close()};$('#tBack').onclick=()=>{if(at===1)$('#tNext').focus();if(at)walk(at-1)};$('#tSkip').onclick=()=>tour.close();
+addEventListener('resize',aim);tour.onclose=()=>{trip++;moving=false;halt();save('tour','done');history.replaceState(null,'','#today');cur=today();view()};
 
 const stop=()=>{timers.forEach(clearTimeout);timers=[]};
 // 換頁或換畫時才播放進場動畫，同一頁重畫時不播
