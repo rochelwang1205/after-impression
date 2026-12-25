@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
 import { load, read, root } from './load.mjs';
 
-const { ARTISTS, PAINTINGS, RATIO, ROUNDS, SCENES, TEXT, dayNo, paintingOf, textOf } = load(['i18n.js', 'paintings.js', 'sound.js'], 'ARTISTS,PAINTINGS,RATIO,ROUNDS,SCENES,TEXT,dayNo,paintingOf,textOf');
+const { ARTISTS, BLUR, PAINTINGS, RATIO, ROUNDS, SCENES, TEXT, dayNo, paintingOf, textOf } = load(['i18n.js', 'paintings.js', 'blur.js', 'sound.js'], 'ARTISTS,BLUR,PAINTINGS,RATIO,ROUNDS,SCENES,TEXT,dayNo,paintingOf,textOf');
 const ids = PAINTINGS.map(p => p.id), sorted = list => [...list].sort();
 
 // 把所有有問題的畫一次列出來，不用修一幅跑一次
@@ -51,6 +51,7 @@ test('每幅畫都有三種大小的圖片，寬高比和 RATIO 相同', () => {
     each(p => { const [w, h] = size(dir + p.id + ext); return Math.abs(w / h / RATIO[p.id] - 1) > .02 && `${dir} 是 ${(w / h).toFixed(3)}，RATIO 是 ${RATIO[p.id]}` });
   }
   assert.deepEqual(sorted(Object.keys(RATIO)), sorted(ids));
+  assert.deepEqual(sorted(Object.keys(BLUR)), sorted(ids), 'blur.js 和畫作不一致，請執行 tools/images.py');
 });
 
 test('每幅畫剛好配一種聲音，也都有來源', () => {

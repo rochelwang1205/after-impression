@@ -48,8 +48,8 @@ svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
 .moods button{border:1.5px solid currentColor;border-radius:99px;font-size:15px}
 .back{text-decoration:underline;text-underline-offset:4px;margin-top:10px;font-size:15px}
 .page{padding-top:calc(28px + var(--top))}.page h1{font-size:34px;line-height:1.3}.page>p{margin:6px 0 22px}
-.wall{columns:2;column-gap:12px}
-.wall button{display:block;width:100%;break-inside:avoid;margin:0 0 18px;text-align:left;line-height:1.4;font-size:15px}
+.wall{display:flex;gap:12px}.wall>div{flex:1;min-width:0}
+.wall button{display:block;width:100%;margin:0 0 18px;text-align:left;line-height:1.4;font-size:15px}
 .wall img{width:100%;display:block;border-radius:12px;margin-bottom:6px}.wall small{font-size:13px;display:block}
 .seg{display:flex;gap:18px;margin-bottom:16px}.seg button[aria-pressed=true]{font-weight:700;border-bottom:3px solid var(--pop)}
 #breathe{min-height:100%;overflow-x:clip;display:grid;grid-template-rows:auto 1fr auto;text-align:center}
@@ -154,7 +154,7 @@ dialog[open]{display:flex;flex-direction:column}
 <dialog id="hello"><div class="bar"><span></span><button class="lang" id="skip"></button></div><div class="disc"></div><div class="in inv"></div></dialog>
 <dialog id="tour"><button id="lit" tabindex="-1" aria-hidden="true"></button><div id="way" role="status"></div><div class="card inv"><div class="where"><span></span><small></small></div><div class="bars" aria-hidden="true"></div><div aria-live="polite"><h2></h2><p></p></div><div class="row"><button id="tSkip"></button><button id="tBack"></button><button class="go" id="tNext"></button></div></div></dialog>
 <dialog id="night"><button class="x"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div class="moon"></div><div class="in inv"></div></dialog>
-<script src="config.js"></script><script src="i18n.js"></script><script src="paintings.js"></script><script src="share.js"></script><script src="sound.js"></script><script src="globe.js"></script>
+<script src="config.js"></script><script src="i18n.js"></script><script src="paintings.js"></script><script src="blur.js"></script><script src="share.js"></script><script src="sound.js"></script><script src="globe.js"></script>
 <script>{
 const $=s=>document.querySelector(s),main=$('#main'),dlg=$('#look');
 const load=(k,d)=>{try{return JSON.parse(localStorage.getItem('ai.'+k))??d}catch{return d}},save=(k,v)=>{try{localStorage.setItem('ai.'+k,JSON.stringify(v))}catch{}};
@@ -294,8 +294,11 @@ balls(){
 },
 gallery(){
  const list=only?PAINTINGS.filter(p=>likes.includes(p.id)):PAINTINGS;
+ // 每幅畫放進目前比較短的那一欄，最上面看到的就是最先下載的那幾幅
+ const cols=[[],[]],tall=[0,0];for(const p of list){const i=+(tall[1]<tall[0]);cols[i].push(p);tall[i]+=1/RATIO[p.id]+.35}
+ const card=p=>`<button data-p="${p.id}"><img src="${thumb(p)}" alt="" loading="lazy" decoding="async" style="aspect-ratio:${RATIO[p.id]};background:${p.bg} url(data:image/webp;base64,${BLUR[p.id]}) center/cover">${tx(p).name}<small>${tx(p).a}</small></button>`;
  main.innerHTML=`<div class="pad page"><h1>${L.gallery}</h1><p>${L.galleryNote(PAINTINGS.length)}</p><div class="seg"><button aria-pressed="${!only}" id="all">${L.all}</button><button aria-pressed="${only}" id="fav">${L.fav}</button></div>
- ${list.length?`<div class="wall">${list.map(p=>`<button data-p="${p.id}"><img src="${thumb(p)}" alt="" loading="lazy" decoding="async" style="aspect-ratio:${RATIO[p.id]};background:${p.bg}">${tx(p).name}<small>${tx(p).a}</small></button>`).join('')}</div>`:`<p>${L.none}</p>`}</div>`;
+ ${list.length?`<div class="wall">${cols.map(c=>`<div>${c.map(card).join('')}</div>`).join('')}</div>`:`<p>${L.none}</p>`}</div>`;
  $('#all').onclick=()=>{only=false;view()};$('#fav').onclick=()=>{only=true;view()};
  main.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>show(PAINTINGS.find(p=>p.id===b.dataset.p)));
 },
@@ -532,13 +535,14 @@ if(!window.claude&&'serviceWorker'in navigator&&location.protocol!=='file:'){
  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!engaged())location.reload()});
  navigator.serviceWorker.addEventListener('message',e=>{if(e.data==='today'){dlg.close();give.close();night.close();hello.close();tour.close();show(today())}});
 
- // 先把接下來一週的畫存好，再慢慢補齊所有縮圖，沒有網路時也看得到
- navigator.serviceWorker.ready.then(()=>setTimeout(async()=>{
-  // 存過的不再下載，一次最多抓六張，不和正在看的畫面搶網路
-  const get=async u=>{if(!await caches.match(u))await(await fetch(u,{priority:'low'})).blob()};
-  const now=new Date,soon=[...Array(7).keys()].map(i=>paintingOf(new Date(now.getFullYear(),now.getMonth(),now.getDate()+i)));
-  try{for(const p of soon){await get(thumb(p));await get(src(p))}
-   if(!navigator.connection?.saveData)for(let i=0;i<PAINTINGS.length;i+=6)await Promise.all(PAINTINGS.slice(i,i+6).map(p=>get(thumb(p))))}catch{}},5e3));
+ // 畫面上的圖好了就開始在背景存畫，不等離線功能裝好。新朋友很快會走到畫廊，所以先照畫廊的順序存縮圖，再存接下來一週的中圖
+ const stock=async()=>{
+  const c=await caches.open('ai-art-2'),have=new Set((await c.keys()).map(r=>r.url)),now=new Date,soon=[...Array(7).keys()].map(i=>paintingOf(new Date(now.getFullYear(),now.getMonth(),now.getDate()+i)));
+  const list=[...(navigator.connection?.saveData?soon:PAINTINGS).map(thumb),...soon.map(src)].filter(u=>!have.has(new URL(u,location.href).href));
+  // sw.js 接手後會自己存，接手前由這裡存（名稱要和 sw.js 的 ART 相同）
+  const next=async()=>{for(let u;u=list.shift();){const own=!navigator.serviceWorker.controller,r=await fetch(u,{priority:'low'});if(r.ok&&own)await c.put(u,r);else await r.blob()}};
+  await Promise.all([...Array(8)].map(next))};
+ const begin=()=>stock().catch(()=>{});document.readyState==='complete'?begin():addEventListener('load',begin,{once:true});
  // 換手機時區或系統更新訂閱後，打開 App 就會重新同步
  if(load('push',false)&&pushMode()==='push'&&Notification.permission==='granted')syncPush().catch(()=>{});
 }
