@@ -154,3 +154,38 @@ test('沒有網路也打得開，原圖只留最近看過的 30 張', async t =>
   await page.context().setOffline(true); await page.reload(); await page.waitForSelector('#main h1');
   assert.deepEqual(errors, []);
 });
+
+test('第一次來的人可以走完功能導覽，之後不再出現邀請', async t => {
+  const { page, errors } = await open(t, { data: {} });
+  await page.click('#hello [data-lang]');
+  await page.click('[data-goal=calm]');
+  await page.click('#on2');
+  await page.click('#see');
+  await page.waitForSelector('#tour[open]');
+  const seen = [];
+  while (await page.locator('#tour[open]').count()) {
+    seen.push(await page.evaluate(() => location.hash.slice(1)));
+    // 等點亮的範圍移到定位，再確認卡片在畫面內，也沒有蓋住它
+    await page.waitForFunction(() => document.querySelector('#tour').getAnimations({ subtree: true }).every(a => a.playState !== 'running'));
+    assert.ok(await page.evaluate(() => { const [a, b] = ['#lit', '#tour .card'].map(s => document.querySelector(s).getBoundingClientRect()); return b.top >= 0 && b.bottom <= innerHeight && a.height >= 44 && (a.bottom <= b.top || a.top >= b.bottom) }), `第 ${seen.length} 步的位置不對`);
+    await page.click('#tNext');
+    await page.waitForTimeout(50);
+  }
+  assert.deepEqual(seen, ['today', 'today', 'today', 'today', 'breathe', 'balls', 'gallery', 'remind']);
+  assert.equal(await page.evaluate(() => location.hash), '#today');
+  assert.equal(await page.locator('.invite').count(), 0);
+  await page.evaluate(() => { location.hash = 'remind' });
+  await page.click('#tourGo');
+  assert.equal(await page.locator('#tour[open]').count(), 1);
+  assert.deepEqual(errors, []);
+});
+
+test('略過歡迎畫面的人會看到導覽邀請，按「不用了」就不再出現', async t => {
+  const { page } = await open(t, { data: {} });
+  await page.click('#skip');
+  await page.waitForSelector('.invite');
+  await page.click('#tourNo');
+  await page.reload();
+  await page.waitForSelector('#tags button');
+  assert.equal(await page.locator('.invite').count(), 0);
+});

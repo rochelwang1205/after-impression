@@ -117,6 +117,12 @@ dialog[open]{display:flex;flex-direction:column}
 #share .seg{align-self:flex-start;margin-bottom:18px}#share .pic{flex:1;min-height:0;width:100%;display:grid;place-items:center;margin-bottom:18px}
 #share img{max-width:100%;max-height:100%;min-height:0;border-radius:18px;box-shadow:0 10px 36px #0004}#share .note{text-align:center;margin:12px 0 0}
 #share .go:disabled{opacity:.6}
+/* 功能導覽：在真實畫面上點亮一塊，其他地方變暗 */
+#tour{position:fixed;inset:0;height:100%;background:none;overflow:hidden}#tour::backdrop{background:none}
+#lit{position:absolute;min-height:0;border-radius:24px;box-shadow:0 0 0 200vmax #0009;transition:left .45s,top .45s,width .45s,height .45s;transition-timing-function:cubic-bezier(.3,.8,.3,1)}
+#tour .card{position:absolute;left:50%;transform:translateX(-50%);width:min(100% - 32px,440px);padding:18px 20px 14px;border-radius:24px;background:var(--bg);color:var(--ink);transition:top .45s cubic-bezier(.3,.8,.3,1);box-shadow:0 8px 30px #0003}
+#tour .card small{font-size:13px;display:block;line-height:1.4}#tour h2{font-size:23px;line-height:1.35;margin:2px 0 4px}#tour .card p{margin:0 0 12px;font-size:16px;line-height:1.6}#tour .row{display:flex;gap:18px;align-items:center}#tour .row button{font-size:15px;white-space:nowrap}#tour .row .go{width:auto;margin-left:auto;padding:0 26px;min-height:46px}
+.invite{border:1.5px solid;border-radius:24px;padding:16px 20px 10px;margin:0 0 22px}.invite p{margin:2px 0 10px;font-size:16px}.invite .row{display:flex;gap:20px;align-items:center}.invite .go{width:auto;padding:0 24px;min-height:46px}.invite .row button:last-child{font-size:15px}button.more{text-decoration:underline;text-align:left}
 #hello{overflow-y:auto}#hello .bar{display:flex;justify-content:space-between;width:100%;max-width:560px;margin:0 auto;padding:calc(10px + var(--top)) 24px 0}#hello .bar .lang{padding:0}
 #hello .disc{flex:1 0 auto;width:min(58vw,var(--disc,28vh));align-self:center;display:grid;place-items:center}#hello .disc:before{content:"";width:100%;aspect-ratio:1;border-radius:50%;background:var(--pic);background-size:cover;background-position:var(--at)}
 #hello .in{width:100%;max-width:560px;margin:0 auto;padding:8px 24px calc(20px + var(--bot))}#hello h2{font-size:28px;line-height:1.35}#hello .in>p{margin:6px 0 18px}#hello .goals{display:grid;gap:8px}#hello .goals button{border:1.5px solid;border-radius:99px;min-height:50px;font-weight:700}#hello .q{margin-bottom:12px}
@@ -139,6 +145,7 @@ dialog[open]{display:flex;flex-direction:column}
 <dialog id="look"><button class="x" id="close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div id="stage"><img alt=""></div><div class="cap inv"><p aria-live="polite"></p><button class="go" id="next"></button></div></dialog>
 <dialog id="share"><button class="x" id="shut"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div class="in inv"><div class="seg" id="shapes"></div><div class="pic"><img alt="" hidden></div><button class="go" id="send"></button><p class="note" aria-live="polite"></p></div></dialog>
 <dialog id="hello"><div class="bar"><span></span><button class="lang" id="skip"></button></div><div class="disc"></div><div class="in inv"></div></dialog>
+<dialog id="tour"><button id="lit" tabindex="-1" aria-hidden="true"></button><div class="card inv"><div aria-live="polite"><small></small><h2></h2><p></p></div><div class="row"><button id="tSkip"></button><button id="tBack"></button><button class="go" id="tNext"></button></div></div></dialog>
 <dialog id="night"><button class="x"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div class="moon"></div><div class="in inv"></div></dialog>
 <script src="config.js"></script><script src="i18n.js"></script><script src="paintings.js"></script><script src="share.js"></script><script src="sound.js"></script><script src="globe.js"></script>
 <script>{
@@ -204,7 +211,7 @@ const views={
 today(){
  const same=cur===today(),w=tx(cur),d=new Intl.DateTimeFormat(L.locale,{month:'long',day:'numeric',weekday:'long'}).format(new Date);
  main.innerHTML=`<button class="hero" id="open"><img src="${src(cur)}" alt="${w.full}" fetchpriority="high" style="object-position:${cur.pos};background:url(${thumb(cur)}) ${cur.pos}/cover"><span>${L.slow}</span></button>
- <div class="pad"><div class="date"><span>${same?d:L.picked}</span>${langBtn()}</div><h1 class="heal">${w.heal}</h1>
+ <div class="pad">${same&&load('tour','')==='due'?`<section class="invite"><b>${L.newHere}</b><p>${L.newNote}</p><div class="row"><button class="go inv" id="tourGo">${L.tourGo}</button><button id="tourNo">${L.tourNo}</button></div></section>`:''}<div class="date"><span>${same?d:L.picked}</span>${langBtn()}</div><h1 class="heal">${w.heal}</h1>
  <div class="name"><div><h2>${w.name}</h2><p>${w.a}${L===TEXT.en?', ':'，'}${w.y}</p></div><div class="acts"><button class="like share" id="give" aria-label="${L.save}"><svg viewBox="0 0 24 24"><path d="M12 15V3m0 0L8 7m4-4 4 4M6 11H5v10h14V11h-1"/></svg></button><button class="like" id="like" aria-label="${L.like}" aria-pressed="${likes.includes(cur.id)}">${heart}</button></div></div>
  <div class="pills"><button class="hear" id="hear"></button><button class="hear" id="bed">${L.night}</button></div><p>${w.intro}</p>
  <section class="rest"><h3>${L.rest}</h3><p>${w.rest}</p><button class="go" id="air">${L.air}</button></section>
@@ -218,6 +225,7 @@ today(){
   const way=['anxious','angry'].includes(k)?[L.tryEase,()=>{mode='ease';save('mode',mode);location.hash='breathe'}]:k==='tired'?[L.tryNight,openNight]:['sad','lonely'].includes(k)?[L.tryCompany,()=>{const o=PAINTINGS.filter(p=>p.mood==='company'&&p!==cur);show(o[Math.floor(Math.random()*o.length)])}]:null;
   if(way){const b=document.createElement('button');b.textContent=way[0];b.onclick=way[1];n.append(b)}
   offerSend(n,e,cur)});
+ if($('#tourGo')){$('#tourGo').onclick=openTour;$('#tourNo').onclick=()=>{save('tour','done');$('.invite').remove();main.focus({preventScroll:true})}}
  $('#open').onclick=openLook;$('#bed').onclick=openNight;$('#give').onclick=openShare;$('#air').onclick=()=>location.hash='breathe';
  $('#like').onclick=e=>{likes=likes.includes(cur.id)?likes.filter(i=>i!==cur.id):[...likes,cur.id];save('likes',likes);const on=likes.includes(cur.id);e.currentTarget.setAttribute('aria-pressed',on);e.currentTarget.classList.toggle('pop',on)};
  main.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{const o=PAINTINGS.filter(p=>p.mood===b.dataset.m&&p!==cur);show(o[Math.floor(Math.random()*o.length)])});
@@ -292,8 +300,8 @@ about(){
  <h2>${L.vault}</h2><p>${L.vaultNote}</p>${load('vault',false)?`<label class="time" for="vname">${L.vaultName}<input type="text" id="vname" autocomplete="off" maxlength="60"></label><div id="vtest"></div><button class="btn2" id="vault">${L.vaultOff}</button>`:`<button class="go" id="vault">${L.vaultOn}</button>`}
  <h2>${L.privacy}</h2><ul class="steps">${facts}</ul>
  <h2>${L.help}</h2><p>${L.helpNote}</p>${L.lines.map(([t,u])=>`<a class="more" href="${u}"${u.startsWith('http')?' target="_blank" rel="noopener"':''}>${t}</a>`).join('')}
- <button class="btn2" id="guide" style="margin-top:26px">${L.guide}</button></div>`;
- $('#guide').onclick=()=>{location.hash='today';openHello()};
+ <button class="btn2" id="tourGo" style="margin-top:26px">${L.tour}</button><button class="btn2" id="guide">${L.guide}</button></div>`;
+ $('#tourGo').onclick=openTour;$('#guide').onclick=()=>{location.hash='today';openHello()};
  const still=()=>{const y=main.scrollTop;view();main.scrollTop=y};$('#vault').onclick=()=>{save('vault',!load('vault',false));still()};
  if($('#vname')){const test=()=>{$('#vtest').innerHTML='';sendRow($('#vtest'),L.vaultTest);$('#vtest a').textContent=L.vaultTry};$('#vname').value=load('vaultName','Obsidian Note');$('#vname').onchange=e=>{save('vaultName',e.target.value.trim()||'Obsidian Note');e.target.value=load('vaultName');test()};test()}
  $('#keep').onclick=keep;$('#bring').onclick=()=>$('#file').click();
@@ -304,7 +312,8 @@ remind(){
  const t=load('time','21:30'),mode=pushMode();
  main.innerHTML=`<div class="pad page inv"><h1>${L.remind}</h1><p>${L.remindNote}</p>
  <label class="time" for="at">${L.time}<input type="time" id="at" value="${t}"></label><div id="how"></div>
- <p class="note" id="msg" aria-live="polite"></p><div class="pick"><span>${L.language}</span>${langBtn()}</div><a class="more" href="#about">${L.about}</a></div>`;
+ <p class="note" id="msg" aria-live="polite"></p><div class="pick"><span>${L.language}</span>${langBtn()}</div><a class="more" href="#about">${L.about}</a><button class="more" id="tourGo">${L.tour}</button></div>`;
+ $('#tourGo').onclick=openTour;
  const how=$('#how'),cal=`<button class="btn2" id="cal">${L.cal}</button>`;
  if(mode==='calendar'){how.innerHTML=`<button class="go" id="cal">${L.addCal}</button>`;tell(L.calNote)}
  else if(mode==='install')how.innerHTML=`<p><b>${L.install}</b></p><ol class="steps">${L.steps.map(t=>`<li>${t}</li>`).join('')}</ol>${cal}`;
@@ -430,7 +439,7 @@ const greet=()=>{
  if(page===0){
   talkBox.innerHTML=`<h2>${L.hi}</h2><p>${L.hiNote}</p><p class="q">${L.goalQ}</p><div class="goals">${Object.entries(L.goals).map(([k,t])=>`<button data-goal="${k}">${t}</button>`).join('')}</div><button class="btn2" id="have">${L.haveBackup}</button>`;
   talkBox.querySelectorAll('[data-goal]').forEach(b=>b.onclick=()=>{goal=b.dataset.goal;mode=goal;save('mode',mode);mins=1;save('mins',1);go(load('push',false)?2:1)()});
-  $('#have').onclick=()=>{hello.close();location.hash='about'};
+  $('#have').onclick=()=>{save('tour','done');hello.close();location.hash='about'};
  }else if(page===1){
   const how=pushMode(),clockRow=`<label class="time" for="at">${L.time}<input type="time" id="at" value="${load('time',GOALS[goal][0])}"></label>`,on={push:L.on,calendar:L.addCal}[how];
   talkBox.innerHTML=how==='install'?`<h2>${L.install}</h2><p>${L.whenInstall}</p><ol class="steps">${L.steps.map(t=>`<li>${t}</li>`).join('')}</ol>`:`<h2>${L.when}</h2><p>${how==='denied'?L.denied:how==='calendar'?L.calNote:L.whenNote}</p>${on?clockRow+`<button class="go" id="yes">${on}</button>`:''}`;
@@ -439,13 +448,28 @@ const greet=()=>{
   $('#on2').onclick=go(2);
  }else{
   const set=GOALS[goal][1];cur=byId(set[dayNo()%set.length]);paint();hello.style.setProperty('--pic',`url(${src(cur)}),url(${thumb(cur)})`);hello.style.setProperty('--at',cur.pos);
-  talkBox.innerHTML=`<h2>${L.first}</h2><p>${L.firstNote(tx(cur).name,L.modes[mode][0])}</p><button class="go" id="begin">${L.begin}</button><button class="btn2" id="see">${L.seeToday}</button>`;
-  $('#begin').onclick=()=>{page=3;hello.close();if(location.hash==='#breathe')view();else location.hash='breathe'};$('#see').onclick=()=>hello.close();
+  talkBox.innerHTML=`<h2>${L.first}</h2><p>${L.firstNote(tx(cur).name,L.modes[mode][0])}</p><button class="go" id="see">${L.tour}</button><button class="btn2" id="begin">${L.begin}</button>`;
+  $('#begin').onclick=()=>{page=3;hello.close();if(location.hash==='#breathe')view();else location.hash='breathe'};$('#see').onclick=()=>{page=4;hello.close()};
  }};
 const openHello=()=>{page=0;goal=null;cur=today();greet();if(!hello.open)hello.showModal();document.activeElement?.blur()};
 $('#skip').onclick=()=>hello.close();
 // 除非選了開始呼吸，關閉後都回到今天的畫
-hello.onclose=()=>{save('welcomed',true);if(page!==3){cur=today();view()}};
+// 沒有接著看導覽的新朋友，會在「今天」頁看到一張邀請卡，直到看過或按「不用了」
+hello.onclose=()=>{save('welcomed',true);if(!load('tour',''))save('tour','due');if(page!==3){cur=today();view()}if(page===4)openTour()};
+
+// 功能導覽：依序換到每一頁，點亮要介紹的那一塊。每一步是 [文字, 頁面, 要點亮的範圍（從第一個到最後一個）]
+const tour=$('#tour'),STEPS=[['open','today','#open'],['keep','today','.acts'],['hear','today','.pills'],['feel','today','.feel'],['breathe','breathe','.orb','#set'],['balls','balls','.machine'],['gallery','gallery','.pad>h1','.wall'],['remind','remind','.time','#how']];let at=0;
+const aim=()=>{if(!tour.open)return;const[,,a,b=a]=STEPS[at],card=$('#tour .card'),H=tour.clientHeight,W=tour.clientWidth,h=card.offsetHeight;
+ const box=()=>{const p=$(a).getBoundingClientRect(),q=$(b).getBoundingClientRect();return{x:Math.min(p.left,q.left),r:Math.max(p.right,q.right),t:p.top,b:q.bottom}};
+ // 把要介紹的範圍捲到看得見的地方，卡片放在它下面；下面放不下就放上面，都放不下就蓋住它的尾端
+ main.scrollTop=0;const m=main.getBoundingClientRect(),lead=Math.max(24,(H-h-(box().b-box().t))/3);let o=box();if(o.b+h+36>H)main.scrollTop=o.t-m.top-lead;o=box();
+ const under=o.b+20+h+12<=H,over=!under&&o.t-20-h>=12,top=under?o.b+20:over?o.t-20-h:H-h-12,end=under||over?o.b:top-14,x=Math.max(0,o.x-8),y=Math.max(0,o.t-8);
+ Object.assign($('#lit').style,{left:x+'px',top:y+'px',width:Math.min(W,o.r+8)-x+'px',height:Math.min(H,end+(under||over?8:0))-y+'px'});card.style.top=top+'px'};
+const walk=n=>{at=n;const[k,page]=STEPS[n],[t,p]=L.tourSteps[k];if(location.hash!=='#'+page||!n){cur=today();only=false;history.replaceState(null,'','#'+page);view();main.classList.remove('enter')}
+ $('#tour small').textContent=L.tourAt(n+1,STEPS.length);$('#tour h2').textContent=t;$('#tour .card p').textContent=p;$('#tSkip').textContent=L.skip;$('#tBack').textContent=L.tourBack;$('#tBack').hidden=!n;$('#tNext').textContent=n===STEPS.length-1?L.tourEnd:L.tourNext;$('#tSkip').hidden=n===STEPS.length-1;aim()};
+const openTour=()=>{tour.ariaLabel=L.tour;tour.showModal();walk(0);$('#tNext').focus({preventScroll:true});document.fonts.ready.then(aim)};
+$('#tNext').onclick=$('#lit').onclick=()=>at<STEPS.length-1?walk(at+1):tour.close();$('#tBack').onclick=()=>{walk(at-1);if(!at)$('#tNext').focus()};$('#tSkip').onclick=()=>tour.close();
+addEventListener('resize',aim);tour.onclose=()=>{save('tour','done');history.replaceState(null,'','#today');cur=today();view()};
 
 const stop=()=>{timers.forEach(clearTimeout);timers=[]};
 // 換頁或換畫時才播放進場動畫，同一頁重畫時不播
@@ -478,7 +502,7 @@ if(!window.claude&&'serviceWorker'in navigator&&location.protocol!=='file:'){
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)r.update().catch(()=>{})})}).catch(()=>{});
  // 有新版本時，在沒有打擾到人的時候重新載入
  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!engaged())location.reload()});
- navigator.serviceWorker.addEventListener('message',e=>{if(e.data==='today'){dlg.close();give.close();night.close();hello.close();show(today())}});
+ navigator.serviceWorker.addEventListener('message',e=>{if(e.data==='today'){dlg.close();give.close();night.close();hello.close();tour.close();show(today())}});
 
  // 先把接下來一週的畫存好，再慢慢補齊所有縮圖，沒有網路時也看得到
  navigator.serviceWorker.ready.then(()=>setTimeout(async()=>{
