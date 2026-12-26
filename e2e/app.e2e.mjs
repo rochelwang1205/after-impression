@@ -120,6 +120,23 @@ test('用鍵盤操作時，焦點不會不見', async t => {
   assert.equal(await page.evaluate(() => document.activeElement.id), 'main');
 });
 
+test('日記可以寫到 2,000 字，快到上限時會提示，還原備份也不會截短', async t => {
+  const { page, errors } = await open(t, { hash: '#today' }), box = page.locator('#main textarea'), left = page.locator('#main .left');
+  await box.fill('字'.repeat(1899)); assert.equal(await left.textContent(), '');
+  await box.fill('字'.repeat(1990)); assert.equal(await left.textContent(), '還可以寫 10 個字');
+  await box.press('End'); await box.pressSequentially('多'.repeat(12));
+  assert.equal((await box.inputValue()).length, 2000); assert.equal(await left.textContent(), '已經到 2,000 字的上限');
+  if (process.env.SHOT) await left.scrollIntoViewIfNeeded(), await page.screenshot({ path: process.env.SHOT });
+  await page.reload(); await page.waitForSelector('#main textarea');
+  assert.equal((await box.inputValue()).length, 2000); assert.equal(await left.textContent(), '已經到 2,000 字的上限');
+
+  const other = (await open(t, { hash: '#about' })).page, words = '長'.repeat(2000);
+  await other.setInputFiles('#file', { name: 'b.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify({ app: 'after-impression', version: 1, likes: [], breaths: [], feels: [[Date.now(), 'kiss', 'day', [], words]], settings: {} })) });
+  await other.waitForFunction(() => document.querySelector('#msg').textContent.startsWith('還原完成'));
+  assert.equal(await other.evaluate(() => JSON.parse(localStorage['ai.feels'])[0][4]), words);
+  assert.deepEqual(errors, []);
+});
+
 test('備份可以還原到另一支手機，看不懂的內容會略過', async t => {
   const { page } = await open(t, { hash: '#about', data: { welcomed: true, lang: 'zh', likes: ['mist'] } }), now = Date.now();
   const backup = { app: 'after-impression', version: 1, likes: ['kiss', 'mist', 'nope'], breaths: [[now, 'kiss'], ['x', 'kiss'], [now, 'nope']], feels: [[now, 'kiss', 'day', ['calm', '#放空', '<b>'], '你好 <img src=x>']], settings: { time: '07:15', mode: 'nope' } };

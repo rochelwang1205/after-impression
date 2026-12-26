@@ -77,7 +77,7 @@ dialog[open]{animation:fade .45s}#hello .in>*,#night:not(.on) .in{animation:rise
 .own{display:flex;gap:8px;margin-top:12px}.own input{flex:1;min-width:0;height:44px;padding:0 16px;border:1.5px solid;border-radius:99px;background:none;color:inherit;font:inherit;font-size:16px}.own input::placeholder{color:inherit;opacity:.7}.own button{padding:0 18px;border:1.5px solid;border-radius:99px;font-size:15px;white-space:nowrap}#breathe .own{margin:-4px 0 16px}
 .feel .note{margin-top:10px}.feel .note button{text-decoration:underline;text-underline-offset:4px;font-size:15px;text-align:left;display:block}#breathe .tags{justify-content:center;margin-bottom:16px}
 .vault{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;margin-top:12px}.vault .hear{color:inherit;text-decoration:none;display:inline-block;margin:0;font-weight:700}.vault button{text-decoration:underline;text-underline-offset:4px;font-size:15px}#breathe .vault{justify-content:center;margin:0 0 14px}#vname{font-size:17px;text-align:right;width:58%}
-textarea{display:block;width:100%;margin:12px 0 0;padding:12px 16px;border:1.5px solid;border-radius:20px;background:none;color:inherit;font:inherit;line-height:1.5;resize:none;field-sizing:content;max-height:9em}textarea::placeholder{color:inherit;opacity:.7}#breathe textarea{margin:-4px 0 16px}.diary p{margin:2px 0;white-space:pre-line;overflow-wrap:anywhere}
+textarea{display:block;width:100%;margin:12px 0 0;padding:12px 16px;border:1.5px solid;border-radius:20px;background:none;color:inherit;font:inherit;line-height:1.5;resize:none;field-sizing:content;max-height:9em}textarea::placeholder{color:inherit;opacity:.7}#breathe textarea{margin:-4px 0 16px}.left{font-size:15px;margin:6px 0 0}.left:empty{display:none}#breathe .left{margin:-8px 0 16px;text-align:center}.diary p{margin:2px 0;white-space:pre-line;overflow-wrap:anywhere}
 .diary{list-style:none;margin:14px 0 0;padding:0}.diary li{display:grid;grid-template-columns:44px 1fr 44px;gap:12px;align-items:center;padding:10px 0;border-bottom:1.5px solid;line-height:1.4}.diary i{width:44px;height:44px;border-radius:50%;background-size:cover}.diary small{display:block;font-size:13px}.diary button svg{width:18px;height:18px}.diary button{display:grid;place-items:center}
 .chips{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:8px}.three{grid-template-columns:repeat(3,1fr);margin-bottom:14px}
 .chips button,.hear{border:1.5px solid;border-radius:99px;font-size:15px;line-height:1.3}.chips [aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:700}
@@ -172,6 +172,8 @@ const paint=()=>{const r=document.documentElement.style;r.setProperty('--bg',cur
  const c=[1,3,5].map(i=>parseInt(cur.bg.slice(i,i+2),16)),hi=Math.max(...c),lo=Math.min(...c);
  r.setProperty('--glow',(c[0]*.3+c[1]*.59+c[2]*.11>140?c.map((v,i)=>v+([255,250,238][i]-v)*.82):c.map(v=>212-(hi-v)/(hi-lo||1)*(34+46*(hi-lo)/hi))).map(Math.round).join(' '))};
 // 心情：每筆是 [時間, 畫的 id, 'day' 或 'breath', [標籤], 文字]，文字可以沒有。自己輸入的標籤以 # 開頭。「今天」頁一天一筆，可以再改
+// 文字最多 WORDS 個字，還原備份時也用同一個上限
+const WORDS=2000;
 let feels=load('feels',[]),allFeels=false;
 const feelName=k=>k[0]==='#'?k.slice(1):L.feelings[k],ownTag=t=>'#'+t.replace(/\s+/g,' ').trim().slice(0,20).trim();
 // 送進 Obsidian：把一行文字交給使用者自己的捷徑，由捷徑寫入。這裡不存也不需要任何金鑰
@@ -187,14 +189,16 @@ const pickMood=(box,kind,id,changed)=>{let e=kind==='day'?feels.find(f=>f[2]==='
  const chip=k=>{const b=document.createElement('button');b.dataset.f=k;b.textContent=feelName(k);b.setAttribute('aria-pressed',!!e?.[3].includes(k));b.onclick=()=>toggle(b);box.append(b);return b};
  const toggle=b=>{const k=b.dataset.f,on=!e?.[3].includes(k);put(e=>{e[3]=on?[...e[3],k]:e[3].filter(x=>x!==k)});b.setAttribute('aria-pressed',on);changed(e,on?k:null)};
  box.replaceChildren();[...Object.keys(L.feelings),...mine].forEach(chip);
- const words=document.createElement('textarea');words.rows=2;words.maxLength=500;words.placeholder=words.ariaLabel=L.write;words.value=e?.[4]??'';box.parentNode.querySelectorAll('textarea,.own').forEach(x=>x.remove());
- const form=document.createElement('form');form.className='own';form.innerHTML=`<input maxlength="20" enterkeyhint="done" autocomplete="off" placeholder="${L.own}" aria-label="${L.own}"><button>${L.add}</button>`;box.after(form,words);
+ const words=document.createElement('textarea');words.rows=2;words.maxLength=WORDS;words.placeholder=words.ariaLabel=L.write;words.value=e?.[4]??'';box.parentNode.querySelectorAll('textarea,.own,.left').forEach(x=>x.remove());
+ // 剩 100 個字以內才提示，平常不打擾
+ const left=document.createElement('p'),count=()=>{const n=WORDS-words.value.length;left.textContent=n>100?'':n>0?L.wordsLeft(n):L.wordsFull(WORDS)};left.className='left';left.setAttribute('role','status');count();
+ const form=document.createElement('form');form.className='own';form.innerHTML=`<input maxlength="20" enterkeyhint="done" autocomplete="off" placeholder="${L.own}" aria-label="${L.own}"><button>${L.add}</button>`;box.after(form,words,left);
  // 按「加入」、鍵盤的完成，或離開欄位都算輸入完成。和現有心情同名就直接選那一個
  const field=form.firstChild,add=()=>{const k=ownTag(field.value);field.value='';if(k==='#')return;const b=[...box.children].find(b=>b.textContent.toLowerCase()===k.slice(1).toLowerCase())??chip(k);if(!e?.[3].includes(b.dataset.f))toggle(b)};
  form.onsubmit=ev=>{ev.preventDefault();add();field.blur()};field.onchange=add;
  // 標籤和文字都清空時，就把這一筆拿掉
  const put=f=>{if(!e)feels.push(e=[Date.now(),id,kind,[]]);f(e);if(!e[3].length&&!e[4]){feels=feels.filter(x=>x!==e);e=null}save('feels',feels)};
- words.oninput=()=>{const t=words.value.trim();put(e=>{if(t)e[4]=t;else e.length=4});changed(e,null,true)};
+ words.oninput=()=>{count();const t=words.value.trim();put(e=>{if(t)e[4]=t;else e.length=4});changed(e,null,true)};
  if(e)changed(e,null)};
 // 每完成一分鐘呼吸就記一筆 [時間, 畫的 id]，收藏和每週次數都從這裡算出來
 let breaths=load('breaths',[]);
@@ -355,7 +359,7 @@ const restore=o=>{
  const seen=new Set(breaths.map(String)),fresh=o.breaths.filter(b=>Array.isArray(b)&&b.length===2&&Number.isSafeInteger(b[0])&&b[0]>16e11&&b[0]<Date.now()+864e5&&byId(b[1])&&!seen.has(String(b))&&seen.add(String(b)));
  const more=[...new Set(o.likes)].filter(i=>byId(i)&&!likes.includes(i));
  breaths=[...breaths,...fresh].sort((a,b)=>a[0]-b[0]);likes=[...likes,...more];
- const had=new Set(feels.map(f=>f[0]+f[2])),moods=(Array.isArray(o.feels)?o.feels:[]).filter(f=>Array.isArray(f)&&[4,5].includes(f.length)&&Number.isSafeInteger(f[0])&&f[0]>16e11&&f[0]<Date.now()+864e5&&byId(f[1])&&['day','breath'].includes(f[2])&&Array.isArray(f[3])&&!had.has(f[0]+f[2])).map(f=>[f[0],f[1],f[2],[...new Set(f[3])].filter(k=>own(L.feelings)(k)||typeof k==='string'&&k.length>1&&k[0]==='#'&&k===ownTag(k.slice(1))),...(typeof f[4]==='string'&&f[4].trim()?[f[4].trim().slice(0,500)]:[])]).filter(f=>(f[3].length||f[4])&&had.add(f[0]+f[2]));
+ const had=new Set(feels.map(f=>f[0]+f[2])),moods=(Array.isArray(o.feels)?o.feels:[]).filter(f=>Array.isArray(f)&&[4,5].includes(f.length)&&Number.isSafeInteger(f[0])&&f[0]>16e11&&f[0]<Date.now()+864e5&&byId(f[1])&&['day','breath'].includes(f[2])&&Array.isArray(f[3])&&!had.has(f[0]+f[2])).map(f=>[f[0],f[1],f[2],[...new Set(f[3])].filter(k=>own(L.feelings)(k)||typeof k==='string'&&k.length>1&&k[0]==='#'&&k===ownTag(k.slice(1))),...(typeof f[4]==='string'&&f[4].trim()?[f[4].trim().slice(0,WORDS)]:[])]).filter(f=>(f[3].length||f[4])&&had.add(f[0]+f[2]));
  feels=[...feels,...moods].sort((a,b)=>a[0]-b[0]);save('feels',feels);save('breaths',breaths);save('likes',likes);
  for(const k in SETTINGS){const v=o.settings?.[k];if(v!=null&&load(k,null)===null&&SETTINGS[k](v))save(k,v)}
  L=TEXT[load('lang','en')]??TEXT.en;mode=load('mode',mode);mins=load('mins',mins);sound=load('sound',sound);return[fresh.length,more.length,moods.length]};
