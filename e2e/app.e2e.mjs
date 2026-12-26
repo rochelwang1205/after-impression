@@ -121,12 +121,16 @@ test('用鍵盤操作時，焦點不會不見', async t => {
 });
 
 test('日記可以寫到 2,000 字，快到上限時會提示，還原備份也不會截短', async t => {
-  const { page, errors } = await open(t, { hash: '#today' }), box = page.locator('#main textarea'), left = page.locator('#main .left');
+  const { page, errors } = await open(t, { hash: '#today' }), box = page.locator('#main textarea'), left = page.locator('#main .wrote p'), done = page.locator('#main .wrote button');
+  assert.ok(await done.isHidden());
   await box.fill('字'.repeat(1899)); assert.equal(await left.textContent(), '');
   await box.fill('字'.repeat(1990)); assert.equal(await left.textContent(), '還可以寫 10 個字');
   await box.press('End'); await box.pressSequentially('多'.repeat(12));
   assert.equal((await box.inputValue()).length, 2000); assert.equal(await left.textContent(), '已經到 2,000 字的上限');
-  if (process.env.SHOT) await left.scrollIntoViewIfNeeded(), await page.screenshot({ path: process.env.SHOT });
+  if (process.env.SHOT) await done.scrollIntoViewIfNeeded(), await page.screenshot({ path: process.env.SHOT });
+  await done.click(); assert.equal(await left.textContent(), '已經存好了'); assert.ok(await done.isHidden());
+  assert.ok(await box.evaluate(b => b !== document.activeElement));
+  if (process.env.SHOT) await page.screenshot({ path: process.env.SHOT + '2.png' });
   await page.reload(); await page.waitForSelector('#main textarea');
   assert.equal((await box.inputValue()).length, 2000); assert.equal(await left.textContent(), '已經到 2,000 字的上限');
 
