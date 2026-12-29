@@ -160,17 +160,17 @@ test('畫廊的畫開在自己的頁面，不更改今天的畫，返回時回�
   assert.deepEqual(errors, []);
 });
 
-test('我的扭蛋可以把今天的紀錄做成五種版型的圖，並記得上次挑的', async t => {
+test('我的扭蛋可以把今天的紀錄做成三種版型的圖，並記得上次挑的', async t => {
   const now = Date.now(), { page, errors } = await open(t, { hash: '#balls', data: { welcomed: true, lang: 'zh', breaths: [[now - 9e8, 'kiss'], [now, 'mist']] } });
   await page.click('#record');
   const ready = () => page.waitForFunction(() => { const i = document.querySelector('#share img'); return !document.querySelector('#send').disabled && !i.hidden && i.naturalWidth });
   await ready();
   const styles = await page.locator('#shapes button').evaluateAll(l => l.map(b => b.dataset.k)), sizes = [];
   for (const k of styles) { await page.click(`#shapes [data-k=${k}]`); await ready(); sizes.push(await page.evaluate(() => { const i = document.querySelector('#share img'); return [i.naturalWidth, i.naturalHeight].join('x') })) }
-  assert.deepEqual(styles, ['arch', 'capsule', 'ticket', 'frame', 'story']);
-  assert.deepEqual(sizes, [...Array(4).fill('1080x1350'), '1080x1920']);
+  assert.deepEqual(styles, ['margin', 'vertical', 'grid']);
+  assert.deepEqual(sizes, Array(3).fill('1080x1350'));
   await page.click('#shut'); await page.click('#record');
-  assert.equal(await page.getAttribute('#shapes [data-k=story]', 'aria-pressed'), 'true');
+  assert.equal(await page.getAttribute('#shapes [data-k=grid]', 'aria-pressed'), 'true');
   await ready(); await page.click('#shut');
   // 單獨分享一幅畫時，還是原本的兩種
   await page.evaluate(() => { location.hash = 'art/kiss' }); await page.click('#give'); await ready();
