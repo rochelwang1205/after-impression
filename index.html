@@ -92,7 +92,7 @@ nav,.corner,#breathe h1,.how,#set,.two,.care,#run .left{transition:opacity 2.2s 
 /* 右上角固定的扭蛋入口 */
 .corner{position:absolute;z-index:3;right:16px;top:calc(12px + var(--top));width:48px;height:48px;border-radius:50%;background:var(--bg);color:var(--ink);display:grid;place-items:center}.corner svg{width:27px;height:27px}.corner[aria-current]{background:var(--ink);color:var(--bg)}
 /* 單獨看一幅畫 */
-.art{padding-top:calc(12px + var(--top))}.art .ret{position:sticky;z-index:2;top:calc(12px + var(--top));display:inline-flex;align-items:center;gap:4px;min-height:48px;margin-left:-8px;padding:0 18px 0 10px;border-radius:99px;background:var(--bg);font-size:16px;font-weight:700}.tales{margin:22px 0 30px}.tales h3{margin:0;font-size:17px}.tales article{border-top:1.5px solid;padding:12px 0 2px;margin-top:12px}.tales b{font-size:14px}.tales p{margin:4px 0}.tales a{color:inherit;font-size:13px;display:inline-block;padding:4px 0}
+.art{padding-top:calc(12px + var(--top))}.art .ret{position:sticky;z-index:2;top:calc(12px + var(--top));display:inline-flex;align-items:center;gap:4px;min-height:48px;margin-left:-8px;padding:0 18px 0 10px;border-radius:99px;background:var(--bg);font-size:16px;font-weight:700}.tales{margin:22px 0 30px}.tales h3{margin:0;font-size:17px}.tales .seg{flex-wrap:wrap;row-gap:0;margin:6px 0 0;border-bottom:1.5px solid}.tales .seg button{min-height:44px;font-size:14px}.tales .leaves{display:grid;padding-top:10px}.tales article{grid-area:1/1}.tales article.off{visibility:hidden}.tales p{margin:4px 0}.tales a{color:inherit;font-size:13px;display:inline-block;padding:4px 0}
 .art .zoom{position:absolute;right:12px;bottom:12px;width:44px;height:44px;border-radius:50%;background:var(--bg);color:var(--ink);display:grid;place-items:center}.art .whole{position:relative;display:block;margin:14px auto 0;max-width:100%}.art .whole img{display:block;width:100%;border-radius:14px}.art .name{margin-top:20px}.art h1{font-size:25px;line-height:1.3;padding:0}
 .care{font-size:13px;line-height:1.45;margin:8px 0 0}.hear{padding:8px 18px;margin-top:18px}
 .caps{place-self:center;width:min(54vw,230px,30vh);height:min(54vw,230px,30vh);margin:8px 0;position:relative}/* 用 id 才蓋得過換頁的 .enter 動畫 */#breathe .caps{animation:drop 1.9s both}
@@ -246,7 +246,11 @@ const like=(p,b)=>{const on=!likes.includes(p.id);likes=on?[...likes,p.id]:likes
 
 // 小故事，每則附出處。還沒寫到的畫就不顯示
 const tales=p=>{const list=STORIES[p.id];if(!list)return'';const zh=L!==TEXT.en;
- return`<section class="tales"><h3>${L.stories}</h3>${list.map(([k,cn,en,url])=>`<article><b>${L.kinds[k]}</b><p>${esc(zh?cn:en)}</p><a href="${esc(url??PAGES[p.id])}" target="_blank" rel="noopener">${L.source}</a></article>`).join('')}</section>`};
+ const seen={},total={};for(const [k] of list)total[k]=(total[k]||0)+1;
+ const tabs=list.map(([k],i)=>`<button type="button" data-tale="${i}" aria-pressed="${!i}">${L.kinds[k]}${total[k]>1?' '+(seen[k]=(seen[k]||0)+1):''}</button>`).join('');
+ return`<section class="tales"><h3>${L.stories}</h3><div class="seg">${tabs}</div><div class="leaves">${list.map(([k,cn,en,url],i)=>`<article${i?' class="off"':''}><p>${esc(zh?cn:en)}</p><a href="${esc(url??PAGES[p.id])}" target="_blank" rel="noopener">${L.source}</a></article>`).join('')}</div></section>`};
+addEventListener('click',e=>{const t=e.target.closest('[data-tale]');if(!t)return;const s=t.closest('.tales');
+ s.querySelectorAll('[data-tale]').forEach(b=>b.setAttribute('aria-pressed',b===t));s.querySelectorAll('article').forEach((a,i)=>a.classList.toggle('off',i!==+t.dataset.tale))});
 
 const views={
 today(){
