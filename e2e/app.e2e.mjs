@@ -62,10 +62,10 @@ test('APP 開著過了午夜，今天的畫會換新，自己挑的畫不會', a
   await go(3); await go(1);
   assert.equal(await title(), '《白橋》'); assert.match(await label(), /12月26日/);
 
-  await go(3); await page.click('[data-p=kiss]');
+  await page.click('[data-m=calm]'); const mine = await title(); assert.match(await label(), /心情/);
   await page.clock.setFixedTime(new Date('2026-12-27T00:02:00+08:00'));
   await go(3); await go(1);
-  assert.equal(await title(), '《吻》');
+  assert.equal(await title(), mine);
 });
 
 test('慢慢看的時候隔天才回來，圖和文字還是同一幅，看完才換成新的', async t => {
@@ -99,7 +99,7 @@ test('完成一分鐘呼吸會得到一顆扭蛋，也能記下心情', async t 
   const { page } = await open(t, { hash: '#breathe', at: '2026-12-25T20:00:00+08:00' });
   await page.click('#start');
   for (let i = 0; i < 12; i++) await page.clock.runFor(5000);
-  await page.click('.caps'); await page.click('.feel2 [data-f=calm]');
+  await page.click('.caps'); await page.selectOption('.feel2 select', 'calm');
   const saved = await page.evaluate(() => [JSON.parse(localStorage['ai.breaths']), JSON.parse(localStorage['ai.feels'])]);
   assert.equal(saved[0].length, 1); assert.equal(saved[0][0][1], 'wave');
   assert.deepEqual(saved[1][0].slice(1), ['wave', 'breath', ['calm']]);
@@ -116,8 +116,48 @@ test('用鍵盤操作時，焦點不會不見', async t => {
   const { page } = await open(t, { hash: '#breathe' });
   await page.focus('[data-mode=sleep]'); await page.keyboard.press('Enter');
   assert.equal(await page.evaluate(() => document.activeElement.dataset.mode), 'sleep');
-  await page.focus('#mine'); await page.keyboard.press('Enter'); await page.waitForSelector('.globe');
+  await page.evaluate(() => { location.hash = 'gallery' }); await page.waitForSelector('.wall');
+  await page.focus('[data-p=kiss]'); await page.keyboard.press('Enter'); await page.waitForSelector('.art');
   assert.equal(await page.evaluate(() => document.activeElement.id), 'main');
+});
+
+test('呼吸時只留下引導的字和停止鍵，停止後恢復', async t => {
+  const { page } = await open(t, { hash: '#breathe' });
+  const texts = () => page.evaluate(() => [...document.querySelectorAll('#app *')].filter(e => [...e.childNodes].some(n => n.nodeType === 3 && n.data.trim()) && e.checkVisibility({ visibilityProperty: true })).map(e => e.textContent));
+  await page.click('#start'); await page.waitForTimeout(2600);
+  assert.deepEqual(await texts(), ['慢慢吸氣']);
+  assert.ok(await page.locator('.corner').isHidden());
+  await page.click('#start'); assert.ok((await texts()).includes('呼吸')); assert.ok(await page.locator('.corner').isVisible());
+});
+
+test('從下拉選單選心情，可以加自己的，也可以移除', async t => {
+  const { page } = await open(t), saved = () => page.evaluate(() => JSON.parse(localStorage['ai.feels'])[0]?.[3]);
+  await page.selectOption('.pickmood', 'tired'); await page.selectOption('.pickmood', 'calm');
+  await page.fill('.own input', '放空'); await page.click('.own button');
+  assert.deepEqual(await saved(), ['tired', 'calm', '#放空']);
+  await page.fill('.own input', '開心'); await page.click('.own button');
+  await page.click('#tags [data-f=tired]');
+  assert.deepEqual(await saved(), ['calm', '#放空', 'happy']);
+  await page.reload(); await page.waitForSelector('.pickmood');
+  assert.deepEqual(await page.locator('#tags button').allTextContents(), ['平靜', '放空', '開心']);
+});
+
+test('畫廊的畫開在自己的頁面，不更改今天的畫，返回時回到原來的位置', async t => {
+  const { page, title, go, errors } = await open(t), before = await title();
+  await go(3); const card = page.locator('.wall button').nth(60); await card.scrollIntoViewIfNeeded();
+  await page.evaluate(() => addEventListener('click', () => { window.y = main.scrollTop }, { capture: true, once: true }));
+  const name = await card.evaluate(b => b.childNodes[1].data);
+  await card.click(); await page.waitForSelector('.art'); const y = await page.evaluate(() => window.y); assert.ok(y > 500);
+  assert.equal(await page.textContent('.art h1'), name); assert.equal(await page.evaluate(() => main.scrollTop), 0);
+  assert.equal(await page.locator('.pickmood, #air, .moods, #hear').count(), 0);
+  await page.click('#like'); await page.click('#open'); await page.click('#close');
+  await page.click('#ret'); await page.waitForSelector('.wall');
+  assert.equal(await page.evaluate(() => main.scrollTop), y);
+  await go(1); assert.equal(await title(), before);
+  // 直接打開網址也有返回鍵，不認得的畫回到畫廊
+  await page.evaluate(() => { location.hash = 'art/kiss' }); await page.waitForSelector('.art'); await page.reload(); await page.click('#ret'); await page.waitForSelector('.wall');
+  await page.evaluate(() => { location.hash = 'art/nope' }); await page.waitForSelector('.wall');
+  assert.deepEqual(errors, []);
 });
 
 test('日記可以寫到 2,000 字，快到上限時會提示，還原備份也不會截短', async t => {
@@ -198,7 +238,7 @@ test('第一次來的人可以走完功能導覽，之後不再出現邀請', as
   }
   assert.deepEqual(seen, ['today', 'today', 'today', 'today', 'breathe', 'balls', 'gallery', 'remind']);
   assert.equal(signs, 4);
-  assert.deepEqual(await page.evaluate(() => [...window.signs]), ['接著到「呼吸」', '接著到「我的扭蛋」', '接著到「畫廊」', '接著到「提醒」']);
+  assert.deepEqual(await page.evaluate(() => [...window.signs]), ['接著到「呼吸」', '接著到「我的扭蛋」', '接著到「畫廊」', '接著到「設定」']);
   await page.waitForFunction(() => location.hash === '#today');
   assert.equal(await page.locator('.invite').count(), 0);
   await page.evaluate(() => { location.hash = 'remind' });
@@ -213,7 +253,7 @@ test('略過歡迎畫面的人會看到導覽邀請，按「不用了」就不�
   await page.waitForSelector('.invite');
   await page.click('#tourNo');
   await page.reload();
-  await page.waitForSelector('#tags button');
+  await page.waitForSelector('.pickmood');
   assert.equal(await page.locator('.invite').count(), 0);
 });
 

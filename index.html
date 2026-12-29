@@ -47,7 +47,7 @@ svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
 .moods{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}[lang=en] .moods{grid-template-columns:1fr 1fr}
 .moods button{border:1.5px solid currentColor;border-radius:99px;font-size:15px}
 .back{text-decoration:underline;text-underline-offset:4px;margin-top:10px;font-size:15px}
-.page{padding-top:calc(28px + var(--top))}.page h1{font-size:34px;line-height:1.3}.page>p{margin:6px 0 22px}
+.page{padding-top:calc(28px + var(--top))}.page h1{font-size:34px;line-height:1.3;padding-right:52px}#breathe h1{padding:0 52px}.page>p{margin:6px 0 22px}
 .wall{display:flex;gap:12px}.wall>div{flex:1;min-width:0}
 .wall button{display:block;width:100%;margin:0 0 18px;text-align:left;line-height:1.4;font-size:15px}
 .wall img{width:100%;display:block;border-radius:12px;margin-bottom:6px}.wall small{font-size:13px;display:block}
@@ -74,14 +74,23 @@ dialog[open]{animation:fade .45s}#hello .in>*,#night:not(.on) .in{animation:rise
 .caps s{position:absolute;left:50%;top:50%;width:10px;height:10px;margin:-5px;border-radius:50%;background:var(--pop);opacity:0}.caps s:nth-of-type(even){background:var(--ink);width:7px;height:7px}.caps.open s{animation:burst .9s .1s ease-out}@keyframes burst{0%{transform:rotate(var(--r)) translateY(-40%);opacity:1}to{transform:rotate(var(--r)) translateY(-150px) scale(.3);opacity:0}}
 /* 心情 */
 .feel{margin:0 0 28px}.tags{display:flex;flex-wrap:wrap;gap:8px}.tags button{border:1.5px solid;border-radius:99px;font-size:15px;line-height:1.3;padding:0 15px;min-height:42px;transition:background .2s,transform .15s}.tags button:active{transform:scale(.94)}.tags [aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}/* 選取時不加粗，寬度才不會變、後面的選項也不會換行 */.tags button{max-width:100%;overflow-wrap:anywhere}
-.own{display:flex;gap:8px;margin-top:12px}.own input{flex:1;min-width:0;height:44px;padding:0 16px;border:1.5px solid;border-radius:99px;background:none;color:inherit;font:inherit;font-size:16px}.own input::placeholder{color:inherit;opacity:.7}.own button{padding:0 18px;border:1.5px solid;border-radius:99px;font-size:15px;white-space:nowrap}#breathe .own{margin:-4px 0 16px}
-.feel .note{margin-top:10px}.feel .note button{text-decoration:underline;text-underline-offset:4px;font-size:15px;text-align:left;display:block}#breathe .tags{justify-content:center;margin-bottom:16px}
+.pickmood{display:block;width:100%;min-height:48px;padding:0 44px 0 18px;border:1.5px solid;border-radius:99px;font:inherit;font-size:16px;color:inherit;appearance:none;-webkit-appearance:none;cursor:pointer;background:linear-gradient(45deg,#0000 50%,currentColor 50%) calc(100% - 24px) 55%/7px 7px no-repeat,linear-gradient(-45deg,#0000 50%,currentColor 50%) calc(100% - 17px) 55%/7px 7px no-repeat}.pickmood option{color:#222;background:#fff}.tags:not(:empty){margin-top:10px}.tags:empty{display:none}.tags svg{width:14px;height:14px;margin-left:8px;vertical-align:-1px;stroke-width:2.4}
+.own{display:flex;gap:8px;margin-top:12px}.own input{flex:1;min-width:0;height:44px;padding:0 16px;border:1.5px solid;border-radius:99px;background:none;color:inherit;font:inherit;font-size:16px}.own input::placeholder{color:inherit;opacity:.7}.own button{padding:0 18px;border:1.5px solid;border-radius:99px;font-size:15px;white-space:nowrap}#breathe .own{margin:12px 0 16px}
+.feel .note{margin-top:10px}.feel .note button{text-decoration:underline;text-underline-offset:4px;font-size:15px;text-align:left;display:block}
 .vault{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;margin-top:12px}.vault .hear{color:inherit;text-decoration:none;display:inline-block;margin:0;font-weight:700}.vault button{text-decoration:underline;text-underline-offset:4px;font-size:15px}#breathe .vault{justify-content:center;margin:0 0 14px}#vname{font-size:17px;text-align:right;width:58%}
 textarea{display:block;width:100%;margin:12px 0 0;padding:12px 16px;border:1.5px solid;border-radius:20px;background:none;color:inherit;font:inherit;line-height:1.5;resize:none;field-sizing:content;max-height:9em}textarea::placeholder{color:inherit;opacity:.7}#breathe textarea{margin:-4px 0 16px}.wrote{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:15px;margin-top:10px}.wrote p{margin:0}.wrote button{margin-left:auto;padding:10px 20px;border:1.5px solid;border-radius:99px;font-size:15px;white-space:nowrap}.wrote:not(:has(button:not([hidden]),p:not(:empty))){display:none}#breathe .wrote{margin:-6px 0 16px}.diary p{margin:2px 0;white-space:pre-line;overflow-wrap:anywhere}
 .diary{list-style:none;margin:14px 0 0;padding:0}.diary li{display:grid;grid-template-columns:44px 1fr 44px;gap:12px;align-items:center;padding:10px 0;border-bottom:1.5px solid;line-height:1.4}.diary i{width:44px;height:44px;border-radius:50%;background-size:cover}.diary small{display:block;font-size:13px}.diary button svg{width:18px;height:18px}.diary button{display:grid;place-items:center}
 .chips{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:8px}.three{grid-template-columns:repeat(3,1fr);margin-bottom:14px}
 .chips button,.hear{border:1.5px solid;border-radius:99px;font-size:15px;line-height:1.3}.chips [aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:700}
-#run{min-height:102px}.two{display:flex;justify-content:space-between;gap:16px;margin-top:4px}.two button{text-decoration:underline;text-underline-offset:4px;font-size:15px;line-height:1.3}
+/* 設定和引導的字疊在同一格，開始時一個淡出、一個淡入，球的位置才不會跳 */.swapper{display:grid}.swapper>*{grid-area:1/1}#run{min-height:102px}.two{display:flex;justify-content:center;gap:16px;margin-top:4px}.two button{text-decoration:underline;text-underline-offset:4px;font-size:15px;line-height:1.3}
+/* 呼吸時只留下球、引導的字和一個停止的圖示，其他都淡進底色 */
+nav,.corner,#breathe h1,.how,#set,.two,.care,#run .left{transition:opacity 2.2s ease-in-out,visibility 0s,background .8s}.quiet :is(nav,.corner,#breathe h1,.how,#set,.two,.care,#run .left){opacity:0;visibility:hidden;transition:opacity 2.2s ease-in-out,visibility 0s 2.2s}.quiet #set{transition-duration:.7s,0s;transition-delay:0s,.7s}
+/* 等設定淡出後，引導的字才出現 */.quiet #run{padding-top:16px;animation:fade .8s .6s both}
+#start.halt{width:52px;min-height:52px;border-radius:50%;margin:0 auto;display:grid;place-items:center;background:none;color:inherit;opacity:.55;border:1.5px solid;animation:fade55 2.2s}@keyframes fade55{from{opacity:0}}
+/* 右上角固定的扭蛋入口 */
+.corner{position:absolute;z-index:3;right:16px;top:calc(12px + var(--top));width:48px;height:48px;border-radius:50%;background:var(--bg);color:var(--ink);display:grid;place-items:center}.corner svg{width:27px;height:27px}.corner[aria-current]{background:var(--ink);color:var(--bg)}
+/* 單獨看一幅畫 */
+.art{padding-top:calc(12px + var(--top))}.art .ret{position:sticky;z-index:2;top:calc(12px + var(--top));display:inline-flex;align-items:center;gap:4px;min-height:48px;margin-left:-8px;padding:0 18px 0 10px;border-radius:99px;background:var(--bg);font-size:16px;font-weight:700}.art .whole{display:block;margin:14px auto 0;max-width:100%}.art .whole img{display:block;width:100%;border-radius:14px}.art .name{margin-top:20px}.art h1{font-size:25px;line-height:1.3;padding:0}
 .care{font-size:13px;line-height:1.45;margin:8px 0 0}.hear{padding:8px 18px;margin-top:18px}
 .caps{place-self:center;width:min(54vw,230px,30vh);height:min(54vw,230px,30vh);margin:8px 0;position:relative}/* 用 id 才蓋得過換頁的 .enter 動畫 */#breathe .caps{animation:drop 1.9s both}
 .caps i,.caps b{position:absolute;transition:transform .7s cubic-bezier(.3,1.3,.5,1),opacity .7s}
@@ -126,7 +135,7 @@ dialog[open]{display:flex;flex-direction:column}
 #tour .where{display:flex;align-items:center;gap:6px;font-size:14px;line-height:1.4;font-weight:700}#tour .where svg{width:19px;height:19px}#tour .where small{margin-left:auto;font-size:13px;font-weight:400}
 #tour .bars{display:flex;gap:4px;margin:8px 0 10px}#tour .bars i{flex:1;height:4px;border-radius:4px;background:currentColor;opacity:.2;transition:opacity .3s}#tour .bars i.new{margin-left:6px}#tour .bars i.on{opacity:1}
 /* 換頁前的路標：指著等一下要按的按鈕 */
-#way{position:absolute;padding:9px 18px;border-radius:99px;background:var(--bg);color:var(--ink);font-weight:700;font-size:16px;line-height:1.4;white-space:nowrap;opacity:0;translate:0 8px;transition:opacity .25s,translate .25s;pointer-events:none}#way.on{opacity:1;translate:0 0}#way:after{content:"";position:absolute;left:var(--tip);bottom:-5px;width:14px;height:14px;margin-left:-7px;background:inherit;transform:rotate(45deg);border-radius:0 0 3px 0}
+#way{position:absolute;padding:9px 18px;border-radius:99px;background:var(--bg);color:var(--ink);font-weight:700;font-size:16px;line-height:1.4;white-space:nowrap;opacity:0;translate:0 8px;transition:opacity .25s,translate .25s;pointer-events:none}#way.on{opacity:1;translate:0 0}#way.under:after{bottom:auto;top:-5px}#way:after{content:"";position:absolute;left:var(--tip);bottom:-5px;width:14px;height:14px;margin-left:-7px;background:inherit;transform:rotate(45deg);border-radius:0 0 3px 0}
 #lit.tap{animation:tap .6s 1.4s}@keyframes tap{45%{transform:scale(.86)}}
 #tour h2{font-size:23px;line-height:1.35;margin:2px 0 4px}#tour .card p{margin:0 0 12px;font-size:16px;line-height:1.6}#tour .row{display:flex;gap:18px;align-items:center}#tour .row button{font-size:15px;white-space:nowrap}#tour .row .go{width:auto;margin-left:auto;padding:0 26px;min-height:46px}
 .invite{border:1.5px solid;border-radius:24px;padding:16px 20px 10px;margin:0 0 22px}.invite p{margin:2px 0 10px;font-size:16px}.invite .row{display:flex;gap:20px;align-items:center}.invite .go{width:auto;padding:0 24px;min-height:46px}.invite .row button:last-child{font-size:15px}button.more{text-decoration:underline;text-align:left}
@@ -143,11 +152,12 @@ dialog[open]{display:flex;flex-direction:column}
 </style></head><body>
 <div id="intro"><div class="sun"></div><p>after:impression</p></div>
 <div id="app"><main id="main" tabindex="-1"></main>
+<a class="corner" href="#balls"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="6.5"/><path d="M7.2 14.5 6 21h12l-1.2-6.5M10.5 18h3"/><circle cx="9.8" cy="10" r="1.2"/><circle cx="13.8" cy="8" r="1.2"/></svg></a>
 <nav aria-label="Main menu">
 <a href="#today"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="m4 17 5-5 4 4 3-3 4 4"/><circle cx="15" cy="8" r="1.4"/></svg><span></span></a>
 <a href="#breathe"><svg viewBox="0 0 24 24"><path d="M3 9h11a3 3 0 1 0-3-3M3 13h15a3 3 0 1 1-3 3M3 17h7"/></svg><span></span></a>
 <a href="#gallery"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="10" rx="1.5"/><rect x="13" y="3" width="8" height="6" rx="1.5"/><rect x="3" y="15" width="8" height="6" rx="1.5"/><rect x="13" y="11" width="8" height="10" rx="1.5"/></svg><span></span></a>
-<a href="#remind"><svg viewBox="0 0 24 24"><path d="M6 10a6 6 0 0 1 12 0c0 6 2 7 2 7H4s2-1 2-7M10 20a2 2 0 0 0 4 0"/></svg><span></span></a>
+<a href="#remind"><svg viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></svg><span></span></a>
 </nav></div>
 <dialog id="look"><button class="x" id="close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div id="stage"><img alt=""></div><div class="cap inv"><p aria-live="polite"></p><button class="go" id="next"></button></div></dialog>
 <dialog id="share"><button class="x" id="shut"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div class="in inv"><div class="seg" id="shapes"></div><div class="pic"><img alt="" hidden></div><button class="go" id="send"></button><p class="note" aria-live="polite"></p></div></dialog>
@@ -165,7 +175,7 @@ let day=dayNo(),daily=today(),cur=daily,likes=load('likes',[]),only=false,timers
 const src=p=>`img/m/${p.id}.webp`,thumb=p=>`img/t/${p.id}.webp`,full=p=>`img/${p.id}.jpg`,heart='<svg viewBox="0 0 24 24"><path d="M12 20S4 15 4 9a4.2 4.2 0 0 1 8-2 4.2 4.2 0 0 1 8 2c0 6-8 11-8 11Z"/></svg>';
 const setLang=code=>{L=TEXT[code];save('lang',code);dress();view()};
 const langBtn=()=>`<button class="lang" data-lang lang="${L===TEXT.en?'zh-Hant':'en'}" aria-label="${L.otherLabel}">${L.other}</button>`;
-const dress=()=>{if(L===TEXT.zh&&!$('#wenkai'))document.head.append(Object.assign(document.createElement('link'),{id:'wenkai',rel:'stylesheet',href:'https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&display=swap'}));document.documentElement.lang=L.html;rememberLang(L.code);$('nav').ariaLabel=L.menu;document.querySelectorAll('nav span').forEach((e,i)=>e.textContent=L.nav[i]);$('#look').ariaLabel=L.look;$('#night').ariaLabel=L.night;$('#share').ariaLabel=L.save;document.querySelectorAll('.x').forEach(e=>e.ariaLabel=L.close)};
+const dress=()=>{if(L===TEXT.zh&&!$('#wenkai'))document.head.append(Object.assign(document.createElement('link'),{id:'wenkai',rel:'stylesheet',href:'https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&display=swap'}));document.documentElement.lang=L.html;rememberLang(L.code);$('nav').ariaLabel=L.menu;$('.corner').ariaLabel=L.balls;document.querySelectorAll('nav span').forEach((e,i)=>e.textContent=L.nav[i]);$('#look').ariaLabel=L.look;$('#night').ariaLabel=L.night;$('#share').ariaLabel=L.save;document.querySelectorAll('.x').forEach(e=>e.ariaLabel=L.close)};
 document.addEventListener('click',e=>{if(e.target.closest('[data-lang]')){setLang(L===TEXT.en?'zh':'en');if(hello.open)greet()}});
 const paint=()=>{const r=document.documentElement.style;r.setProperty('--bg',cur.bg);r.setProperty('--ink',cur.ink);r.setProperty('--pop',cur.pop);$('meta[name=theme-color]').content=cur.bg;
  // 光暈的顏色：淺色底往暖白調亮；深色底保留原本的色相、只提高明度，混白會變灰，太飽和又像霓虹燈
@@ -186,18 +196,22 @@ const sameDay=(a,b)=>new Date(a).toDateString()===new Date(b).toDateString();
 const pickMood=(box,kind,id,changed)=>{let e=kind==='day'?feels.find(f=>f[2]==='day'&&sameDay(f[0],Date.now())):null;
  // 內建的心情之後，接著最近用過的 6 個自訂心情
  const mine=[...new Set([...(e?.[3]??[]),...[...feels].reverse().flatMap(f=>f[3])].filter(k=>k[0]==='#'))].slice(0,Math.max(6,e?.[3].length??0));
- const chip=k=>{const b=document.createElement('button');b.dataset.f=k;b.textContent=feelName(k);b.setAttribute('aria-pressed',!!e?.[3].includes(k));b.onclick=()=>toggle(b);box.append(b);return b};
- const toggle=b=>{const k=b.dataset.f,on=!e?.[3].includes(k);put(e=>{e[3]=on?[...e[3],k]:e[3].filter(x=>x!==k)});b.setAttribute('aria-pressed',on);changed(e,on?k:null)};
- box.replaceChildren();[...Object.keys(L.feelings),...mine].forEach(chip);
- const words=document.createElement('textarea');words.rows=2;words.maxLength=WORDS;words.placeholder=words.ariaLabel=L.write;words.value=e?.[4]??'';box.parentNode.querySelectorAll('textarea,.own,.wrote').forEach(x=>x.remove());
+ // 從下拉選單選，選好的列在下面，點一下就移除。可以選不只一個
+ const list=[...Object.keys(L.feelings),...mine],menu=document.createElement('select');menu.className='pickmood';menu.ariaLabel=L.choose;
+ const draw=()=>{const on=e?.[3]??[];menu.innerHTML=`<option value="">${on.length?L.another:L.choose}</option>`+list.filter(k=>!on.includes(k)).map(k=>`<option value="${esc(k)}">${esc(feelName(k))}</option>`).join('');
+  box.innerHTML=on.map(k=>`<button data-f="${esc(k)}" aria-label="${esc(L.drop(feelName(k)??''))}">${esc(feelName(k)??'')}<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>`).join('');
+  box.querySelectorAll('button').forEach(b=>b.onclick=()=>{set(b.dataset.f,false);menu.focus({preventScroll:true})})};
+ const set=(k,on)=>{if(!!e?.[3].includes(k)===on)return;put(e=>{e[3]=on?[...e[3],k]:e[3].filter(x=>x!==k)});draw();changed(e,on?k:null)};
+ menu.onchange=()=>{if(menu.value)set(menu.value,true)};
+ const words=document.createElement('textarea');words.rows=2;words.maxLength=WORDS;words.placeholder=words.ariaLabel=L.write;words.value=e?.[4]??'';box.parentNode.querySelectorAll('textarea,.own,.wrote,.pickmood').forEach(x=>x.remove());
  // 剩 100 個字以內才提示，平常不打擾
  const row=document.createElement('div');row.className='wrote';row.innerHTML=`<p role="status"></p><button hidden>${L.finish}</button>`;
  const [left,finish]=row.children,count=()=>{const n=WORDS-words.value.length;left.textContent=n>100?'':n>0?L.wordsLeft(n):L.wordsFull(WORDS)};count();
  // 文字邊寫邊存。「完成」只是收起鍵盤，並讓人看到已經存好了
  finish.onclick=()=>{words.blur();finish.hidden=true;left.textContent=L.stored};
- const form=document.createElement('form');form.className='own';form.innerHTML=`<input maxlength="20" enterkeyhint="done" autocomplete="off" placeholder="${L.own}" aria-label="${L.own}"><button>${L.add}</button>`;box.after(form,words,row);
+ const form=document.createElement('form');form.className='own';form.innerHTML=`<input maxlength="20" enterkeyhint="done" autocomplete="off" placeholder="${L.own}" aria-label="${L.own}"><button>${L.add}</button>`;box.before(menu);box.after(form,words,row);draw();
  // 按「加入」、鍵盤的完成，或離開欄位都算輸入完成。和現有心情同名就直接選那一個
- const field=form.firstChild,add=()=>{const k=ownTag(field.value);field.value='';if(k==='#')return;const b=[...box.children].find(b=>b.textContent.toLowerCase()===k.slice(1).toLowerCase())??chip(k);if(!e?.[3].includes(b.dataset.f))toggle(b)};
+ const field=form.firstChild,add=()=>{const k=ownTag(field.value);field.value='';if(k==='#')return;let same=list.find(x=>feelName(x).toLowerCase()===k.slice(1).toLowerCase());if(!same)list.push(same=k);set(same,true)};
  form.onsubmit=ev=>{ev.preventDefault();add();field.blur()};field.onchange=add;
  // 標籤和文字都清空時，就把這一筆拿掉
  const put=f=>{if(!e)feels.push(e=[Date.now(),id,kind,[]]);f(e);if(!e[3].length&&!e[4]){feels=feels.filter(x=>x!==e);e=null}save('feels',feels)};
@@ -213,13 +227,19 @@ const collect=()=>{const got=new Set(breaths.map(b=>b[1])),rest=PAINTINGS.filter
  const p=got.has(cur.id)?pool[Math.floor(Math.random()*pool.length)]:cur;breaths=[...breaths,[Date.now(),p.id]];save('breaths',breaths);navigator.storage?.persist?.().catch(()=>{});return p};
 // 設定呼吸畫面的大小和光暈，不給值就恢復原狀
 const light=o=>{const s=$('#app').style;for(const k of'zos')o?s.setProperty('--'+k,o[k]):s.removeProperty('--'+k)};
+// 呼吸時把引導以外的東西都淡出
+const quiet=on=>$('#app').classList.toggle('quiet',on);
 // 呼吸時不讓螢幕自動關閉，有些手機不支援。切到別的 App 時系統會收回，回來後要再要一次
 let lock=null,wanted=false;const awake=async on=>{wanted=on;try{if(!on){const l=lock;lock=null;return await l?.release()}
  const l=await navigator.wakeLock?.request('screen');if(wanted&&(!lock||lock.released))lock=l;else await l?.release()}catch{}};
 // 呼吸法：每一步是 [動作, 秒數, 球的大小]
 const MODES={calm:[['in',4,1.12],['out',6,.72]],sleep:[['in',4,1.12],['hold',7,1.12],['out',8,.72]],focus:[['in',4,1.12],['hold',4,1.12],['out',4,.72],['hold',4,.72]],ease:[['in',3,1],['sip',1,1.12],['out',6,.72]]};
 let mode=load('mode','calm'),mins=load('mins',1),sound=load('sound',true);if(!MODES[mode])mode='calm';
+// 單獨看一幅畫，不會更改「今天」的畫。from 記住從哪一頁、捲到哪裡過來，返回時回到同一個位置
+let from=null;const openArt=p=>{from={page:location.hash.slice(1),y:main.scrollTop};location.hash='art/'+p.id},artOf=()=>{const[v,id]=location.hash.slice(1).split('/');return v==='art'?byId(id):null};
 const show=p=>{cur=p;if(location.hash==='#today')view();else location.hash='today'};
+
+const like=(p,b)=>{const on=!likes.includes(p.id);likes=on?[...likes,p.id]:likes.filter(i=>i!==p.id);save('likes',likes);b.setAttribute('aria-pressed',on);b.classList.toggle('pop',on)};
 
 const views={
 today(){
@@ -240,8 +260,8 @@ today(){
   if(way){const b=document.createElement('button');b.textContent=way[0];b.onclick=way[1];n.append(b)}
   offerSend(n,e,cur)});
  if($('#tourGo')){$('#tourGo').onclick=openTour;$('#tourNo').onclick=()=>{save('tour','done');$('.invite').remove();main.focus({preventScroll:true})}}
- $('#open').onclick=openLook;$('#bed').onclick=openNight;$('#give').onclick=openShare;$('#air').onclick=()=>location.hash='breathe';
- $('#like').onclick=e=>{likes=likes.includes(cur.id)?likes.filter(i=>i!==cur.id):[...likes,cur.id];save('likes',likes);const on=likes.includes(cur.id);e.currentTarget.setAttribute('aria-pressed',on);e.currentTarget.classList.toggle('pop',on)};
+ $('#open').onclick=()=>openLook(cur);$('#bed').onclick=openNight;$('#give').onclick=()=>openShare(cur);$('#air').onclick=()=>location.hash='breathe';
+ $('#like').onclick=e=>like(cur,e.currentTarget);
  main.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{const o=PAINTINGS.filter(p=>p.mood===b.dataset.m&&p!==cur);show(o[Math.floor(Math.random()*o.length)])});
  if(!same)$('#back').onclick=()=>show(today());
 },
@@ -249,25 +269,24 @@ breathe(){
  const w=MODES[mode],scene=sceneOf(cur),chips=(k,o,on)=>Object.entries(o).map(([v,t])=>`<button data-${k}="${v}" aria-pressed="${v===String(on)}">${t}</button>`).join('');
  main.innerHTML=`<div id="breathe" class="pad page inv"><div><h1>${L.breathe}</h1><p class="how" style="margin:6px 0 0">${L.modes[mode][1]}</p></div>
  <div class="orb"><div class="shine"></div><div class="halo"></div><div class="ring"></div><div class="lung" style="background-image:url(${src(cur)}),url(${thumb(cur)});background-position:${cur.pos}"></div></div>
- <div><div id="set"><div class="chips" role="group" aria-label="${L.mode}">${chips('mode',Object.fromEntries(Object.keys(MODES).map(k=>[k,L.modes[k][0]])),mode)}</div><div class="chips three" role="group" aria-label="${L.length}">${chips('min',{1:L.min(1),3:L.min(3),5:L.min(5)},mins)}</div></div>
- <div id="run" hidden><p class="say" aria-live="polite"></p><p class="left"></p><div class="feel2" hidden><p class="q">${L.feelAfter}</p><div class="tags"></div><div class="note" id="feelNote2"></div></div></div>
- <button class="go" id="start">${L.start}</button><div class="two"><button id="snd2"></button><button id="mine">${L.mine(week().length)}</button></div><p class="care">${L.care}</p></div></div>`;
+ <div><div class="swapper"><div id="set"><div class="chips" role="group" aria-label="${L.mode}">${chips('mode',Object.fromEntries(Object.keys(MODES).map(k=>[k,L.modes[k][0]])),mode)}</div><div class="chips three" role="group" aria-label="${L.length}">${chips('min',{1:L.min(1),3:L.min(3),5:L.min(5)},mins)}</div></div>
+ <div id="run" hidden><p class="say" aria-live="polite"></p><p class="left"></p><div class="feel2" hidden><p class="q">${L.feelAfter}</p><div class="tags"></div><div class="note" id="feelNote2"></div></div></div></div>
+ <button class="go" id="start">${L.start}</button><div class="two"><button id="snd2"></button></div><p class="care">${L.care}</p></div></div>`;
  const orb=$('.orb'),say=$('.say'),left=$('.left'),b=$('#start'),s=$('#snd2');let busyNow=false;
- $('#mine').onclick=()=>location.hash='balls';
  main.querySelectorAll('[data-mode]').forEach(e=>e.onclick=()=>{mode=e.dataset.mode;save('mode',mode);view()});
  main.querySelectorAll('[data-min]').forEach(e=>e.onclick=()=>{mins=+e.dataset.min;save('mins',mins);view()});
  const label=()=>{s.textContent=sound?L.soundOn(L.sounds[scene]):L.soundOff;s.ariaPressed=sound};label();
  s.onclick=()=>{sound=!sound;save('sound',sound);label();if(!sound){Sound.hush();Sound.stop()}else if(busyNow)Sound.start(scene)};
  const run=()=>{
-  const total=Math.round(mins*60/w.reduce((n,x)=>n+x[1],0));busyNow=true;awake(true);$('#set').hidden=true;$('#run').hidden=false;b.textContent=L.stop;b.onclick=()=>{view();$('.how').textContent=L.paused};
+  const total=Math.round(mins*60/w.reduce((n,x)=>n+x[1],0));busyNow=true;awake(true);$('#run').hidden=false;quiet(true);b.className='halt';b.ariaLabel=L.stop;b.innerHTML='<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>';b.onclick=()=>{view();$('.how').textContent=L.paused};
   if(sound)Sound.start(scene);
   // 一步一步往下走：每一步是 [動作, 秒數, 球的大小]
   const go=(n,i)=>{if(n===total)return prize();const[act,sec,size]=w[i];say.textContent=L[act];say.classList.remove('swap');void say.offsetWidth;say.classList.add('swap');left.textContent=L.left(total-n);
    const k=(size-.72)/.4;orb.classList.toggle('hold',act==='hold');light({z:size,o:.2+.8*k,s:sec+'s'});
-   if(sound){if(act==='in')Sound.glide(330,440,sec);else if(act==='sip')Sound.glide(440,494,sec);else if(act==='out')Sound.glide(440,294,sec)}
+   if(sound)Sound.breath(act,sec);
    timers=[setTimeout(()=>i+1<w.length?go(n,i+1):go(n+1,0),sec*1e3)]};
   go(0,0)};
- const prize=()=>{const p=collect();stop();light();awake(false);busyNow=false;if(sound)Sound.bell();Sound.stop(5);$('#mine').textContent=L.mine(week().length);say.textContent=L.done;
+ const prize=()=>{const p=collect();stop();light();quiet(false);awake(false);busyNow=false;$('#set').hidden=true;b.className='go';b.ariaLabel=null;Sound.hush(4);if(sound)Sound.bell();Sound.stop(5);say.textContent=L.done;
   const c=document.createElement('button');c.className='caps';c.ariaLabel=L.open;c.innerHTML=`<i style="${ball(p)}"></i><b></b><b></b>${Array.from({length:12},(_,i)=>`<s style="--r:${i*30}deg"></s>`).join('')}`;orb.replaceWith(c);left.textContent=L.gift;b.textContent=L.open;
   b.onclick=c.onclick=()=>{c.className='caps open';c.disabled=true;c.ariaLabel=tx(p).name;say.textContent=tx(p).name;left.textContent=L.got(new Set(breaths.map(b=>b[1])).size,PAINTINGS.length);b.textContent=L.more;b.onclick=view;$('.care').hidden=true;$('.feel2').hidden=false;pickMood($('.feel2 .tags'),'breath',cur.id,e=>{offerSend($('#feelNote2'),e,cur,L.breathed(L.modes[mode][0],mins))})}};
  b.onclick=run;
@@ -294,10 +313,10 @@ balls(){
  main.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{feels.splice(+b.dataset.del,1);save('feels',feels);keepPlace()});if($('#allFeels'))$('#allFeels').onclick=()=>{allFeels=true;keepPlace()};
 
  // 扭蛋機裝本週的球，最多 24 顆。重畫同一頁時不再重新掉落
- const globe=Globe($('.globe'),now.slice(-24).map(([,id])=>({id,style:ball(byId(id)??cur)})),{still:shown==='balls'+cur.id,onPick:id=>{const p=byId(id)??cur,b=document.createElement('button');b.textContent=L.open2;b.onclick=()=>show(p);$('.picked').replaceChildren(tx(p).name,b)}});
+ const globe=Globe($('.globe'),now.slice(-24).map(([,id])=>({id,style:ball(byId(id)??cur)})),{still:shown==='balls'+cur.id,onPick:id=>{const p=byId(id)??cur,b=document.createElement('button');b.textContent=L.open2;b.onclick=()=>openArt(p);$('.picked').replaceChildren(tx(p).name,b)}});
  let turns=0;$('.knob').onclick=e=>{e.currentTarget.style.transform=`rotate(${++turns*180}deg)`;globe.shake()};
  $('#air').onclick=()=>location.hash='breathe';
- main.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>show(byId(b.dataset.p)));
+ main.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>openArt(byId(b.dataset.p)));
 },
 gallery(){
  const list=only?PAINTINGS.filter(p=>likes.includes(p.id)):PAINTINGS;
@@ -307,7 +326,15 @@ gallery(){
  main.innerHTML=`<div class="pad page"><h1>${L.gallery}</h1><p>${L.galleryNote(PAINTINGS.length)}</p><div class="seg"><button aria-pressed="${!only}" id="all">${L.all}</button><button aria-pressed="${only}" id="fav">${L.fav}</button></div>
  ${list.length?`<div class="wall">${cols.map(c=>`<div>${c.map(card).join('')}</div>`).join('')}</div>`:`<p>${L.none}</p>`}</div>`;
  $('#all').onclick=()=>{only=false;view()};$('#fav').onclick=()=>{only=true;view()};
- main.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>show(PAINTINGS.find(p=>p.id===b.dataset.p)));
+ main.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>openArt(byId(b.dataset.p)));
+},
+art(){
+ const p=artOf(),w=tx(p),home=from?.page==='balls'?'balls':'gallery',liked=()=>likes.includes(p.id);
+ main.innerHTML=`<div class="pad art"><button class="ret" id="ret"><svg viewBox="0 0 24 24"><path d="m14.5 5-7 7 7 7"/></svg>${L.backTo(L[home])}</button>
+ <button class="whole" id="open" aria-label="${L.look}" style="width:calc(62vh*${RATIO[p.id]})"><img src="${src(p)}" alt="${w.full}" fetchpriority="high" style="aspect-ratio:${RATIO[p.id]};background:url(${thumb(p)}) center/cover,url(data:image/webp;base64,${BLUR[p.id]}) center/cover"></button>
+ <div class="name"><div><h1>${w.name}</h1><p>${w.a}${L===TEXT.en?', ':'，'}${w.y}</p></div><div class="acts"><button class="like share" id="give" aria-label="${L.save}"><svg viewBox="0 0 24 24"><path d="M12 15V3m0 0L8 7m4-4 4 4M6 11H5v10h14V11h-1"/></svg></button><button class="like" id="like" aria-label="${L.like}" aria-pressed="${liked()}">${heart}</button></div></div>
+ <p>${w.intro}</p></div>`;
+ $('#ret').onclick=()=>from?history.back():location.hash=home;$('#open').onclick=()=>openLook(p);$('#give').onclick=()=>openShare(p);$('#like').onclick=e=>like(p,e.currentTarget);
 },
 about(){
  const last=load('backedUp',0),facts=L.facts.map(t=>`<li>${t}</li>`).join('');
@@ -327,7 +354,7 @@ about(){
 },
 remind(){
  const t=load('time','21:30'),mode=pushMode();
- main.innerHTML=`<div class="pad page inv"><h1>${L.remind}</h1><p>${L.remindNote}</p>
+ main.innerHTML=`<div class="pad page inv"><h1>${L.settings}</h1><h2 class="top">${L.remind}</h2><p>${L.remindNote}</p>
  ${timeRow(t)}<div id="how"></div>
  <p class="note" id="msg" aria-live="polite"></p><div class="pick"><span>${L.language}</span>${langBtn()}</div><a class="more" href="#about">${L.about}</a><button class="more" id="tourGo">${L.tour}</button></div>`;
  $('#tourGo').onclick=openTour;
@@ -408,14 +435,14 @@ const addCal=async()=>{const t=$('#at').value,msg=$('#msg');if(!t){msg.textConte
  }catch{msg.textContent=L.calFail}};
 
 // 存到相簿或分享：圖片先做好，按下按鈕時才能立刻叫出 iPhone 的分享選單
-const give=$('#share'),pic=$('#share .pic img'),snd=$('#send'),hint=$('#share .note');let shape='card',file=null,turn=0;
+const give=$('#share'),pic=$('#share .pic img'),snd=$('#send'),hint=$('#share .note');let shape='card',file=null,turn=0,gift=cur;
 const make=async()=>{const n=++turn;file=null;snd.disabled=true;snd.textContent=L.making;pic.hidden=true;hint.textContent='';
  $('#shapes').innerHTML=Object.keys(SHAPES).map(k=>`<button data-k="${k}" aria-pressed="${k===shape}">${L.shapes[k]}</button>`).join('');
  $('#shapes').querySelectorAll('button').forEach(b=>b.onclick=()=>{shape=b.dataset.k;make()});
- try{const f=await drawShare(cur,shape,L.code);if(n!==turn)return;file=f;if(pic.src)URL.revokeObjectURL(pic.src);pic.src=URL.createObjectURL(f);pic.alt=`${tx(cur).full}, ${L.shapes[shape]}`;pic.hidden=false;
+ try{const f=await drawShare(gift,shape,L.code);if(n!==turn)return;file=f;if(pic.src)URL.revokeObjectURL(pic.src);pic.src=URL.createObjectURL(f);pic.alt=`${tx(gift).full}, ${L.shapes[shape]}`;pic.hidden=false;
   const can=navigator.canShare?.({files:[f]});snd.disabled=false;snd.textContent=can?L.share:L.download;hint.textContent=can?L.shareNote:L.pressNote}
  catch(e){console.error(e);if(n===turn){snd.textContent=L.makeFail;hint.textContent=L.retry}}};
-const openShare=()=>{give.showModal();make()};
+const openShare=p=>{gift=p;give.showModal();make()};
 snd.onclick=async()=>{if(!file)return;if(navigator.canShare?.({files:[file]})){try{await navigator.share({files:[file]})}catch(e){if(e.name!=='AbortError')hint.textContent=L.shareFail}}else{const a=document.createElement('a');a.href=pic.src;a.download=file.name;a.click()}};
 $('#shut').onclick=()=>give.close();give.onclose=()=>{turn++};
 
@@ -441,13 +468,13 @@ night.addEventListener('click',()=>{if(night.classList.contains('on'))bright()})
 $('#night .x').onclick=()=>night.close();night.onclose=()=>{tape.pause();clearTimeout(peek);night.className='';if(newDay())return;paint();if(location.hash==='#today')view()};
 
 // 慢慢看：先看全圖，再依序移到三個細節
-let step=0;const im=$('#stage img');
+let step=0,seen=cur;const im=$('#stage img');
 const place=()=>{const s=$('#stage'),W=s.clientWidth,H=s.clientHeight,w=im.naturalWidth,h=im.naturalHeight;if(!w||!W)return;
- im.style.width=w+'px';im.style.height=h+'px';const l=cur.at[step-1],fit=Math.min(W/w,H/h),k=l?Math.max(fit*l[2],H/h):fit;
+ im.style.width=w+'px';im.style.height=h+'px';const l=seen.at[step-1],fit=Math.min(W/w,H/h),k=l?Math.max(fit*l[2],H/h):fit;
  const at=(c,V,v)=>v*k<=V?(V-v*k)/2:Math.min(0,Math.max(V-v*k,V/2-c/100*v*k));
  im.style.transform=`translate(${at(l?l[0]:50,W,w)}px,${at(l?l[1]:50,H,h)}px) scale(${k})`};
-const talk=()=>{$('.cap p').textContent=step?tx(cur).look[step-1]:L.whole;$('#next').textContent=step<3?L.next:L.end;place()};
-const openLook=()=>{step=0;const big=new Image,p=cur;big.src=full(p);big.decode().then(()=>{if(dlg.open&&cur===p){im.style.transition='none';im.onload=()=>{im.onload=null;place();requestAnimationFrame(()=>requestAnimationFrame(()=>im.style.transition=''))};im.src=big.src}}).catch(()=>{});im.src=src(cur);im.alt=tx(cur).full;im.style.transition='none';dlg.showModal();talk();const go=()=>{place();requestAnimationFrame(()=>requestAnimationFrame(()=>im.style.transition=''))};im.complete?go():im.onload=go};
+const talk=()=>{$('.cap p').textContent=step?tx(seen).look[step-1]:L.whole;$('#next').textContent=step<3?L.next:L.end;place()};
+const openLook=p=>{step=0;seen=p;const big=new Image;big.src=full(p);big.decode().then(()=>{if(dlg.open&&seen===p){im.style.transition='none';im.onload=()=>{im.onload=null;place();requestAnimationFrame(()=>requestAnimationFrame(()=>im.style.transition=''))};im.src=big.src}}).catch(()=>{});im.src=src(p);im.alt=tx(p).full;im.style.transition='none';dlg.showModal();talk();const go=()=>{place();requestAnimationFrame(()=>requestAnimationFrame(()=>im.style.transition=''))};im.complete?go():im.onload=go};
 $('#next').onclick=()=>{if(step<3){step++;talk()}else dlg.close()};$('#close').onclick=()=>dlg.close();addEventListener('resize',()=>dlg.open&&place());
 
 // 第一次使用的引導：選目標、設定提醒、推薦第一次練習。每一步都能略過
@@ -487,17 +514,17 @@ const aim=()=>{if(!tour.open||$('#way.on'))return;const[,,a,b=a]=STEPS[at],card=
  const under=o.b+20+h+12<=H,over=!under&&o.t-20-h>=12,top=under?o.b+20:over?o.t-20-h:H-h-12,end=under||over?o.b:top-14,x=Math.max(0,o.x-8),y=Math.max(0,o.t-8);
  Object.assign($('#lit').style,{left:x+'px',top:y+'px',width:Math.min(W,o.r+8)-x+'px',height:Math.min(H,end+(under||over?8:0))-y+'px'});card.style.top=top+'px'};
 const nap=ms=>new Promise(r=>setTimeout(r,ms)),calm=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
-const pageName=v=>v==='balls'?L.balls:L.nav[['today','breathe','gallery','remind'].indexOf(v)],tab=v=>$(`nav a[href="#${v==='balls'?'breathe':v}"]`);
+const pageName=v=>v==='balls'?L.balls:L.nav[['today','breathe','gallery','remind'].indexOf(v)],tab=v=>$(v==='balls'?'.corner':`nav a[href="#${v}"]`);
 // 內容已經排到新位置，只是從舊的捲動位置滑過去，讓人看得出往哪裡移動
 const glide=from=>{const to=main.scrollTop,t0=performance.now();if(from===to||calm())return;const id=trip,f=now=>{if(id!==trip)return;const t=Math.min(1,Math.max(0,(now-t0)/850));main.scrollTop=from+(to-from)*(t<.5?4*t**3:1-(2-2*t)**3/2);if(t<1)requestAnimationFrame(f)};main.scrollTop=from;requestAnimationFrame(f)};
-const describe=()=>{const[k,page]=STEPS[at],[t,p]=L.tourSteps[k];$('#tour .where span').textContent=page==='balls'?`${L.nav[1]} › ${L.balls}`:pageName(page);$('#tour .where svg')?.remove();$('#tour .where').prepend(tab(page).querySelector('svg').cloneNode(true));$('#tour small').textContent=L.tourAt(at+1,STEPS.length);
+const describe=()=>{const[k,page]=STEPS[at],[t,p]=L.tourSteps[k];$('#tour .where span').textContent=pageName(page);$('#tour .where svg')?.remove();$('#tour .where').prepend(tab(page).querySelector('svg').cloneNode(true));$('#tour small').textContent=L.tourAt(at+1,STEPS.length);
  $('#tour .bars').innerHTML=STEPS.map((x,i)=>`<i class="${i<=at?'on':''}${i&&STEPS[i-1][1]!==x[1]?' new':''}"></i>`).join('');
  $('#tour h2').textContent=t;$('#tour .card p').textContent=p;$('#tSkip').textContent=L.skip;$('#tBack').textContent=L.tourBack;$('#tBack').hidden=!at;$('#tNext').textContent=at===STEPS.length-1?L.tourEnd:L.tourNext;$('#tSkip').hidden=at===STEPS.length-1};
 const flip=page=>{history.replaceState(null,'','#'+page);view();main.classList.remove('enter')};
 // 點亮通往下一頁的按鈕，掛上路標，再假裝按下去
-const signpost=async(page,back)=>{const id=trip,from=STEPS[at][1],el=page==='balls'&&from==='breathe'?$('#mine'):tab(page),old=main.scrollTop;if(main.contains(el))el.scrollIntoView({block:'nearest'});
- const b=el.getBoundingClientRect(),w=$('#way'),lit=$('#lit');w.textContent=(back?L.tourBackTo:L.tourTo)(pageName(page));const x=Math.min(tour.clientWidth-w.offsetWidth-12,Math.max(12,b.left+b.width/2-w.offsetWidth/2));
- Object.assign(w.style,{left:x+'px',top:b.top-w.offsetHeight-18+'px'});w.style.setProperty('--tip',b.left+b.width/2-x+'px');Object.assign(lit.style,{left:b.left-4+'px',top:b.top-4+'px',width:b.width+8+'px',height:b.height+8+'px'});glide(old);w.classList.add('on');lit.classList.add('tap');
+const signpost=async(page,back)=>{const id=trip,el=tab(page),old=main.scrollTop;
+ const b=el.getBoundingClientRect(),w=$('#way'),lit=$('#lit');w.textContent=(back?L.tourBackTo:L.tourTo)(pageName(page));const under=b.top<120;w.classList.toggle('under',under);const x=Math.min(tour.clientWidth-w.offsetWidth-12,Math.max(12,b.left+b.width/2-w.offsetWidth/2));
+ Object.assign(w.style,{left:x+'px',top:(under?b.bottom+18:b.top-w.offsetHeight-18)+'px'});w.style.setProperty('--tip',b.left+b.width/2-x+'px');Object.assign(lit.style,{left:b.left-4+'px',top:b.top-4+'px',width:b.width+8+'px',height:b.height+8+'px'});glide(old);w.classList.add('on');lit.classList.add('tap');
  await nap(2100);if(id===trip)halt()};
 const halt=()=>{$('#way').classList.remove('on');$('#lit').classList.remove('tap')};
 const walk=async n=>{if(moving)return;moving=true;const id=++trip,card=$('#tour .card'),back=n<at,page=STEPS[n][1],swap=STEPS[at][1]!==page;card.classList.add('off');await nap(260);if(id!==trip)return;
@@ -515,10 +542,11 @@ let shown='';const enter=()=>{main.classList.remove('enter');void main.offsetWid
 // 重畫會換掉所有按鈕，用鍵盤操作時要把焦點放回同一個按鈕，換頁時放到新頁面的開頭
 const keepFocus=draw=>{const a=document.activeElement,had=main.contains(a)&&a.tagName!=='INPUT',mark=had&&a!==main?a.id?'#'+a.id:[...a.attributes].filter(x=>x.name.startsWith('data-')).map(x=>`[${x.name}="${CSS.escape(x.value)}"]`).join(''):'';
  draw();if(had&&!main.contains(document.activeElement))((mark&&main.querySelector(mark))||main).focus({preventScroll:true})};
-const view=()=>{stop();awake(false);light();const v=views[location.hash.slice(1)]?location.hash.slice(1):'today';
+const view=()=>{stop();awake(false);light();quiet(false);const h=location.hash.slice(1),v=artOf()?'art':h==='art'||h.startsWith('art/')?'gallery':Object.hasOwn(views,h)?h:'today';
  // 過了午夜，原本停在「今天的畫」就換成新的一幅，自己挑的畫不動
  if(day!==dayNo()){day=dayNo();if(cur===daily)cur=today();daily=today()}
- Sound.hush();if(v!=='today'||shown.startsWith('breathe'))Sound.stop();paint();keepFocus(views[v]);main.scrollTop=0;const now=v+cur.id;if(now!==shown){shown=now;enter()}else main.classList.remove('enter');document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+({balls:'breathe',about:'remind'}[v]??v)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'))};
+ Sound.hush();if(v!=='today'||shown.startsWith('breathe'))Sound.stop();paint();keepFocus(views[v]);
+ main.scrollTop=shown.startsWith('art')&&from?.page===v?from.y:0;if(v!=='art')from=null;const now=v+(artOf()??cur).id;if(now!==shown){shown=now;enter()}else main.classList.remove('enter');document.querySelectorAll('nav a,.corner').forEach(a=>a.hash==='#'+({art:'gallery',about:'remind'}[v]??v)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'))};
 addEventListener('hashchange',view);
 // 正在呼吸、看扭蛋，或開著慢慢看、分享、睡前模式時不打斷
 const engaged=()=>timers.length||$('.caps')||$('dialog[open]');

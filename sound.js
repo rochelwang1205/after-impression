@@ -67,14 +67,28 @@ const Sound = typeof window === 'undefined' ? null : (() => {
  const start = scene => { if (now?.scene === scene) return open(); if (!open()) return; stop();
   if (!ready[scene]) { const [l, r] = renderScene(scene); const b = ready[scene] = ctx.createBuffer(2, l.length, RATE); b.copyToChannel(l, 0); b.copyToChannel(r, 1) }
   const src = ctx.createBufferSource(), gain = ctx.createGain(), t = ctx.currentTime; src.buffer = ready[scene]; src.loop = true; gain.gain.setValueAtTime(0, t); gain.gain.linearRampToValueAtTime(1, t + 2); src.connect(gain).connect(ctx.destination); src.start(); now = { src, gain, scene } };
- // 提示音跟著呼吸走：吸氣時往上，吐氣時往下
- let cue = null; const hush = () => { if (!cue) return; const t = ctx.currentTime; cue.g.gain.cancelScheduledValues(t); cue.g.gain.setTargetAtTime(0, t, .08); cue.o.forEach(o => o.stop(t + .5)); cue = null };
- const glide = (from, to, sec) => { if (!ctx) return; hush(); const t = ctx.currentTime, g = ctx.createGain(); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.075, t + sec * .4); g.gain.linearRampToValueAtTime(0, t + sec); g.connect(ctx.destination);
-  cue = { g, o: [1, 1.5].map((m, i) => { const o = ctx.createOscillator(), v = ctx.createGain(); v.gain.value = i ? .35 : 1; o.frequency.setValueAtTime(from * m, t); o.frequency.exponentialRampToValueAtTime(to * m, t + sec); o.connect(v).connect(g); o.start(t); o.stop(t + sec + .1); return o }) } };
+ // 頌缽：音高不變，只有大小聲跟著球走。吸氣開始時輕敲一下，聲音慢慢變滿；吐氣開始時敲得更輕，聲音慢慢淡掉。
+ // 每個泛音是 [倍率, 音量, 衰減秒數]，各用一強一弱、差一點點的兩個頻率疊出輕微的嗡嗡起伏，才不會蓋過呼吸的大小聲，再經過回音和空間殘響
+ const BOWL = 196, PARTIALS = [[1, 1, 7], [2.71, .42, 4.5], [5.1, .1, 2]], QUIET = .1;
+ let bowl = null, room = null;
+ const pair = (to, t, end) => PARTIALS.flatMap(([m, a, d], i) => [-1, 1].map(side => { const o = ctx.createOscillator(), g = ctx.createGain(); o.frequency.value = BOWL * m + side * (.22 + i * .2); to(g, a * (side < 0 ? .84 : .16), d); o.connect(g); o.start(t); if (end) o.stop(end); return o }));
+ const hall = () => { if (room) return room; const n = Math.floor(ctx.sampleRate * 3.2), b = ctx.createBuffer(2, n, ctx.sampleRate);
+  for (let ch = 0; ch < 2; ch++) { const y = b.getChannelData(ch); let z = 0; for (let i = 0; i < n; i++) { z += .25 * (Math.random() * 2 - 1 - z); y[i] = z * Math.min(1, i / 900) * Math.exp(-4.6 * i / n) } }
+  return room = b };
+ const wake = () => { if (bowl) return bowl; const t = ctx.currentTime, out = ctx.createGain(), swell = ctx.createGain(), bus = ctx.createGain(), echo = ctx.createDelay(1), back = ctx.createGain(), wet = ctx.createConvolver(), wetLevel = ctx.createGain();
+  out.gain.value = .13; swell.gain.setValueAtTime(0, t); echo.delayTime.value = .46; back.gain.value = .38; wet.buffer = hall(); wetLevel.gain.value = .5;
+  swell.connect(bus); bus.connect(out); bus.connect(echo); echo.connect(back).connect(echo); back.connect(out); bus.connect(wet); wet.connect(wetLevel).connect(out); out.connect(ctx.destination);
+  return bowl = { out, bus, swell, level: 0, o: pair((g, a) => { g.gain.value = a * .6; g.connect(swell) }, t) } };
+ // 敲一下：起音柔和，沒有金屬的尖銳聲
+ const strike = amp => { const t = ctx.currentTime; pair((g, a, d) => { g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(a * amp, t + .06); g.gain.setTargetAtTime(0, t + .06, d / 4); g.connect(bowl.bus) }, t, t + 9) };
+ // 和球一樣慢慢起步、慢慢停下
+ const swellTo = (to, sec) => { const g = bowl.swell.gain, t = ctx.currentTime, from = bowl.level; g.cancelScheduledValues(t); g.setValueAtTime(from, t); for (let i = 1; i <= 16; i++) g.linearRampToValueAtTime(from + (to - from) * (.5 - .5 * Math.cos(Math.PI * i / 16)), t + sec * i / 16); bowl.level = to };
+ const breath = (act, sec) => { if (!ctx) return; wake(); if (act === 'in') { strike(.5); swellTo(1, sec) } else if (act === 'sip') swellTo(1.25, sec); else if (act === 'out') { strike(.2); swellTo(QUIET, sec) } };
+ const hush = (fade = .4) => { if (!bowl) return; const { out, o } = bowl, t = ctx.currentTime; bowl = null; out.gain.cancelScheduledValues(t); out.gain.setTargetAtTime(0, t, fade / 4); o.forEach(o => o.stop(t + fade * 2)); setTimeout(() => out.disconnect(), fade * 2e3 + 200) };
  const bell = () => { if (!ctx) return; const t = ctx.currentTime; [[523.25, .09], [784, .05], [1318.5, .02]].forEach(([f, a]) => { const o = ctx.createOscillator(), g = ctx.createGain(); o.frequency.value = f; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(a, t + .01); g.gain.exponentialRampToValueAtTime(.0001, t + 3); o.connect(g).connect(ctx.destination); o.start(t); o.stop(t + 3.1) }) };
  // 切到別的 App 就暫停，回來再繼續
  if (typeof document !== 'undefined') document.addEventListener('visibilitychange', () => { if (!ctx) return; if (document.hidden) ctx.suspend().catch(() => {}); else ctx.resume().catch(() => {}) });
- return { start, stop, glide, hush, bell, get playing() { return now?.scene ?? null } };
+ return { start, stop, breath, hush, bell, get playing() { return now?.scene ?? null } };
 })();
 
 // 睡前的聲音。手機鎖定後網頁的計時器會停，所以把整段長度和結尾的漸弱直接寫進一個 WAV 檔，交給系統播放
