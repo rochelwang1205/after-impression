@@ -1,5 +1,5 @@
 // 把畫做成可以存到相簿或分享的圖片。SHAPES 是單獨分享一幅畫，KEEPS 是「我的扭蛋」裡今天的紀錄，值都是圖片的寬高
-const SHAPES={card:[1080,1350],wall:[1290,2796]},KEEPS={margin:[1080,1350],vertical:[1080,1350],grid:[1080,1350]};
+const SHAPES={card:[1080,1350],wall:[1290,2796]},KEEPS={margin:[1080,1920],vertical:[1080,1920]};
 const drawShare=async(p,kind,lang)=>{
  const [W,H]=SHAPES[kind],w=textOf(p,lang),en=lang==='en',c=document.createElement('canvas'),g=c.getContext('2d'),im=new Image;c.width=W;c.height=H;im.src=`img/${p.id}.jpg`;await im.decode();
  const F=en?'"Young Serif",Georgia,serif':'"LXGW WenKai TC","Kaiti TC","PingFang TC",serif',B=en?400:700,text=w.heal+w.full+w.y+'after:impression';
@@ -30,37 +30,29 @@ const drawKeep=async(p,kind,lang,info)=>{
  // 每個字之間留一點空，回傳寬度。舊的 Safari 沒有 letterSpacing，所以一個字一個字畫
  const run=(t,x,y,gap,draw)=>{for(const ch of t){if(draw)g.fillText(ch,x,y);x+=g.measureText(ch).width+gap}return x-gap};
  const wide=(t,gap)=>gap?run(t,0,0,gap):g.measureText(t).width;
- // 寫一行字。太寬就縮小；right 是靠右，mid 是置中
- const say=(t,x,y,size,{max=W-M*2,sans=true,color=INK,at='left',gap=sans?size*.06:0}={})=>{const font=s=>g.font=`${sans?400:500} ${s}px ${sans?SANS:SERIF}`;font(size);while(wide(t,gap)>max&&size>18)font(--size);const n=wide(t,gap);x-=at==='right'?n:at==='mid'?n/2:0;g.fillStyle=color;if(gap)run(t,x,y,gap,true);else g.fillText(t,x,y);return size};
+ // 寫一行字。太寬就縮小；at 可以設成靠右
+ const say=(t,x,y,size,{max=W-M*2,sans=true,color=INK,at='left',gap=sans?size*.06:0}={})=>{const font=s=>g.font=`${sans?400:500} ${s}px ${sans?SANS:SERIF}`;font(size);while(wide(t,gap)>max&&size>18)font(--size);const n=wide(t,gap);if(at==='right')x-=n;g.fillStyle=color;if(gap)run(t,x,y,gap,true);else g.fillText(t,x,y);return size};
  // 幾行一起縮到同樣大小
  const lines=(list,x,y,size,step,o={})=>{g.font=`500 ${size}px ${SERIF}`;const n=Math.max(...list.map(t=>g.measureText(t).width)),k=Math.min(1,(o.max??W-M*2)/n);list.forEach((t,i)=>say(t,x,y+i*size*k*step,Math.floor(size*k),{...o,sans:false}))};
  const rule=(x1,y1,x2,y2)=>{g.strokeStyle=LINE;g.lineWidth=2;g.beginPath();g.moveTo(x1,y1);g.lineTo(x2,y2);g.stroke()};
- // 把畫裁成指定的框。spot 是 [x%, y%, 倍率]，用來取局部
- const crop=(x,y,bw,bh,spot)=>{const [px,py]=p.pos.split(' ').map(v=>parseFloat(v)/100),k=Math.max(bw/im.width,bh/im.height)*(spot?Math.max(1.8,Math.min(3,spot[2])):1),sw=bw/k,sh=bh/k,into=(v,m)=>Math.max(0,Math.min(m,v));
-  g.drawImage(im,spot?into(im.width*spot[0]/100-sw/2,im.width-sw):(im.width-sw)*px,spot?into(im.height*spot[1]/100-sh/2,im.height-sh):(im.height-sh)*py,sw,sh,x,y,bw,bh)};
+ // 把畫裁成指定的框，裁切的位置和 App 裡一樣
+ const crop=(x,y,bw,bh)=>{const [px,py]=p.pos.split(' ').map(v=>parseFloat(v)/100),k=Math.max(bw/im.width,bh/im.height),sw=bw/k,sh=bh/k;g.drawImage(im,(im.width-sw)*px,(im.height-sh)*py,sw,sh,x,y,bw,bh)};
  const by=`${w.a}${en?', ':'，'}${w.y}`,num=`(${info.count})`,brand='after:impression';
+ // 上下各留約 200 以上不放字，限時動態的按鈕才不會蓋到
  if(kind==='margin'){
   // 留白：畫靠右，文字沿著左邊和下方
-  rule(0,108,W,108);say(info.date,M,190,26);say(info.week,M,230,26);say(info.time,M,270,26);
-  crop(430,190,W-M-430,720);
-  say(num,M,828,64,{sans:false});info.lines.forEach((t,i)=>say(t,M,910-(info.lines.length-1-i)*38,24,{max:300,color:SOFT}));
-  say(w.name,430,966,28,{max:W-M-430});say(by,430,1006,24,{max:W-M-430,color:SOFT});
-  lines(heal,M,1142,en?72:62,en?1.08:1.36);say(brand,W-M,1276,22,{at:'right',color:SOFT});
- }else if(kind==='vertical'){
-  // 直書：句子沿著畫的左側直排，英文整句轉 90 度
-  const x=430,y=190,bw=W-M-x,bh=800;crop(x,y,bw,bh);say(info.date,M,124,26);say(`${info.week}  ${info.time}`,W-M,124,26,{at:'right'});
-  if(en){g.save();g.translate(x-36,y+bh);g.rotate(-Math.PI/2);const size=Math.min(100,...heal.map(t=>{g.font=`500 100px ${SERIF}`;return 100*bh/g.measureText(t).width}));heal.forEach((t,i)=>say(t,0,-(heal.length-1-i)*size*1.02-size*.12,Math.floor(size),{sans:false,max:bh+9}));g.restore()}
-  else{const n=Math.max(...heal.map(t=>[...t].length)),size=Math.min(72,bh/n/1.12);g.font=`500 ${size}px ${SERIF}`;g.fillStyle=INK;g.textAlign='center';heal.forEach((t,i)=>[...t].forEach((ch,k)=>g.fillText(ch,x-34-size/2-i*size*1.5,y+size*.88+k*size*1.12)));g.textAlign='left'}
-  rule(0,1072,W,1072);say(w.name,M,1144,32,{max:560});say(by,M,1190,24,{max:560,color:SOFT});
-  say(num,W-M,1156,64,{sans:false,at:'right'});info.lines.forEach((t,i)=>say(t,W-M,1204+i*38,24,{max:300,at:'right',color:SOFT}));say(brand,M,1242,22,{color:SOFT});
+  const x=410,y=320,bh=880,max=W-M-x;rule(0,220,W,220);say(info.date,M,y+22,28,{max:x-M-20});say(info.week,M,y+66,28,{max:x-M-20});say(info.time,M,y+110,28);
+  crop(x,y,max,bh);
+  say(num,M,y+bh-92,72,{sans:false});info.lines.forEach((t,i)=>say(t,M,y+bh-2-(info.lines.length-1-i)*42,26,{max:x-M-20,color:SOFT}));
+  say(w.name,x,y+bh+62,31,{max});say(by,x,y+bh+108,26,{max,color:SOFT});
+  lines(heal,M,1480,en?92:78,en?1.08:1.36);say(brand,W-M,1700,24,{at:'right',color:SOFT});
  }else{
-  // 四格：一格數字、一格畫、一格局部、一格句子
-  const cx=W/2,cy=H/2,m=70;rule(cx,0,cx,H);rule(0,cy,W,cy);
-  say(info.date,m,110,26,{max:cx-m*2});say(info.week,m,150,26);say(info.time,m,190,26);say(num,cx/2,400,130,{sans:false,at:'mid'});info.lines.forEach((t,i)=>say(t,cx/2,470+i*40,24,{max:cx-m*2,at:'mid',color:SOFT}));
-  // 整幅畫不裁切，靠右上
-  const bw=cx-m*2,bh=cy-m*2,k=Math.min(bw/im.width,bh/im.height),iw=im.width*k,ih=im.height*k;g.drawImage(im,cx+(cx-iw)/2,(cy-ih)/2,iw,ih);
-  crop(m,cy+m,cx-m*2,cy-m*2,p.at[0]);
-  lines(heal,cx+m,cy+m+52,en?56:52,en?1.14:1.45,{max:cx-m*2});say(w.name,cx+m,H-166,26,{max:cx-m*2});say(w.a,cx+m,H-128,22,{max:cx-m*2,color:SOFT});say(String(w.y),cx+m,H-96,22,{max:220,color:SOFT});say(brand,cx+m,H-m+14,20,{color:SOFT});
+  // 直書：句子沿著畫的左側直排，英文整句轉 90 度
+  const x=410,y=320,bw=W-M-x,bh=1050,foot=y+bh+110;crop(x,y,bw,bh);say(info.date,M,244,28);say(`${info.week}  ${info.time}`,W-M,244,28,{at:'right'});
+  if(en){g.save();g.translate(x-36,y+bh);g.rotate(-Math.PI/2);const size=Math.min(112,...heal.map(t=>{g.font=`500 100px ${SERIF}`;return 100*bh/g.measureText(t).width}));heal.forEach((t,i)=>say(t,0,-(heal.length-1-i)*size*1.02-size*.12,Math.floor(size),{sans:false,max:bh+9}));g.restore()}
+  else{const n=Math.max(...heal.map(t=>[...t].length)),size=Math.min(80,bh/n/1.12);g.font=`500 ${size}px ${SERIF}`;g.fillStyle=INK;g.textAlign='center';heal.forEach((t,i)=>[...t].forEach((ch,k)=>g.fillText(ch,x-36-size/2-i*size*1.5,y+size*.88+k*size*1.12)));g.textAlign='left'}
+  rule(0,foot,W,foot);say(w.name,M,foot+82,34,{max:560});say(by,M,foot+132,26,{max:560,color:SOFT});say(brand,M,foot+190,24,{color:SOFT});
+  say(num,W-M,foot+94,72,{sans:false,at:'right'});info.lines.forEach((t,i)=>say(t,W-M,foot+148+i*42,26,{max:300,at:'right',color:SOFT}));
  }
  const blob=await new Promise(r=>c.toBlob(r,'image/jpeg',.94));
  return new File([blob],`after-impression-${p.id}-${kind}.jpg`,{type:'image/jpeg'})};
