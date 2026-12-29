@@ -78,3 +78,8 @@ test('年份的中文寫法', () => {
   const zh = y => textOf({ ...PAINTINGS[0], y }, 'zh').y;
   assert.deepEqual(['c. 1893', '1890s', 'after 1895', '19th century', 'early 17th century', '1884–1886'].map(zh), ['約 1893', '1890 年代', '1895 年後', '19 世紀', '17 世紀初', '1884–1886']);
 });
+
+test('中文字型沒有漏字（漏了就執行 tools/fonts.py）', () => {
+  const have = new Set(read('tools/type-zh.txt'));
+  assert.deepEqual([...new Set(read('i18n.js') + read('paintings.js'))].filter(c => c > '\u2e7f' && !have.has(c)), []);
+});
