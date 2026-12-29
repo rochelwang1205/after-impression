@@ -62,7 +62,7 @@ test('APP 開著過了午夜，今天的畫會換新，自己挑的畫不會', a
   await go(3); await go(1);
   assert.equal(await title(), '《白橋》'); assert.match(await label(), /12月26日/);
 
-  await page.click('[data-m=calm]'); const mine = await title(); assert.match(await label(), /心情/);
+  await page.selectOption('.pickmood', 'lonely'); await page.click('#feelNote button'); const mine = await title(); assert.match(await label(), /心情/);
   await page.clock.setFixedTime(new Date('2026-12-27T00:02:00+08:00'));
   await go(3); await go(1);
   assert.equal(await title(), mine);
@@ -119,6 +119,13 @@ test('用鍵盤操作時，焦點不會不見', async t => {
   await page.evaluate(() => { location.hash = 'gallery' }); await page.waitForSelector('.wall');
   await page.focus('[data-p=kiss]'); await page.keyboard.press('Enter'); await page.waitForSelector('.art');
   assert.equal(await page.evaluate(() => document.activeElement.id), 'main');
+});
+
+test('切換呼吸法時，圓形圖不會移動', async t => {
+  const { page } = await open(t, { hash: '#breathe', data: { welcomed: true, lang: 'en' }, viewport: { width: 375, height: 667 } }), spots = [];
+  await page.evaluate(() => document.fonts.ready);
+  for (const m of ['calm', 'sleep', 'focus', 'ease']) { await page.click(`[data-mode=${m}]`); spots.push(await page.evaluate(() => document.querySelector('.orb').offsetTop + ',' + document.querySelector('#set').getBoundingClientRect().top)) }
+  assert.equal(new Set(spots).size, 1, spots.join(' '));
 });
 
 test('呼吸時只留下引導的字和停止鍵，停止後恢復', async t => {
