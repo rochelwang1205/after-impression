@@ -28,6 +28,7 @@
 | `index.html` | 所有頁面、樣式和操作 |
 | `paintings.js`、`sources.json`、`img/` | 畫作的文字、每日輪播、來源和圖片 |
 | `i18n.js` | 中英文介面文字 |
+| `stories.js` | 每幅畫的小故事和出處。改過要執行 `tools/fonts.py` |
 | `sound.js`、`share.js`、`globe.js` | 環境聲、分享圖片、扭蛋機 |
 | `blur.js`、`tools/images.py` | 畫廊的模糊預覽，和產生各種圖片大小的工具 |
 | `sw.js` | 離線快取和通知 |

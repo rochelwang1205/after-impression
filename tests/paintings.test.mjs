@@ -81,5 +81,13 @@ test('年份的中文寫法', () => {
 
 test('中文字型沒有漏字（漏了就執行 tools/fonts.py）', () => {
   const have = new Set(read('tools/type-zh.txt'));
-  assert.deepEqual([...new Set(read('i18n.js') + read('paintings.js'))].filter(c => c > '\u2e7f' && !have.has(c)), []);
+  assert.deepEqual([...new Set(read('i18n.js') + read('paintings.js') + read('stories.js'))].filter(c => c > '\u2e7f' && !have.has(c)), []);
+});
+
+test('小故事的畫、類別、兩種語言和出處都齊全', () => {
+  const { STORIES, PAGES } = load(['stories.js'], 'STORIES,PAGES');
+  for (const [id, list] of Object.entries(STORIES)) {
+    assert.ok(ids.includes(id), id);
+    for (const [kind, zh, en, url] of list) assert.ok(['life', 'money', 'after'].includes(kind) && zh && en && (url ?? PAGES[id])?.startsWith('https://'), id);
+  }
 });

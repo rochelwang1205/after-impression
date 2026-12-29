@@ -5,7 +5,7 @@ import pathlib, re, subprocess, tempfile, urllib.request
 from fontTools.ttLib import TTFont
 
 root = pathlib.Path(__file__).resolve().parent.parent
-chars = sorted({c for f in ('i18n.js', 'paintings.js') for c in (root / f).read_text('utf8') if c > '\u2e7f'})
+chars = sorted({c for f in ('i18n.js', 'paintings.js', 'stories.js') for c in (root / f).read_text('utf8') if c > '\u2e7f'})
 
 
 def fetch(family):
