@@ -1,7 +1,7 @@
 // 離線快取。改動檔案後請把版本號加一。畫作另外存放，更新版本時不必重新下載。
 importScripts('i18n.js','paintings.js');
-const V='ai-42',ART='ai-art-2',KEEP=[V,ART,'ai-prefs'];
-const A=['./','index.html','config.js','i18n.js','paintings.js','blur.js','stories.js','share.js','sound.js','globe.js','manifest.webmanifest','icon-180.png','icon-512.png','type.woff2','type-bold.woff2','type-zh.woff2'];
+const V='ai-43',ART='ai-art-2',KEEP=[V,ART,'ai-prefs'];
+const A=['./','index.html','config.js','i18n.js','paintings.js','blur.js','stories.js','share.js','sound.js','globe.js','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png','badge.png','type.woff2','type-bold.woff2','type-zh.woff2'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll(A.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>!KEEP.includes(x)).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 // 最大的原圖只留最近看過的 30 張，避免佔滿手機空間
@@ -15,5 +15,5 @@ self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.me
  const pic=u.pathname.match(/\/img\/(?:[tm]\/)?([^/]+)\.(?:jpg|webp)$/);
  e.respondWith(pic?art(e,pic[1]):caches.match(e.request,{ignoreSearch:true}).then(r=>r||fetch(e.request)))});
 // 通知內容在手機上依當地日期產生，推播服務不會知道你看了哪幅畫
-self.addEventListener('push',e=>e.waitUntil(savedLang().then(lang=>{const L=TEXT[lang]??TEXT.en,p=textOf(paintingOf(),L.code);return self.registration.showNotification(p.heal.replace('\n',lang==='zh'?'':' '),{body:L.push(p),icon:'icon-180.png',tag:'daily',lang:L.html})})));
+self.addEventListener('push',e=>e.waitUntil(savedLang().then(lang=>{const L=TEXT[lang]??TEXT.en,p=textOf(paintingOf(),L.code);return self.registration.showNotification(p.heal.replace('\n',lang==='zh'?'':' '),{body:L.push(p),icon:'icon-192.png',badge:'badge.png',tag:'daily',lang:L.html})})));
 self.addEventListener('notificationclick',e=>{e.notification.close();e.waitUntil(self.clients.matchAll({type:'window',includeUncontrolled:true}).then(l=>{const c=l.find(x=>x.url.startsWith(self.registration.scope));if(c){c.postMessage('today');return c.focus()}return self.clients.openWindow('./#today')}))});

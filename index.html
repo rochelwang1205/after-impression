@@ -48,7 +48,7 @@ svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
 .inv .go,.go.inv{background:var(--ink);color:var(--bg)}
 .q{font-size:15px;margin:0 0 10px;font-weight:700}
 .back{text-decoration:underline;text-underline-offset:4px;margin-top:10px;font-size:15px}
-.page{padding-top:calc(14px + var(--top))}/* 標題第一行和右上角的圖示同高 */.page h1{font-size:34px;line-height:1.3;padding-right:52px}#breathe h1{padding:0 52px}.page>p{margin:6px 0 22px}
+.page{padding-top:calc(14px + var(--top))}/* 標題第一行和右上角的圖示同高 */.page h1{font-size:34px;line-height:1.3;padding-right:52px}#breathe h1{padding:0 52px;white-space:nowrap;font-size:min(34px,10.5vw)}.page>p{margin:6px 0 22px}
 .wall{display:flex;gap:12px}.wall>div{flex:1;min-width:0}
 .wall button{display:block;width:100%;margin:0 0 18px;text-align:left;line-height:1.4;font-size:15px}
 .wall img{width:100%;display:block;border-radius:12px;margin-bottom:6px}.wall small{font-size:13px;display:block}
@@ -112,7 +112,7 @@ nav,.corner,#breathe h1,.how,#set,.two,.care,#run .left{transition:opacity 2.2s 
 .page h2{font-variant-numeric:lining-nums;font-size:23px;line-height:1.3;margin-top:36px}
 .shelf{display:grid;grid-template-columns:repeat(4,1fr);gap:14px 12px;margin-top:16px}.shelf>*{aspect-ratio:1;border-radius:50%;background-size:cover;min-height:0}.shelf span{border:1.5px dashed;opacity:.4}
 .say{font-size:30px;min-height:46px}.left{margin:4px 0 14px;font-size:15px}
-.time{display:flex;align-items:center;justify-content:space-between;gap:14px;border-block:1.5px solid;padding:14px 0;margin-bottom:18px}
+.time>span:first-child{white-space:nowrap}.time{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 14px;border-block:1.5px solid;padding:14px 0;margin-bottom:18px}
 .pick{display:flex;align-items:center;justify-content:space-between;border-bottom:1.5px solid;margin-top:26px;padding:8px 0}
 .time input{font-size:28px;font-weight:700;background:none;border:0;min-height:48px;color-scheme:light}
 .clock{display:flex;gap:8px;flex:none}.clock select{font:inherit;font-size:21px;font-weight:700;color:inherit;background:none;border:1.5px solid;border-radius:14px;min-height:48px;padding:0 10px;text-align:center;text-align-last:center;appearance:none;-webkit-appearance:none;cursor:pointer}.clock option{color:#222;background:#fff;font-size:16px}
@@ -172,6 +172,8 @@ dialog[open]{display:flex;flex-direction:column}
 const $=s=>document.querySelector(s),main=$('#main'),dlg=$('#look');
 const load=(k,d)=>{try{return JSON.parse(localStorage.getItem('ai.'+k))??d}catch{return d}},save=(k,v)=>{try{localStorage.setItem('ai.'+k,JSON.stringify(v))}catch{}};
 const today=()=>paintingOf();
+// Android 的選單名稱、設定位置和 iPhone 不同，這幾句換成 Android 的說法
+const ANDROID=/Android/i.test(navigator.userAgent),T=k=>ANDROID&&L.android[k]||L[k];
 let L=TEXT[load('lang','en')]??TEXT.en;const tx=p=>textOf(p,L.code);
 let day=dayNo(),daily=today(),cur=daily,likes=load('likes',[]),only=false,timers=[];
 // 三種大小：thumb 立刻顯示，src 用在畫面上，full 只在慢慢看和分享時下載
@@ -191,7 +193,7 @@ let feels=load('feels',[]),allFeels=false;
 const feelName=k=>k[0]==='#'?k.slice(1):L.feelings[k],ownTag=t=>'#'+t.replace(/\s+/g,' ').trim().slice(0,20).trim();
 // 送進 Obsidian：把一行文字交給使用者自己的捷徑，由捷徑寫入。這裡不存也不需要任何金鑰
 const viaShortcut=text=>`shortcuts://run-shortcut?name=${encodeURIComponent(load('vaultName','Obsidian Note'))}&input=text&text=${encodeURIComponent(text)}`;
-const sendRow=(box,text)=>{const d=document.createElement('div'),a=document.createElement('a');d.className='vault';a.className='hear';a.href=viaShortcut(text);a.textContent=L.send;a.onclick=()=>setTimeout(()=>a.textContent=L.sendAgain,600);d.append(a);
+const sendRow=(box,text)=>{const d=document.createElement('div'),a=document.createElement('a');if(ANDROID&&navigator.share){d.className='vault';const b=document.createElement('button');b.className='hear';b.textContent=L.send;b.onclick=()=>navigator.share({text}).catch(()=>{});d.append(b);return box.append(d)}d.className='vault';a.className='hear';a.href=viaShortcut(text);a.textContent=L.send;a.onclick=()=>setTimeout(()=>a.textContent=L.sendAgain,600);d.append(a);
  if(navigator.share){const b=document.createElement('button');b.textContent=L.sendShare;b.onclick=()=>navigator.share({text}).catch(()=>{});d.append(b)}box.append(d)};
 const offerSend=(box,e,p,more)=>{box.querySelector('.vault')?.remove();if(e&&load('vault',false))sendRow(box,L.mood1(e[3].map(feelName).join(L===TEXT.en?', ':'、'),tx(p).full,more,e[4]))};
 const esc=t=>t.replace(/[&<>"]/g,c=>`&#${c.charCodeAt(0)};`);
@@ -292,7 +294,7 @@ breathe(){
   // 一步一步往下走：每一步是 [動作, 秒數, 球的大小]
   const go=(n,i)=>{if(n===total)return prize();const[act,sec,size]=w[i];say.textContent=L[act];say.classList.remove('swap');void say.offsetWidth;say.classList.add('swap');left.textContent=L.left(total-n);
    const k=(size-.72)/.4;orb.classList.toggle('hold',act==='hold');light({z:size,o:.2+.8*k,s:sec+'s'});
-   if(sound)Sound.breath(act,sec);
+   if(sound)Sound.breath(act,sec);navigator.vibrate?.(18);
    timers=[setTimeout(()=>i+1<w.length?go(n,i+1):go(n+1,0),sec*1e3)]};
   go(0,0)};
  const prize=()=>{const p=collect();stop();light();quiet(false);awake(false);busyNow=false;$('#set').hidden=true;b.className='go';b.ariaLabel=null;Sound.hush(4);if(sound)Sound.bell();Sound.stop(5);say.textContent=L.done;
@@ -349,14 +351,14 @@ about(){
  const last=load('backedUp',0),facts=L.facts.map(t=>`<li>${t}</li>`).join('');
  main.innerHTML=`<div class="pad page inv"><h1>${L.about}</h1>
  <h2 class="top">${L.backup}</h2><p>${L.backupNote(breaths.length,likes.length)}</p><button class="go" id="keep">${L.saveFile}</button><button class="btn2" id="bring">${L.openFile}</button><input type="file" id="file" accept=".json,application/json" hidden>
- <p class="note" id="msg" aria-live="polite">${last?L.lastSaved(new Intl.DateTimeFormat(L.locale,{dateStyle:'medium'}).format(last)):navigator.canShare?L.saveHint:''}</p>
- <h2>${L.vault}</h2><p>${L.vaultNote}</p>${load('vault',false)?`<label class="time" for="vname">${L.vaultName}<input type="text" id="vname" autocomplete="off" maxlength="60"></label><div id="vtest"></div><button class="btn2" id="vault">${L.vaultOff}</button>`:`<button class="go" id="vault">${L.vaultOn}</button>`}
+ <p class="note" id="msg" aria-live="polite">${last?L.lastSaved(new Intl.DateTimeFormat(L.locale,{dateStyle:'medium'}).format(last)):navigator.canShare?T('saveHint'):''}</p>
+ <h2>${L.vault}</h2><p>${T('vaultNote')}</p>${load('vault',false)?`${ANDROID?'':`<label class="time" for="vname">${L.vaultName}<input type="text" id="vname" autocomplete="off" maxlength="60"></label>`}<div id="vtest"></div><button class="btn2" id="vault">${L.vaultOff}</button>`:`<button class="go" id="vault">${L.vaultOn}</button>`}
  <h2>${L.privacy}</h2><ul class="steps">${facts}</ul>
  <h2>${L.help}</h2><p>${L.helpNote}</p>${L.lines.map(([t,u])=>`<a class="more" href="${u}"${u.startsWith('http')?' target="_blank" rel="noopener"':''}>${t}</a>`).join('')}
  <button class="btn2" id="tourGo" style="margin-top:26px">${L.tour}</button><button class="btn2" id="guide">${L.guide}</button></div>`;
  $('#tourGo').onclick=openTour;$('#guide').onclick=()=>{location.hash='today';openHello()};
  const still=()=>{const y=main.scrollTop;view();main.scrollTop=y};$('#vault').onclick=()=>{save('vault',!load('vault',false));still()};
- if($('#vname')){const test=()=>{$('#vtest').innerHTML='';sendRow($('#vtest'),L.vaultTest);$('#vtest a').textContent=L.vaultTry};$('#vname').value=load('vaultName','Obsidian Note');$('#vname').onchange=e=>{save('vaultName',e.target.value.trim()||'Obsidian Note');e.target.value=load('vaultName');test()};test()}
+ if($('#vtest')){const test=()=>{$('#vtest').innerHTML='';sendRow($('#vtest'),L.vaultTest);$('#vtest .hear').textContent=L.vaultTry};if(!$('#vname'))test();else{$('#vname').value=load('vaultName','Obsidian Note');$('#vname').onchange=e=>{save('vaultName',e.target.value.trim()||'Obsidian Note');e.target.value=load('vaultName');test()};test()}}
  $('#keep').onclick=keep;$('#bring').onclick=()=>$('#file').click();
  $('#file').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;let r;try{if(f.size>5e6)throw 0;r=restore(JSON.parse(await f.text()))}catch{return tell(L.badFile)}
   dress();view();tell(L.restored(...r))};
@@ -367,10 +369,10 @@ remind(){
  ${timeRow(t)}<div id="how"></div>
  <p class="note" id="msg" aria-live="polite"></p><div class="pick"><span>${L.language}</span>${langBtn()}</div><a class="more" href="#about">${L.about}</a><button class="more" id="tourGo">${L.tour}</button></div>`;
  $('#tourGo').onclick=openTour;
- const how=$('#how'),cal=`<button class="btn2" id="cal">${L.cal}</button>`;
+ const how=$('#how'),cal=ANDROID?'':`<button class="btn2" id="cal">${L.cal}</button>`;
  if(mode==='calendar'){how.innerHTML=`<button class="go" id="cal">${L.addCal}</button>`;tell(L.calNote)}
  else if(mode==='install')how.innerHTML=`<p><b>${L.install}</b></p><ol class="steps">${L.steps.map(t=>`<li>${t}</li>`).join('')}</ol>${cal}`;
- else if(mode==='denied')how.innerHTML=`<p>${L.denied}</p>${cal}`;
+ else if(mode==='denied')how.innerHTML=`<p>${T('denied')}</p>${cal}`;
  else if(load('push',false)){how.innerHTML=`<button class="go" id="try">${L.try}</button><button class="btn2" id="off">${L.off}</button>`;tell(L.daily(clock(t)));$('#try').onclick=busy(tryPush);$('#off').onclick=busy(pushOff)}
  else{how.innerHTML=`<button class="go" id="on">${L.on}</button>${cal}`;tell(L.onNote);$('#on').onclick=busy(pushOn)}
  if(mode==='push')pushKey().catch(()=>{});
@@ -451,7 +453,7 @@ const make=async()=>{const n=++turn;file=null;snd.disabled=true;snd.textContent=
  $('#shapes').innerHTML=Object.keys(shapes).map(k=>`<button data-k="${k}" aria-pressed="${k===shape}">${L.shapes[k]}</button>`).join('');
  $('#shapes').querySelectorAll('button').forEach(b=>b.onclick=()=>{shape=b.dataset.k;if(shapes===KEEPS)save('keepStyle',shape);make()});
  try{const f=await(shapes===KEEPS?drawKeep(gift,shape,L.code,record()):drawShare(gift,shape,L.code));if(n!==turn)return;file=f;if(pic.src)URL.revokeObjectURL(pic.src);pic.src=URL.createObjectURL(f);pic.alt=`${tx(gift).full}, ${L.shapes[shape]}`;pic.hidden=false;
-  const can=navigator.canShare?.({files:[f]});snd.disabled=false;snd.textContent=can?L.share:L.download;hint.textContent=can?L.shareNote:L.pressNote}
+  const can=navigator.canShare?.({files:[f]});snd.disabled=false;snd.textContent=can?L.share:L.download;hint.textContent=can?T('shareNote'):L.pressNote}
  catch(e){console.error(e);if(n===turn){snd.textContent=L.makeFail;hint.textContent=L.retry}}};
 const openShare=p=>{gift=p;shapes=SHAPES;if(!shapes[shape])shape='card';give.ariaLabel=L.save;give.showModal();make()};
 // 「我的扭蛋」的分享圖永遠用今天的畫，記得上次挑的版型
@@ -503,7 +505,7 @@ const greet=()=>{
   $('#have').onclick=()=>{save('tour','done');hello.close();location.hash='about'};
  }else if(page===1){
   const how=pushMode(),clockRow=timeRow(load('time',GOALS[goal][0])),on={push:L.on,calendar:L.addCal}[how];
-  talkBox.innerHTML=how==='install'?`<h2>${L.install}</h2><p>${L.whenInstall}</p><ol class="steps">${L.steps.map(t=>`<li>${t}</li>`).join('')}</ol>`:`<h2>${L.when}</h2><p>${how==='denied'?L.denied:how==='calendar'?L.calNote:L.whenNote}</p>${on?clockRow+`<button class="go" id="yes">${on}</button>`:''}`;
+  talkBox.innerHTML=how==='install'?`<h2>${L.install}</h2><p>${L.whenInstall}</p><ol class="steps">${L.steps.map(t=>`<li>${t}</li>`).join('')}</ol>`:`<h2>${L.when}</h2><p>${how==='denied'?T('denied'):how==='calendar'?L.calNote:L.whenNote}</p>${on?clockRow+`<button class="go" id="yes">${on}</button>`:''}`;
   talkBox.insertAdjacentHTML('beforeend',`<button class="btn2" id="on2">${how==='push'?L.later:L.next1}</button><p class="note" id="msg" aria-live="polite"></p>`);
   if(on)$('#yes').onclick=how==='push'?busy(async()=>{const v=$('#at').value;if(!v)return tell(L.noTime);save('time',v);await pushOn();if(hello.open&&page===1)go(2)()}):addCal;
   $('#on2').onclick=go(2);
